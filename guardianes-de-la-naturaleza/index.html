@@ -145,7 +145,8 @@ header,.game-header,#ranking-page{background:#fbfefa;border-color:#c4d9bc;color:
 #games .theory-link{grid-column:1/-1;min-height:82px;background:#e6f2df;border-color:#a1bc93}
 #games .random-link{min-height:82px;background:#eef4e5}
 #exercise .answers button{min-height:48px}
-.round-progress{display:flex;align-items:center;gap:.75rem;margin:.6rem 0 1rem;font-weight:750}
+.round-progress{display:flex;flex-wrap:wrap;align-items:center;gap:.75rem;margin:.6rem 0 1rem;font-weight:750}
+.round-timer{margin-inline-start:auto;padding:.25rem .65rem;border-radius:999px;background:#e6f2df;color:#214d35;font-variant-numeric:tabular-nums;white-space:nowrap}
 .round-progress progress{width:min(100%,12rem);height:.8rem;accent-color:#347653}
 #account-view{margin-top:1rem}
 #account-view>button{margin-bottom:.9rem}
@@ -530,8 +531,10 @@ const levelHelp = ['Hasta tres retos y una pista en el juego de detective.', 'Ha
 const palette = [['#eff2cb','#a5ae6d'],['#e0efcd','#98b072'],['#dbeee0','#83af91'],['#e8f0d8','#9db07a'],['#eef0d8','#abad80'],['#dcecdf','#88aa91']]
 let level = Math.max(0, levels.indexOf(params.get('nivel')))
 let active, round, activities, queue, run, dedicatedPage = false
+let roundTicker
 let randomMode = false
 const randomBags = new WeakMap()
+const previousQuestions = new WeakMap()
 function recordAttempt(correct) {
   if (run && !run.answers.has(round)) run.answers.set(round, correct)
 }
@@ -590,6 +593,7 @@ for (let course = 1; course <= 6; course++) {
     for (const other of byId('courses').children) other.removeAttribute('aria-current')
     item.setAttribute('aria-current', 'true')
     byId('activity').hidden = true
+    clearInterval(roundTicker)
     stopAudio()
     byId('menu').hidden = true
     const units = courses[course] ?? []
@@ -625,6 +629,7 @@ function pickRandomActivity(bank, previous) {
   return bag.splice(Math.max(0, next), 1)[0]
 }
 function selectUnit(unit, course, unitIndex) {
+  clearInterval(roundTicker)
   stopAudio()
   byId('activity').hidden = true
   activities = unit.activities
@@ -710,7 +715,14 @@ function startGame(name, random = false) {
   run = {id:globalThis.crypto?.randomUUID?.() ?? Date.now() + '-' + Math.random(), answers:new Map(), started:performance.now()}
   const maxRounds = gameCatalog[name][4] ?? 0
   const limit = Math.min(maxRounds, [3, 5, Infinity, Infinity][level])
-  queue = shuffled(activities[name]).slice(0, limit)
+  const bank = activities[name]
+  const previous = previousQuestions.get(bank) ?? new Set()
+  const fresh = shuffled(bank.filter(question => !previous.has(question)))
+  const reused = fresh.length < limit
+    ? shuffled(bank.filter(question => previous.has(question))).slice(0, limit - fresh.length)
+    : []
+  queue = shuffled([...fresh.slice(0, limit), ...reused])
+  previousQuestions.set(bank, new Set(queue))
   if (dedicatedPage) {
     params.set('prueba', name)
     params.set('nivel', levels[level])
@@ -722,6 +734,7 @@ function startGame(name, random = false) {
   byId('title').focus()
 }
 byId('switch').onclick = () => {
+  clearInterval(roundTicker)
   stopAudio()
   byId('activity').hidden = true
   byId('menu').hidden = false
@@ -775,6 +788,7 @@ function addReplay(label) {
   }
 }
 function render() {
+  clearInterval(roundTicker)
   stopAudio()
   byId('title').textContent = active
   feedback.textContent = ''
@@ -819,7 +833,16 @@ function render() {
   meter.max = questions.length
   meter.value = round
   meter.setAttribute('aria-label', 'Retos completados')
-  progress.append(document.createTextNode('Reto ' + (round + 1) + ' de ' + questions.length), meter)
+  const clock = document.createElement('span')
+  clock.className = 'round-timer'
+  const updateClock = () => {
+    const elapsed = Math.floor((performance.now() - run.started) / 1000)
+    const seconds = String(elapsed % 60).padStart(2, '0')
+    clock.textContent = 'Tiempo · ' + Math.floor(elapsed / 60) + ':' + seconds
+  }
+  updateClock()
+  roundTicker = setInterval(updateClock, 250)
+  progress.append(document.createTextNode('Reto ' + (round + 1) + ' de ' + questions.length), meter, clock)
   exercise.append(progress)
   if (active === 'Ordena el ciclo') {
     const [prompt, verses] = questions[round]
