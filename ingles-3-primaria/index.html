@@ -185,7 +185,8 @@ footer{border-color:#c5d9bd}
 .hero::before{background:linear-gradient(90deg,#10233ef5 0%,#172c57df 36%,#172c5733 67%,#172c5718 100%),url('londres.jpg') 62% center/cover no-repeat,#10233e}
 @media(max-width:600px){.hero::before{background:linear-gradient(180deg,#10233ef5 0%,#172c57b8 45%,#172c5726 100%),url('londres.jpg') 62% center/cover no-repeat,#10233e}}
 </style>
-<style>.global-rank-link{display:inline-flex;align-items:center;min-height:42px;padding:.55rem .75rem;background:#fff;color:#173454;border:1px solid #b8c9d8;border-radius:.65rem;font-weight:700;text-decoration:none}.global-rank-link:focus-visible{outline:3px solid #d58b18;outline-offset:2px}.ranking-embed body>header,.ranking-embed body>footer,.ranking-embed #rank-home,.ranking-embed .global-rank-link{display:none!important}.ranking-embed main{margin:0!important;padding:.35rem!important;max-width:none!important}.ranking-embed #ranking-page,.ranking-embed .ranking-page{margin:0!important}</style><script>if(window.parent!==window&&new URLSearchParams(location.search).get('rankingIntegrado')==='1')document.documentElement.classList.add('ranking-embed');</script></head>
+<style>.global-rank-link{display:inline-flex;align-items:center;min-height:42px;padding:.55rem .75rem;background:#fff;color:#173454;border:1px solid #b8c9d8;border-radius:.65rem;font-weight:700;text-decoration:none}.global-rank-link:focus-visible{outline:3px solid #d58b18;outline-offset:2px}.ranking-embed body>header,.ranking-embed body>footer,.ranking-embed #rank-home,.ranking-embed .global-rank-link{display:none!important}.ranking-embed main{margin:0!important;padding:.35rem!important;max-width:none!important}.ranking-embed #ranking-page,.ranking-embed .ranking-page{margin:0!important}</style><script>if(window.parent!==window&&new URLSearchParams(location.search).get('rankingIntegrado')==='1')document.documentElement.classList.add('ranking-embed');</script><link rel="stylesheet" href="vocabulario-unidades.css?v=1">
+</head>
 <body>
 <header class="game-header"><a class="brand" href="./"><img src="escudo-ingles-banderas.png" alt="" width="66" height="66"><span>Aventuras de Inglés<br><strong>English Adventures 3.º</strong></span></a><nav aria-label="Menú principal">
 <button id="sound" aria-pressed="true"><span class="glyph" aria-hidden="true">🔊</span>Sonido</button>
@@ -222,15 +223,16 @@ footer{border-color:#c5d9bd}
 <div class="hero"><div><h1>English<br><em>Adventures</em></h1><p>Aprende el vocabulario y las frases de la unidad con animales y dormitorios.</p><a class="cta" href="#curso">Elegir curso</a></div><img class="hero-art" src="portada.png" alt="Dos escolares con uniforme de Alma Mater juegan con bloques ABC"></div>
 <section id="curso"><h2>Elige tu curso</h2><nav id="courses" aria-label="Cursos"></nav><p id="availability"></p></section>
 <section id="units" hidden><h2 id="course-title" tabindex="-1"></h2><nav id="unit-list" aria-label="Temas"></nav><p id="unit-status" role="status"></p></section>
-<section id="menu" hidden><h2 id="unit-title" tabindex="-1"></h2><p id="unit-description"></p><nav id="levels" aria-label="Dificultad"></nav><p id="level-help"></p><nav id="games" aria-label="Actividades"></nav></section>
-<section id="activity" hidden><button id="switch">Cambiar de juego</button><h2 id="title" tabindex="-1"></h2><div id="exercise"></div><p id="feedback" role="status"></p></section>
+<section id="menu" hidden><h2 id="unit-title" tabindex="-1"></h2><p id="unit-description"></p><details id="vocabulario" class="vocabulary-section" hidden><summary>Vocabulario y pronunciación <span class="vocabulary-count" id="vocabulary-count"></span></summary><p>Toca una tarjeta para escuchar la palabra en inglés británico.</p><div id="vocabulary-cards"></div><p id="vocabulary-status" class="vocabulary-status" role="status"></p></details><nav id="levels" aria-label="Dificultad"></nav><p id="level-help"></p><nav id="games" aria-label="Actividades"></nav></section>
+<section id="activity" hidden><button id="switch">Cambiar de juego</button><a id="game-vocabulary" class="game-vocabulary" hidden>Vocabulario de la unidad</a><h2 id="title" tabindex="-1"></h2><div id="exercise"></div><p id="feedback" role="status"></p></section>
 </div></main>
 <footer><strong>★ Aventuras de Inglés</strong><span>Listen. Learn. Play.</span><span>Creador: Carlos Mercader Conesa</span></footer>
 <script src="unidad-1.js?v=2"></script>
 <script src="unidad-2.js?v=3"></script>
 <script src="juegos.js?v=2"></script>
 <script src="config.js"></script>
-<script src="voz-inglesa.js?v=2"></script>
+<script src="voz-inglesa.js?v=3"></script>
+<script src="vocabulario-unidades.js?v=1"></script>
 <script src="word-tools.js?v=2"></script>
 <script>
 const byId = id => document.getElementById(id)
@@ -641,6 +643,7 @@ function selectUnit(unit, course, unitIndex) {
   if (!activities) return
   byId('unit-title').textContent = unit.title
   byId('unit-description').textContent = unit.description
+  renderEnglishVocabulary(currentUnit, course)
   const levelNav = byId('levels')
   levelNav.replaceChildren()
   const drawLinks = () => {
@@ -892,6 +895,14 @@ function openActivityPage(unit, course, unitIndex, name, random = false) {
 }
 if (requestedGame && requestedUnit?.activities && Object.hasOwn(requestedUnit.activities, requestedGame)) {
   openActivityPage(requestedUnit, requestedCourse, requestedUnitIndex, requestedGame)
+} else if (requestedUnit && params.get('vocabulario') === '1') {
+  byId('courses').children[requestedCourse - 1].click()
+  byId('unit-list').children[requestedUnitIndex].click()
+  const vocabulary = byId('vocabulario')
+  if (!vocabulary.hidden) {
+    vocabulary.open = true
+    vocabulary.querySelector('summary').focus()
+  }
 }
 const linkedPanel = params.get('panel')
 if (linkedPanel === 'Ranking') {
