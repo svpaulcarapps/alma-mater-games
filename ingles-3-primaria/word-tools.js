@@ -61,7 +61,7 @@ const englishWordTools = (() => {
     return status;
   }
 
-  function hangman(host, unit = 1) {
+  function hangman(host, unit = 1, celebrate) {
     const bank = wordBanks[unit] ?? wordBanks[1];
     function play() {
       const [word, clue] = shuffled(bank.filter(([candidate]) => candidate !== lastWord.get(unit)))[0];
@@ -86,6 +86,7 @@ const englishWordTools = (() => {
           for (const key of keys.children) key.disabled = true;
           const hear = control('Hear the word', () => say(word, status));
           board.append(hear, control('Play again', play));
+          if (won) void celebrate(true, board);
           hear.focus();
         } else {
           status.textContent = (6 - misses) + ' guesses left.';
@@ -111,7 +112,7 @@ const englishWordTools = (() => {
     play();
   }
 
-  function alphabetTiles(host) {
+  function alphabetTiles(host, celebrate) {
     const board = element('div', '', 'english-word-tools');
     board.lang = 'en-GB';
     const toolbar = element('div', '', 'english-tools-menu');
@@ -149,6 +150,7 @@ const englishWordTools = (() => {
           status.textContent = 'Correct! The missing letter was ' + letter + '.';
           for (const key of keys.children) key.disabled = true;
           say(letter, status);
+          void celebrate(true, content);
         }));
         content.replaceChildren(element('p', 'Which letter is missing?'), slots, keys, status, again);
         return;
@@ -166,6 +168,7 @@ const englishWordTools = (() => {
           slots.textContent = sequence.map((character, i) => i < next ? character : '＿').join(' ');
           status.textContent = next === sequence.length ? 'Well done! Your tiles are in order.' : 'Correct. Choose the next letter.';
           say(letter, status);
+          void celebrate(next === sequence.length, content);
         });
         keys.append(button);
       }
