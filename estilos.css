@@ -35,3 +35,6 @@ main { width: min(96%, 78rem); margin: auto; padding: 0 0 2rem; }
 .materias p { margin: .15rem 0 0; color: #624725; font-size: .85rem; }
 @media (max-width: 55rem) { .materias { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 34rem) { .juegos { grid-template-columns: 1fr; } }
+
+.naturales { --claro: #397747; --oscuro: #153d2b; --boton: #25633b; }
+@media (min-width: 55.01rem) { .juegos, .materias { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
