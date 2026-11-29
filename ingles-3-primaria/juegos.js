@@ -14,9 +14,6 @@ const gameCatalog = {
   'Teoría': [null, 8, 'Repasa el vocabulario y las frases de la unidad.', null, 0]
 };
 
-// Iconos de las actividades (emojis), indexados por el campo de icono de gameCatalog
-const iconEmoji = ['🐾', '🔎', '🧩', '❓', '🛏️', '🧸', '📍', '🗺️', '📖', '🎈', '⭐'];
-
 // Temas de la app: 3.º de Primaria
 const courses = {
   3: [englishUnit1, englishUnit2]
