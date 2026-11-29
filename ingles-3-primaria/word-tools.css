@@ -1,0 +1,11 @@
+.english-tools-menu,.english-letter-grid{display:flex;flex-wrap:wrap;gap:.55rem;margin:.7rem 0}
+.english-word-tools .english-letter{appearance:none;min-width:2.7rem;min-height:2.7rem;padding:.4rem;border:2px solid #63708b;border-radius:.55rem;box-shadow:0 2px 0 #63708b;background:#f8ecd2;color:#142846;font:800 1.05rem system-ui;cursor:pointer}
+.english-letter[data-colour="1"]{background:#d2ecf9}
+.english-letter[data-colour="2"]{background:#e4ddfa}
+.english-letter[data-colour="3"]{background:#d8efdc}
+.english-letter[data-colour="4"]{background:#ffdfd9}
+.english-word-tools button:disabled{opacity:.5;cursor:default}
+.english-tools-menu button[aria-pressed="true"]{outline:2px solid #253e76;outline-offset:2px}
+.english-word-display{font-size:clamp(1.25rem,5vw,2.2rem);font-weight:800;letter-spacing:.08em;overflow-wrap:anywhere;margin:.55rem 0}
+.english-petals{color:#a82d5c;font-size:1.4rem;min-height:1.85rem}
+.english-word-status{font-weight:650;min-height:1.5em}
