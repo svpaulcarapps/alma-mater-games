@@ -1,5 +1,5 @@
 * { box-sizing: border-box; }
-body { margin: 0; background: radial-gradient(ellipse at top, #fff9e7, #f0d8ae); color: #101a30; font-family: ui-rounded, "Arial Rounded MT Bold", system-ui, sans-serif; min-height: 100vh; }
+body { margin: 0; background: linear-gradient(180deg, transparent 54%, #050d22 100%) top center / 100% min(90vw, 62rem) no-repeat, url(cielo-alma-mater.jpg) top center / max(100%, 62rem) auto no-repeat, #050d22; color: #101a30; font-family: ui-rounded, "Arial Rounded MT Bold", system-ui, sans-serif; min-height: 100vh; }
 main { width: min(96%, 78rem); margin: auto; padding: 0 0 2rem; }
 .portada { position: relative; display: grid; place-items: center; isolation: isolate; min-height: clamp(10rem, 23vw, 19rem); overflow: hidden; }
 .portada::before, .portada::after { content: ""; position: absolute; inset-block: 0; width: 24%; z-index: -1; background-repeat: no-repeat; background-size: contain; }
@@ -13,11 +13,11 @@ main { width: min(96%, 78rem); margin: auto; padding: 0 0 2rem; }
   display: block;
   width: 100%;
   height: auto;
-  filter: drop-shadow(0 .2rem .25rem #57391244);
+  filter: drop-shadow(0 .2rem .25rem #02091592);
 }
 .juegos, .materias { display: grid; gap: clamp(.65rem, 1.8vw, 1.4rem); }
 .juegos { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-.juego { display: flex; flex-direction: column; align-items: center; gap: .85rem; text-align: center; padding: clamp(.8rem, 2.1vw, 1.6rem); border: 3px solid #e4aa25; border-radius: 1.8rem; box-shadow: 0 .35rem .85rem #56381746, inset 0 0 0 2px #ffe8a3; background: radial-gradient(ellipse at 50% 0%, var(--claro), var(--oscuro) 78%); }
+.juego { display: flex; flex-direction: column; align-items: center; gap: .85rem; text-align: center; padding: clamp(.8rem, 2.1vw, 1.6rem); border: 3px solid #e4aa25; border-radius: 1.8rem; box-shadow: 0 .35rem .85rem #0107169c, inset 0 0 0 2px #ffe8a3; background: radial-gradient(ellipse at 50% 0%, var(--claro), var(--oscuro) 78%); }
 .mates { --claro: #1267e9; --oscuro: #061b73; --boton: #0648af; }
 .lengua { --claro: #c61c4a; --oscuro: #620824; --boton: #a30833; }
 .escudo { display: block; width: clamp(7rem, 22vw, 15rem); height: auto; aspect-ratio: 1; object-fit: contain; filter: drop-shadow(0 .25rem .28rem #0007); }

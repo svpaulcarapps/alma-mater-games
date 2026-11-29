@@ -142,6 +142,35 @@ header,.game-header,#ranking-page{background:#fbfefa;border-color:#c4d9bc;color:
 #games .animal-icon{width:clamp(3.25rem,6vw,4rem)}
 .theory-map h4{display:flex;align-items:center;gap:.35rem}
 .theory-map .animal-icon{width:3.25rem}
+#games .theory-link{grid-column:1/-1;min-height:82px;background:#e6f2df;border-color:#a1bc93}
+#games .random-link{min-height:82px;background:#eef4e5}
+#exercise .answers button{min-height:48px}
+.round-progress{display:flex;align-items:center;gap:.75rem;margin:.6rem 0 1rem;font-weight:750}
+.round-progress progress{width:min(100%,12rem);height:.8rem;accent-color:#347653}
+#account-view{margin-top:1rem}
+#account-view>button{margin-bottom:.9rem}
+#pupil-link{display:none}
+#app .account-page{min-height:17rem;margin:0}
+#app h1{font-size:clamp(1.8rem,5vw,3.1rem);line-height:1.08;margin:.4rem 0 1rem}
+#app .eyebrow{font-size:.8rem;font-weight:850;color:#315c42}
+#app .account-form{max-width:36rem}
+#app .account-form label{display:grid;gap:.3rem;font-weight:700}
+#app input,#app select{min-height:44px;width:100%;border:1px solid #9fbd9c;border-radius:.6rem;background:#fff;color:#153628;padding:.5rem .65rem;font:inherit}
+#app .account-tabs,#app .account-actions,#app .character-choices,#app .motion-actions{display:flex;flex-wrap:wrap;gap:.65rem;margin:.85rem 0}
+#app .secondary{background:#ecf5e6;border-color:#a7c29e}
+#app [aria-pressed="true"]{border-color:#367758;box-shadow:inset 0 0 0 1px #367758}
+#app .account-card{display:flex;flex-wrap:wrap;align-items:center;gap:1rem}
+#app .pupil-avatar{width:6rem;max-width:100%;height:auto}
+#app #avatar-preview .pupil-avatar{width:9rem}
+#app .character-choice{display:inline-grid;justify-items:center;margin:.24rem}
+#app .character-choice .pupil-avatar{width:3rem}
+#app .motion-still .sprite-frame:not(.frame-0){display:none}
+#app .pupil-avatar:not(.motion-still) .sprite-frame{visibility:hidden;animation:celebration-frame 1.6s steps(1,end) infinite}
+#app .pupil-avatar .frame-1{animation-delay:.4s}
+#app .pupil-avatar .frame-2{animation-delay:.8s}
+#app .pupil-avatar .frame-3{animation-delay:1.2s}
+@media(prefers-reduced-motion:reduce){#app .pupil-avatar:not(.motion-still) .sprite-frame{visibility:hidden;animation:none}#app .pupil-avatar:not(.motion-still) .frame-0{visibility:visible}}
+#exercise > .animal-icon{display:block;width:6rem;margin:.5rem 0;border-radius:1rem;background-color:#eaf4e4}
 @media(max-width:600px){.hero::before{background-image:linear-gradient(180deg,#143328f2 0%,#173d29c9 52%,#21492e40 100%),url('jardin-de-ciencias.jpg')}}
 section{background:#f9fcf5;border-color:#ccddc1}
 header nav button{color:#1b392c}
@@ -158,7 +187,7 @@ footer{border-color:#c5d9bd}
 <button id="sound" aria-pressed="true"><span class="glyph" aria-hidden="true">🔊</span>Sonido</button>
 <button data-panel="Ranking"><span class="glyph" aria-hidden="true">🏆</span>Ranking</button>
 <button data-panel="Mi cuenta"><span class="glyph" aria-hidden="true">👤</span>Mi cuenta</button>
-<button data-panel="Profesor"><span class="glyph" aria-hidden="true">🧑‍🏫</span>Profesor</button>
+<button id="teacher-link" data-panel="Profesor"><span class="glyph" aria-hidden="true">🧑‍🏫</span>Profesor</button>
 <button data-panel="Cómo se juega"><span class="glyph" aria-hidden="true">📖</span>Cómo se juega</button>
 <a class="svp-portal-link" href="https://svpaulcarapps.github.io/alma-mater-games/"><img class="juegos-icono" src="https://svpaulcarapps.github.io/alma-mater-games/alma-mater-games-icono-12.png" width="35" height="35" alt=""> Volver a juegos</a><span class="level-tag">NATURALES · PRIMARIA</span></nav></header>
 <dialog id="panel" aria-labelledby="panel-title"><h2 id="panel-title"></h2><p id="panel-content" role="status"></p>
@@ -179,6 +208,11 @@ footer{border-color:#c5d9bd}
   <div id="rank-results"></div>
   <button id="rank-home">¡A jugar! →</button>
 </section>
+<div id="account-view" hidden>
+  <button id="account-home">← Volver al juego</button>
+  <p id="account-loading" role="status"></p>
+  <div id="app" tabindex="-1"></div>
+</div>
 <div id="game-content">
 
 <div class="hero"><div><h1>Guardianes de<br><em>la Naturaleza</em></h1><p>Observa, clasifica y descubre cómo viven los animales.</p><a class="cta" href="#curso">Elegir curso</a></div><img class="hero-art" src="ninos-explorando.png" alt="Dos escolares con uniforme observan un caracol con una lupa"></div>
@@ -188,7 +222,7 @@ footer{border-color:#c5d9bd}
 <section id="activity" hidden><button id="switch">Cambiar de juego</button><h2 id="title" tabindex="-1"></h2><div id="exercise"></div><p id="feedback" role="status"></p></section>
 </div></main>
 <footer><strong>★ Guardianes de la Naturaleza</strong><span>Observa. Clasifica. Descubre.</span><span>Creador: Carlos Mercader Conesa</span><a href="https://svpaulcarapps.github.io/aventuras-matematicas/"><img src="https://svpaulcarapps.github.io/aventuras-matematicas/assets/art/oaoa-logo-v5.webp" alt="" width="28" height="28"> Aventuras Matemáticas ↗</a></footer>
-<script src="juegos.js?v=2"></script>
+<script src="juegos.js?v=3"></script>
 <script src="config.js"></script>
 <script>
 const byId = id => document.getElementById(id)
@@ -218,14 +252,14 @@ function animalIcon(index) {
 let soundOn = true
 const panel = byId('panel')
 const oaoaBase = 'https://svpaulcarapps.github.io/aventuras-matematicas/'
-const oaoaAccountUrl = oaoaBase + '?cuenta=lengua'
+const oaoaAccountService = 'https://script.google.com/macros/s/AKfycbzmig6AICLgEwQEpHXZt1Mkgc3opXDwvyDG1hSLKZMzZMzZqyf4ALBCoiL9AyapN4YC/exec'
 let token = ''
 try { token = sessionStorage.getItem('oaoa-session') ?? '' } catch {}
 const avatarRenderer = () => import(oaoaBase + 'avatar.js?v=20261121-capirote-bajo')
 let playerAvatar
 async function loadPlayerAvatar() {
   if (!token) return {}
-  if (!playerAvatar) playerAvatar = fetch('https://script.google.com/macros/s/AKfycbzmig6AICLgEwQEpHXZt1Mkgc3opXDwvyDG1hSLKZMzZMzZqyf4ALBCoiL9AyapN4YC/exec', {
+  if (!playerAvatar) playerAvatar = fetch(oaoaAccountService, {
     method:'POST', headers:{'Content-Type':'text/plain;charset=utf-8'}, credentials:'omit',
     body:JSON.stringify({path:'/api/accounts',method:'GET',query:{},body:null,headers:{},token}),
     signal:AbortSignal.timeout(15000)
@@ -275,9 +309,96 @@ function coinBadge(amount,label='monedas de práctica') {
   badge.append(symbol,document.createTextNode(amount + ' ' + label))
   return badge
 }
-function openAccount() {
+const accountView = byId('account-view')
+const accountStatus = byId('account-loading')
+let accountReady
+let returnToRanking = false
+
+function installOaoaAccountBridge() {
+  const nativeFetch = window.fetch.bind(window)
+  window.fetch = async (input, options = {}) => {
+    if (typeof input !== 'string' || !/^\/api\/accounts(?:\?|$)/.test(input)) {
+      return nativeFetch(input, options)
+    }
+    const url = new URL(input, location.origin)
+    try {
+      const response = await nativeFetch(oaoaAccountService, {
+        method: 'POST', credentials: 'omit',
+        headers: {'Content-Type': 'text/plain;charset=utf-8'},
+        signal: AbortSignal.timeout(20000),
+        body: JSON.stringify({
+          path: url.pathname,
+          method: options.method ?? 'GET',
+          query: Object.fromEntries(url.searchParams),
+          body: options.body ? JSON.parse(options.body) : null,
+          headers: options.headers ?? {},
+          token
+        })
+      })
+      const result = await response.json()
+      if (!response.ok || !result.body) throw Error('Respuesta inválida')
+      if (Object.hasOwn(result.body, 'sessionToken')) {
+        token = result.body.sessionToken || ''
+        playerAvatar = undefined
+        try {
+          if (token) sessionStorage.setItem('oaoa-session', token)
+          else sessionStorage.removeItem('oaoa-session')
+        } catch {}
+        delete result.body.sessionToken
+      }
+      return new Response(JSON.stringify(result.body), {
+        status: result.status ?? 200, headers: {'Content-Type': 'application/json'}
+      })
+    } catch {
+      throw Error('No se pudo conectar con tu cuenta. Vuelve a intentarlo.')
+    }
+  }
+}
+
+function closeAccount() {
+  accountView.hidden = true
+  rankPage.hidden = !returnToRanking
+  byId('game-content').hidden = returnToRanking
+  const url = new URL(location.href)
+  url.searchParams.delete('cuenta')
+  history.replaceState(null, '', url)
+  document.querySelector('[data-panel="Mi cuenta"]').focus()
+  if (returnToRanking) showRanking()
+}
+byId('account-home').onclick = closeAccount
+
+async function openAccount() {
   stopAudio()
-  location.assign(oaoaAccountUrl)
+  if (accountView.hidden) returnToRanking = !rankPage.hidden
+  rankPage.hidden = true
+  byId('game-content').hidden = true
+  accountView.hidden = false
+  const url = new URL(location.href)
+  url.searchParams.set('cuenta', '1')
+  history.replaceState(null, '', url)
+  accountStatus.textContent = 'Cargando tu cuenta…'
+  try {
+    if (!accountReady) {
+      accountReady = import(oaoaBase + 'accounts-ui.js?v=20261124-cuentas-tangram')
+        .then(async ({setupAccounts}) => {
+          installOaoaAccountBridge()
+          await setupAccounts({
+            leave: show => show(),
+            home: closeAccount,
+            onAccount: () => { playerAvatar = undefined }
+          })
+          delete window.oaoaOpenAccounts
+        })
+    }
+    await accountReady
+    if (accountView.hidden) return
+    accountStatus.textContent = ''
+    byId('pupil-link').click()
+    byId('app').focus()
+  } catch {
+    accountReady = undefined
+    accountStatus.replaceChildren(document.createTextNode('No se pudo abrir tu cuenta. '), button('Reintentar', openAccount))
+  }
 }
 const progressRoutes = Object.fromEntries(
   Object.entries(gameCatalog).filter(([, [route]]) => route).map(([name, [route]]) => [name, route])
@@ -352,6 +473,12 @@ async function showRanking() {
 }
 function openRanking() {
   stopAudio()
+  if (!accountView.hidden) {
+    accountView.hidden = true
+    const url = new URL(location.href)
+    url.searchParams.delete('cuenta')
+    history.replaceState(null, '', url)
+  }
   byId('rank-scope').textContent = naturalesProgressUrl && token ? 'Estás consultando el ranking de tu clase.' : 'Estás consultando tus partidas en este dispositivo.'
   byId('game-content').hidden = true
   rankPage.hidden = false
@@ -511,19 +638,6 @@ function selectUnit(unit, course, unitIndex) {
   const drawLinks = () => {
   byId('level-help').textContent = levelHelp[level]
   nav.replaceChildren()
-  if (Object.keys(activities).some(name => Object.hasOwn(progressRoutes, name) && activities[name].length)) {
-    const random = button('Actividad al azar', () => {
-      const name = pickRandomActivity(activities, active)
-      if (!name) return
-      if (dedicatedPage) { startGame(name, true); return }
-      params.set('curso', String(course))
-      params.set('unidad', String(unitIndex + 1))
-      history.pushState(null, '', '?' + params)
-      openActivityPage(unit, course, unitIndex, name, true)
-    })
-    addIcon(random, 10)
-    nav.append(random)
-  }
   for (const name of Object.keys(activities)) {
     const item = dedicatedPage ? button(name, () => startGame(name)) : document.createElement('a')
     if (!dedicatedPage) {
@@ -541,6 +655,7 @@ function selectUnit(unit, course, unitIndex) {
         openActivityPage(unit, course, unitIndex, name)
       }
     }
+    if (name === 'Teoría') item.classList.add('theory-link')
     const colors = palette[icons[name] % palette.length]
     item.style.setProperty('--game-bg', colors[0])
     item.style.setProperty('--game-edge', colors[1])
@@ -555,6 +670,20 @@ function selectUnit(unit, course, unitIndex) {
     item.replaceChildren(copy)
     item.prepend(animalIcon(gameCatalog[name][3]))
     nav.append(item)
+  }
+  if (Object.keys(activities).some(name => Object.hasOwn(progressRoutes, name) && activities[name].length)) {
+    const random = button('Actividad al azar', () => {
+      const name = pickRandomActivity(activities, active)
+      if (!name) return
+      if (dedicatedPage) { startGame(name, true); return }
+      params.set('curso', String(course))
+      params.set('unidad', String(unitIndex + 1))
+      history.pushState(null, '', '?' + params)
+      openActivityPage(unit, course, unitIndex, name, true)
+    })
+    random.className = 'random-link'
+    addIcon(random, 10)
+    nav.append(random)
   }
   }
   for (const [index, name] of levels.entries()) {
@@ -579,9 +708,9 @@ function startGame(name, random = false) {
   active = name
   round = 0
   run = {id:globalThis.crypto?.randomUUID?.() ?? Date.now() + '-' + Math.random(), answers:new Map(), started:performance.now()}
-  queue = shuffled(activities[name])
-  if (level === 0) queue = queue.slice(0, 3)
-  if (level === 1) queue = queue.slice(0, 5)
+  const maxRounds = gameCatalog[name][4] ?? 0
+  const limit = Math.min(maxRounds, [3, 5, Infinity, Infinity][level])
+  queue = shuffled(activities[name]).slice(0, limit)
   if (dedicatedPage) {
     params.set('prueba', name)
     params.set('nivel', levels[level])
@@ -684,7 +813,14 @@ function render() {
     addReplay('Volver a jugar')
     return
   }
-  paragraph('Reto ' + (round + 1) + ' de ' + questions.length)
+  const progress = document.createElement('div')
+  progress.className = 'round-progress'
+  const meter = document.createElement('progress')
+  meter.max = questions.length
+  meter.value = round
+  meter.setAttribute('aria-label', 'Retos completados')
+  progress.append(document.createTextNode('Reto ' + (round + 1) + ' de ' + questions.length), meter)
+  exercise.append(progress)
   if (active === 'Ordena el ciclo') {
     const [prompt, verses] = questions[round]
     paragraph(prompt)
@@ -713,8 +849,9 @@ function render() {
     }), document.createTextNode(' '), button('Reiniciar orden', render))
     return
   }
-  const [text, question, options, explanation, correction] = questions[round]
+  const [text, question, options, explanation, correction, illustration] = questions[round]
   paragraph(text, 'blockquote')
+  if (illustration !== undefined) exercise.append(animalIcon(illustration))
   if (question) paragraph(question)
   const answers = document.createElement('div')
   answers.className = 'answers'
