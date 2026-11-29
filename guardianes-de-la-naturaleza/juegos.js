@@ -1,4 +1,5 @@
 const gameCatalog = {
+  ...lifeGames,
   '¿Qué invertebrado es?': ['grupos', 4, 'Clasifica animales en sus seis grupos.', 3, 6],
   'Partes del cuerpo': ['cuerpo', 6, 'Reconoce antenas, patas, conchas y otras estructuras.', 5, 5],
   '¿Cómo viven?': ['vida', 7, 'Descubre cómo se alimentan, se desplazan y se reproducen.', 4, 6],
@@ -9,7 +10,7 @@ const gameCatalog = {
 
 const courses = {
   3: [
-    { title: '1. Se hace camino al mirar' },
+    firstNatureUnit,
     {
       title: '2. Estás para una foto',
       description: 'Los animales invertebrados · Descubre sus grupos, sus partes y sus funciones vitales.',

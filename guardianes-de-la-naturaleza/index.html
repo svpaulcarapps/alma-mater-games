@@ -223,7 +223,8 @@ footer{border-color:#c5d9bd}
 <section id="activity" hidden><button id="switch">Cambiar de juego</button><h2 id="title" tabindex="-1"></h2><div id="exercise"></div><p id="feedback" role="status"></p></section>
 </div></main>
 <footer><strong>★ Guardianes de la Naturaleza</strong><span>Observa. Clasifica. Descubre.</span><span>Creador: Carlos Mercader Conesa</span><a href="https://svpaulcarapps.github.io/aventuras-matematicas/"><img src="https://svpaulcarapps.github.io/aventuras-matematicas/assets/art/oaoa-logo-v5.webp" alt="" width="28" height="28"> Aventuras Matemáticas ↗</a></footer>
-<script src="juegos.js?v=4"></script>
+<script src="unidad-1.js?v=1"></script>
+<script src="juegos.js?v=5"></script>
 <script src="config.js"></script>
 <script>
 const byId = id => document.getElementById(id)
@@ -628,7 +629,9 @@ function pickRandomActivity(bank, previous) {
   const next = bag.findIndex(name => name !== previous)
   return bag.splice(Math.max(0, next), 1)[0]
 }
+let currentTheory
 function selectUnit(unit, course, unitIndex) {
+  currentTheory = unit.theory
   clearInterval(roundTicker)
   stopAudio()
   byId('activity').hidden = true
@@ -673,7 +676,9 @@ function selectUnit(unit, course, unitIndex) {
     item.setAttribute('aria-label',name)
     copy.append(title,detail)
     item.replaceChildren(copy)
-    item.prepend(animalIcon(gameCatalog[name][3]))
+    const animal = currentTheory ? null : gameCatalog[name][3]
+    if (animal == null) addIcon(item, icons[name])
+    else item.prepend(animalIcon(animal))
     nav.append(item)
   }
   if (Object.keys(activities).some(name => Object.hasOwn(progressRoutes, name) && activities[name].length)) {
@@ -794,6 +799,23 @@ function render() {
   feedback.textContent = ''
   exercise.replaceChildren()
   if (active === 'Teoría') {
+    if (currentTheory) {
+      const map = document.createElement('ul')
+      map.className = 'theory-map'
+      for (const [title, text] of currentTheory) {
+        const card = document.createElement('li')
+        const heading = document.createElement('h4')
+        const description = document.createElement('p')
+        heading.textContent = title
+        description.textContent = text
+        card.append(heading, description)
+        map.append(card)
+      }
+      exercise.append(map, button('Escuchar el esquema', () => speak(
+        currentTheory.map(entry => entry.join('. ')).join(' ')
+      )))
+      return
+    }
     paragraph('Idea principal', 'h3')
     paragraph('Los invertebrados son animales que carecen de columna vertebral.')
     paragraph('Los seis grupos', 'h3')
