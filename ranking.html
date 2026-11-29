@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ranking general · Alma Mater Games</title>
+<style>
+:root{color-scheme:light;font:100%/1.5 system-ui,sans-serif;color:#17304c;background:#eef5f9}*{box-sizing:border-box}
+body{margin:0}main{max-width:74rem;margin:auto;padding:clamp(1rem,4vw,2.5rem)}
+header{background:#143b61;color:white;padding:1.25rem;border-radius:1rem;display:flex;gap:1.2rem;align-items:center;flex-wrap:wrap}
+header img{width:72px;height:72px;object-fit:contain}h1,h2,p{margin:.25rem 0}.return{color:#123454;background:#fff;text-decoration:none;margin-left:auto;border-radius:.6rem;padding:.65rem .85rem;font-weight:700}
+.search,.subject,.choices{background:white;border:1px solid #bad1e1;border-radius:1rem;padding:1rem;margin-top:1rem}
+.search{display:grid;grid-template-columns:2fr 1fr 1fr;gap:1rem}.search label{display:grid;gap:.35rem;font-weight:700}
+input,select,button{font:inherit;color:inherit;border:1px solid #8aa9bd;border-radius:.55rem;background:#fff;padding:.5rem .65rem;min-height:44px}
+input,select{width:100%}button{cursor:pointer}button[aria-pressed=true]{background:#143b61;color:white;border-color:#143b61}
+:focus-visible{outline:3px solid #a95a13;outline-offset:3px}.choices{display:flex;gap:.5rem;flex-wrap:wrap}.choices button:hover{border-color:#e5942a}
+.subject iframe{width:100%;height:365px;border:0;display:block;margin-top:.5rem}.subject>p>a{font-weight:650;color:#16486f}
+.subject>h2{font-size:1.25rem}.subject[hidden],.choices[hidden]{display:none}
+@media(max-width:660px){.search{grid-template-columns:1fr 1fr;gap:.65rem}.search label:first-child{grid-column:1/-1}.return{margin-left:0}}
+</style>
+</head>
+<body><main>
+<header><img src="alma-mater-games-icono.png" alt=""><div><p>Alma Mater Games</p><h1>Ranking general</h1></div><a class="return" id="return" href="./">← Volver a Alma Mater Games</a></header>
+<section class="search" aria-label="Filtros de clasificación">
+<label>Buscar una prueba <input id="search" type="search" placeholder="Ej.: dictado o invertebrados" autocomplete="off"></label>
+<label>Materia <select id="subject"><option value="">Todas las materias</option></select></label>
+<label>Nivel <select id="level"><option value="">Todos los niveles</option><option value="1">1 · Empiezo</option><option value="2">2 · Avanzo</option><option value="3">3 · Reto</option><option value="4">4 · Experto</option></select></label>
+</section>
+<div id="choices" class="choices" aria-label="Pruebas encontradas" hidden></div>
+<p id="status" role="status"></p>
+<div id="results"></div>
+</main>
+<script>
+const catalog = [{"id":"mates","name":"Mates","path":"/aventuras-matematicas/","tests":[["Problemas de suma y resta","problems"],["Suma en árbol","add"],["Resta en árbol","subtract"],["Rocódromo","climb"],["Suma en vestidos","dresses"],["Sacos de Paco","sacks"],["Reto de Paco","sackhunt"],["Problemas de multiplicación","multiply"],["El geoplano","geoboard"],["El tangram","tangram"],["Multiplicación del tiburón","shark"],["Técnica italiana","italian"]]},{"id":"lengua","name":"Lengua","path":"/el-secreto-de-las-palabras/","tests":[["Lecturas comprensivas","lectura"],["Sustantivos","sustantivos"],["Tipos de texto","textos"],["Ortografía","ortografia"],["Tipos de rima","rima"],["Detective de faltas","faltas"],["Ordena los versos","versos"],["Completa el poema","completa"],["Dictado en audio","dictado"],["Sinónimos y antónimos",null],["Mensajes y señales",null],["Lenguas y lugares",null],["Adjetivos en acción",null],["Pon el punto",null],["Palabras grandes y pequeñas",null],["Describe tu avatar",null],["Campos semánticos",null],["Sustantivos colectivos",null],["Escribe tu poema",null]]},{"id":"naturales","name":"Naturales","path":"/alma-mater-games/guardianes-de-la-naturaleza/","tests":[["¿Está vivo?","seres-vivos"],["Las funciones vitales","funciones-vitales"],["Células y reinos","celulas-y-reinos"],["Explora los ecosistemas","ecosistemas"],["¿Qué invertebrado es?","grupos"],["Partes del cuerpo","cuerpo"],["¿Cómo viven?","vida"],["Detective de invertebrados","detective"],["Ordena el ciclo","ciclo"]]},{"id":"ingles","name":"Inglés","path":"/alma-mater-games/ingles-3-primaria/","tests":[["Word Hangman",null],["Alphabet Tiles",null],["Identifica el animal","identifica-animal"],["Describe el animal","describe-animal"],["Singular o plural","singular-plural"],["Preguntas breves","preguntas-breves"],["Reconoce el objeto","reconoce-objeto"],["Esto es o estos son","esto-es"],["Hay o no hay","hay"],["Dónde está","donde-esta"]]},{"id":"religion","name":"Religión","path":"/alma-mater-games/religion-3-primaria/","tests":[["El relato de Noé","religion-1"],["Antes y después","religion-2"],["Una misión para ayudar","religion-3"]]},{"id":"sociales","name":"Sociales","path":"/alma-mater-games/sociales-3-primaria/","tests":[["Convivimos","sociales-4"],["Mi localidad","sociales-5"],["Cruza con cuidado","sociales-6"],["Así nos organizamos","sociales-7"]]}]
+const byId = id => document.getElementById(id)
+const subject = byId('subject'), search = byId('search'), level = byId('level')
+const choices = byId('choices'), results = byId('results'), status = byId('status')
+const page = new URL(location.href)
+const source = catalog.find(item => item.id === page.searchParams.get('desde'))
+if (source) {
+  byId('return').href = source.path
+  byId('return').textContent = '← Volver a ' + source.name
+}
+for (const item of catalog) subject.add(new Option(item.name, item.id))
+const normalized = value => value.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLocaleLowerCase('es')
+let selected = null
+function rankingUrl(item, route, embedded) {
+  const url = new URL(item.path, location.origin)
+  url.searchParams.set('panel', 'Ranking')
+  if (route) url.searchParams.set('ruta', route)
+  if (level.value) url.searchParams.set('nivelRanking', level.value)
+  if (embedded) url.searchParams.set('rankingIntegrado', '1')
+  return url
+}
+function addRanking(item, test) {
+  const section = document.createElement('section')
+  section.className = 'subject'
+  const heading = document.createElement('h2')
+  heading.textContent = item.name + (test ? ' · ' + test[0] : '')
+  section.append(heading)
+  const link = document.createElement('a')
+  if (test && !test[1]) {
+    const description = document.createElement('p')
+    description.textContent = 'Esta prueba es de práctica y no suma puntos.'
+    link.href = item.path
+    link.textContent = 'Abrir ' + item.name
+    section.append(description, link)
+  } else {
+    const frame = document.createElement('iframe')
+    frame.title = 'Clasificación de ' + heading.textContent
+    frame.loading = 'lazy'
+    frame.src = rankingUrl(item, test?.[1], true)
+    frame.addEventListener('load', () => {
+      const body = frame.contentDocument?.body
+      if (!body) return
+      const observer = new ResizeObserver(() => {
+        const ranking = body.querySelector('#ranking-page,.ranking-page')
+        if (ranking && !ranking.hidden) frame.style.height = Math.max(200, ranking.offsetHeight + 40) + 'px'
+      })
+      const ranking = body.querySelector('#ranking-page,.ranking-page')
+      if (ranking) observer.observe(ranking)
+      else {
+        const watch = new MutationObserver(() => {
+          const panel = body.querySelector('.ranking-page')
+          if (panel) { observer.observe(panel); watch.disconnect() }
+        })
+        watch.observe(body, {childList:true,subtree:true})
+      }
+    })
+    const fallback = document.createElement('p')
+    link.href = rankingUrl(item, test?.[1], false)
+    link.textContent = 'Abrir clasificación de ' + item.name
+    fallback.append(link)
+    section.append(frame, fallback)
+  }
+  results.append(section)
+}
+function render() {
+  const items = catalog.filter(item => !subject.value || item.id === subject.value)
+  const query = normalized(search.value.trim())
+  const matches = items.flatMap(item => item.tests.filter(test => !query || normalized(item.name + ' ' + test[0]).includes(query)).map(test => ({item,test})))
+  choices.replaceChildren()
+  choices.hidden = !query && !subject.value
+  if (!choices.hidden) for (const {item,test} of matches) {
+    const button = document.createElement('button')
+    button.type = 'button'
+    button.textContent = subject.value ? test[0] : item.name + ' · ' + test[0]
+    button.setAttribute('aria-pressed', String(selected?.test === test))
+    button.addEventListener('click', () => {
+      selected = selected?.test === test ? null : {item,test}
+      render()
+      const replacement = [...choices.children].find(control => control.textContent === button.textContent)
+      replacement?.focus()
+    })
+    choices.append(button)
+  }
+  status.textContent = choices.hidden ? '' : matches.length ? matches.length + (matches.length === 1 ? ' prueba encontrada.' : ' pruebas encontradas.') : 'No se encontraron pruebas. Prueba con otro nombre.'
+  results.replaceChildren()
+  if (selected) addRanking(selected.item, selected.test)
+  else if (!query) for (const item of items) addRanking(item)
+  else if (matches.length === 1) addRanking(matches[0].item, matches[0].test)
+  else if (matches.length) status.textContent += ' Elige una para ver su clasificación.'
+}
+search.addEventListener('input', () => {selected = null; render()})
+subject.addEventListener('change', () => {selected = null; render()})
+level.addEventListener('change', render)
+render()
+</script>
+</body></html>

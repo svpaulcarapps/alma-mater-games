@@ -185,11 +185,11 @@ footer{border-color:#c5d9bd}
 .hero::before{background:linear-gradient(90deg,#10233ef5 0%,#172c57df 36%,#172c5733 67%,#172c5718 100%),url('londres.jpg') 62% center/cover no-repeat,#10233e}
 @media(max-width:600px){.hero::before{background:linear-gradient(180deg,#10233ef5 0%,#172c57b8 45%,#172c5726 100%),url('londres.jpg') 62% center/cover no-repeat,#10233e}}
 </style>
-</head>
+<style>.global-rank-link{display:inline-flex;align-items:center;min-height:42px;padding:.55rem .75rem;background:#fff;color:#173454;border:1px solid #b8c9d8;border-radius:.65rem;font-weight:700;text-decoration:none}.global-rank-link:focus-visible{outline:3px solid #d58b18;outline-offset:2px}.ranking-embed body>header,.ranking-embed body>footer,.ranking-embed #rank-home,.ranking-embed .global-rank-link{display:none!important}.ranking-embed main{margin:0!important;padding:.35rem!important;max-width:none!important}.ranking-embed #ranking-page,.ranking-embed .ranking-page{margin:0!important}</style><script>if(window.parent!==window&&new URLSearchParams(location.search).get('rankingIntegrado')==='1')document.documentElement.classList.add('ranking-embed');</script></head>
 <body>
 <header class="game-header"><a class="brand" href="./"><img src="escudo-ingles-banderas.png" alt="" width="66" height="66"><span>Aventuras de Inglés<br><strong>English Adventures 3.º</strong></span></a><nav aria-label="Menú principal">
 <button id="sound" aria-pressed="true"><span class="glyph" aria-hidden="true">🔊</span>Sonido</button>
-<button data-panel="Ranking"><span class="glyph" aria-hidden="true">🏆</span>Ranking</button>
+<button data-panel="Ranking"><span class="glyph" aria-hidden="true">🏆</span>Ranking</button><a class="global-rank-link" href="/alma-mater-games/ranking.html?desde=ingles">🏆 Ranking general</a>
 <button data-panel="Mi cuenta"><span class="glyph" aria-hidden="true">👤</span>Mi cuenta</button>
 <button id="teacher-link" data-panel="Profesor"><span class="glyph" aria-hidden="true">🧑‍🏫</span>Profesor</button>
 <button data-panel="Cómo se juega"><span class="glyph" aria-hidden="true">📖</span>Cómo se juega</button>
@@ -894,6 +894,13 @@ if (requestedGame && requestedUnit?.activities && Object.hasOwn(requestedUnit.ac
   openActivityPage(requestedUnit, requestedCourse, requestedUnitIndex, requestedGame)
 }
 const linkedPanel = params.get('panel')
+if (linkedPanel === 'Ranking') {
+  for (const [selector,key] of [['rank-route','ruta'],['rank-level','nivelRanking']]) {
+    const filter = byId(selector)
+    const value = params.get(key)
+    if ([...filter.options].some(option => option.value === value)) filter.value = value
+  }
+}
 if (['Ranking','Profesor','Cómo se juega'].includes(linkedPanel)) {
   document.querySelectorAll('[data-panel]').forEach(control => {
     if (control.dataset.panel === linkedPanel) control.click()
