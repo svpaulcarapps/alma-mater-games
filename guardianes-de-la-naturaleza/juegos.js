@@ -1,10 +1,10 @@
 const gameCatalog = {
-  '¿Qué invertebrado es?': ['grupos', 4, 'Clasifica animales en sus seis grupos.'],
-  'Partes del cuerpo': ['cuerpo', 6, 'Reconoce antenas, patas, conchas y otras estructuras.'],
-  '¿Cómo viven?': ['vida', 7, 'Descubre cómo se alimentan, se desplazan y se reproducen.'],
-  'Detective de invertebrados': ['detective', 3, 'Identifica un grupo a partir de sus características.'],
-  'Ordena el ciclo': ['ciclo', 8, 'Ordena las etapas de desarrollo de varios invertebrados.'],
-  'Teoría': [null, 9, 'Repasa los seis grupos con ejemplos.']
+  '¿Qué invertebrado es?': ['grupos', 4, 'Clasifica animales en sus seis grupos.', 3],
+  'Partes del cuerpo': ['cuerpo', 6, 'Reconoce antenas, patas, conchas y otras estructuras.', 5],
+  '¿Cómo viven?': ['vida', 7, 'Descubre cómo se alimentan, se desplazan y se reproducen.', 4],
+  'Detective de invertebrados': ['detective', 3, 'Identifica un grupo a partir de sus características.', 1],
+  'Ordena el ciclo': ['ciclo', 8, 'Ordena las etapas de desarrollo de varios invertebrados.', 2],
+  'Teoría': [null, 9, 'Repasa los seis grupos con ejemplos.', 0]
 }
 
 const courses = {

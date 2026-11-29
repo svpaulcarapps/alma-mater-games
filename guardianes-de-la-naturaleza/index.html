@@ -137,7 +137,12 @@ header .level-tag{display:inline-flex;align-items:center;justify-content:center;
 body{background:radial-gradient(ellipse at top right,#caddbd,transparent 62%),#f1f7ed;color:#1b392c}
 header,.game-header,#ranking-page{background:#fbfefa;border-color:#c4d9bc;color:#1b392c}
 .hero{border-color:#6e9c72;background:#20513b;box-shadow:0 14px 30px #214c392f}
-.hero::before{background:radial-gradient(ellipse at 85% 32%,#7cac65 0%,transparent 52%),linear-gradient(115deg,#183e2e,#326e49)}
+.hero::before{background:linear-gradient(90deg,#143328f2 0%,#183b2bd9 33%,#1e472b38 69%,#1e472b1a 100%),url('jardin-de-ciencias.jpg') 58% 50%/cover no-repeat,#285c40}
+.animal-icon{display:inline-block;flex:none;width:3.75rem;aspect-ratio:1;background:url('invertebrados.png') no-repeat;background-size:300% 200%;background-position:var(--animal-column) var(--animal-row)}
+#games .animal-icon{width:clamp(3.25rem,6vw,4rem)}
+.theory-map h4{display:flex;align-items:center;gap:.35rem}
+.theory-map .animal-icon{width:3.25rem}
+@media(max-width:600px){.hero::before{background-image:linear-gradient(180deg,#143328f2 0%,#173d29c9 52%,#21492e40 100%),url('jardin-de-ciencias.jpg')}}
 section{background:#f9fcf5;border-color:#ccddc1}
 header nav button{color:#1b392c}
 #courses button,#unit-list button,#games a,#games button{border-color:#bbcfb0;box-shadow:0 3px 0 #d3e1cc;color:#1b392c}
@@ -183,7 +188,7 @@ footer{border-color:#c5d9bd}
 <section id="activity" hidden><button id="switch">Cambiar de juego</button><h2 id="title" tabindex="-1"></h2><div id="exercise"></div><p id="feedback" role="status"></p></section>
 </div></main>
 <footer><strong>★ Guardianes de la Naturaleza</strong><span>Observa. Clasifica. Descubre.</span><span>Creador: Carlos Mercader Conesa</span><a href="https://svpaulcarapps.github.io/aventuras-matematicas/"><img src="https://svpaulcarapps.github.io/aventuras-matematicas/assets/art/oaoa-logo-v5.webp" alt="" width="28" height="28"> Aventuras Matemáticas ↗</a></footer>
-<script src="juegos.js"></script>
+<script src="juegos.js?v=2"></script>
 <script src="config.js"></script>
 <script>
 const byId = id => document.getElementById(id)
@@ -201,6 +206,14 @@ function addIcon(control, index) {
   icon.style.setProperty('--column', [0, 100/3, 200/3, 100][index % 4] + '%')
   icon.style.setProperty('--row', Math.floor(index / 4) * 50 + '%')
   control.prepend(icon)
+}
+function animalIcon(index) {
+  const icon = document.createElement('span')
+  icon.className = 'animal-icon'
+  icon.setAttribute('aria-hidden', 'true')
+  icon.style.setProperty('--animal-column', (index % 3) * 50 + '%')
+  icon.style.setProperty('--animal-row', Math.floor(index / 3) * 100 + '%')
+  return icon
 }
 let soundOn = true
 const panel = byId('panel')
@@ -540,7 +553,7 @@ function selectUnit(unit, course, unitIndex) {
     item.setAttribute('aria-label',name)
     copy.append(title,detail)
     item.replaceChildren(copy)
-    addIcon(item, icons[name])
+    item.prepend(animalIcon(gameCatalog[name][3]))
     nav.append(item)
   }
   }
@@ -643,10 +656,11 @@ function render() {
     paragraph('Los seis grupos', 'h3')
     const map = document.createElement('ul')
     map.className = 'theory-map'
-    for (const [title, feature, examples] of theory) {
+    for (const [index, [title, feature, examples]] of theory.entries()) {
       const card = document.createElement('li')
       const heading = document.createElement('h4')
       heading.textContent = title
+      heading.prepend(animalIcon(index))
       const description = document.createElement('p')
       description.textContent = feature
       const sample = document.createElement('p')
