@@ -16,6 +16,9 @@ const courses = {
       activities: {
         'Teoría': [],
         '¿Qué invertebrado es?': [
+          ['Una lapa tiene una concha de una pieza y se desplaza con un pie musculoso.', '¿Qué tipo de molusco es?', ['Gasterópodo', 'Bivalvo', 'Cefalópodo'], 'La lapa es un gasterópodo, como el caracol.'],
+          ['El mejillón tiene una concha formada por dos piezas que se cierran.', '¿Qué tipo de molusco es?', ['Bivalvo', 'Gasterópodo', 'Cefalópodo'], 'Cada pieza se llama valva. Los bivalvos tienen dos.'],
+          ['Una sepia nada y tiene brazos alrededor de la boca.', '¿Qué tipo de molusco es?', ['Cefalópodo', 'Bivalvo', 'Gasterópodo'], 'La sepia y el pulpo son cefalópodos. Sus brazos rodean la boca.'],
           ['La lombriz de tierra', '¿A qué grupo pertenece?', ['Anélidos', 'Moluscos', 'Artrópodos'], 'Su cuerpo alargado está dividido en anillos.'],
           ['El pulpo', '¿A qué grupo pertenece?', ['Moluscos', 'Cnidarios', 'Equinodermos'], 'Es un molusco de cuerpo blando.'],
           ['La medusa', '¿A qué grupo pertenece?', ['Cnidarios', 'Poríferos', 'Anélidos'], 'Las medusas y las anémonas son cnidarios.'],
@@ -28,6 +31,8 @@ const courses = {
           ['Una mariposa tiene seis patas y una araña tiene ocho.', '¿Pueden pertenecer al mismo grupo de invertebrados?', ['Sí, ambas son artrópodos', 'Sí, ambas son insectos', 'No, sus grupos de invertebrados son distintos'], 'Los insectos y los arácnidos son dos grupos dentro de los artrópodos.']
         ],
         'Partes del cuerpo': [
+          ['En uno de los extremos del cuerpo de una hormiga ves dos antenas.', '¿Cómo se llama esa región?', ['Cabeza', 'Tórax', 'Abdomen'], 'Las antenas están en la cabeza. Las patas se unen al tórax.', null, 5],
+          ['Un erizo de mar tiene espinas que salen de placas rígidas.', '¿Dónde se encuentran esas placas?', ['Bajo la piel', 'En las antenas', 'En una concha de dos valvas'], 'Los equinodermos tienen un esqueleto interno formado por placas.'],
           ['La hormiga tiene cabeza, tórax y abdomen.', '¿En qué parte se unen sus patas?', ['Tórax', 'Cabeza', 'Abdomen'], 'Las seis patas de los insectos se unen al tórax.'],
           ['La cabeza de la hormiga', '¿Qué estructuras le ayudan a detectar olores?', ['Antenas', 'Alas', 'Patas'], 'Las antenas ayudan a las hormigas a detectar olores y orientarse.'],
           ['Un caracol terrestre', '¿Qué estructura protege su cuerpo?', ['Concha', 'Plumas', 'Caparazón articulado'], 'La concha protege el cuerpo blando del caracol.'],
@@ -39,6 +44,7 @@ const courses = {
           ['La medusa tiene apéndices largos que cuelgan de su cuerpo.', '¿Cómo se llaman?', ['Tentáculos', 'Antenas', 'Patas articuladas'], 'Los tentáculos de una medusa pueden ayudarle a capturar alimento.', null, 1]
         ],
         '¿Cómo viven?': [
+          ['Una estrella de mar puede originarse a partir de un fragmento de otra, en algunas especies.', '¿Qué tipo de reproducción se describe?', ['Asexual', 'Sexual', 'Ninguna: es alimentación'], 'Si un fragmento origina un individuo nuevo, se trata de reproducción asexual.'],
           ['Una oruga come hojas.', '¿Cómo es su alimentación?', ['Herbívora', 'Carnívora', 'Omnívora'], 'Un animal herbívoro se alimenta de plantas.'],
           ['Una araña se alimenta de insectos.', '¿Cómo es su alimentación?', ['Carnívora', 'Herbívora', 'Omnívora'], 'Un animal carnívoro se alimenta de otros animales.'],
           ['Un cangrejo come algas y pequeños animales.', '¿Cómo es su alimentación?', ['Omnívora', 'Solo herbívora', 'Solo carnívora'], 'Un animal omnívoro se alimenta tanto de vegetales como de animales.'],
@@ -81,6 +87,6 @@ const theory = [
   ['Cnidarios', 'Poseen células urticantes con las que se defienden o capturan alimento.', 'medusas y anémonas'],
   ['Anélidos', 'Su cuerpo alargado está dividido en segmentos parecidos a anillos.', 'lombrices y sanguijuelas'],
   ['Equinodermos', 'Viven en el mar y tienen placas duras bajo la piel.', 'estrellas y erizos de mar'],
-  ['Moluscos', 'Tienen el cuerpo blando. Algunos poseen una concha protectora.', 'caracoles, mejillones y pulpos'],
+  ['Moluscos', 'Tienen el cuerpo blando. Se pueden agrupar en gasterópodos como la lapa, bivalvos como el mejillón y cefalópodos como la sepia.', 'caracoles, mejillones y pulpos'],
   ['Artrópodos', 'Tienen patas articuladas y un esqueleto externo.', 'hormigas, arañas, cangrejos y ciempiés']
 ]
