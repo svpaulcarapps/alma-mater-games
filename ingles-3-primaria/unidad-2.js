@@ -1,58 +1,376 @@
-// Unidad 2 · Bedroom (3.º de Primaria)
-// Formato de cada pregunta: [texto, pregunta, opciones (la correcta va primero), explicación]
 const englishUnit2 = {
-  title: '2. Bedroom',
-  description: 'Muebles y objetos · This is / These are con my y our · Is there…? · in, on, under, next to, between.',
-  theory: [
-    ['Muebles y objetos', 'bed (cama), wardrobe (armario), desk (escritorio), chair (silla), lamp (lámpara), clock (reloj), rug (alfombra), pillow (almohada), poster (póster), bookcase (estantería), window (ventana), teddy bear (osito de peluche).'],
-    ['This is / These are', 'This is my bed (Esta es mi cama). These are our posters (Estos son nuestros pósters).'],
-    ['my y our', 'my significa mi o mis (de yo). our significa nuestro, nuestra, nuestros o nuestras (de nosotros).'],
-    ['Is there…? / There is', 'Is there a lamp? Yes, there is (sí, hay). / No, there isn’t (no, no hay).'],
-    ['Preposiciones', 'in (dentro de), on (encima de), under (debajo de), next to (al lado de), between (entre dos cosas).']
+  "title": "2. Bedroom",
+  "description": "Objetos de la habitación · This is / These are · Is there…? · Preposiciones.",
+  "theory": [
+    [
+      "Bedroom",
+      "Bed (cama), guitar (guitarra), alarm clock (despertador), rug (alfombra), speaker (altavoz), lights (luces), photos (fotos)."
+    ],
+    [
+      "This is / These are",
+      "This is my rug. These are our lights. My significa mi o mis; our significa nuestro o nuestra."
+    ],
+    [
+      "Is there…?",
+      "Is there a bed? Yes, there is. Is there a guitar? No, there isn’t."
+    ],
+    [
+      "Prepositions",
+      "In (en, dentro de), on (encima de), under (debajo de), next to (al lado de), between (entre)."
+    ]
   ],
-  activities: {
-    'Teoría': [],
-    'Word Hangman': [],
-    'Alphabet Tiles': [],
-    'Reconoce el objeto': [
-      ['You sleep on it at night.', 'What is it?', ['a bed', 'a desk', 'a bookcase'], 'Es una cama (bed).'],
-      ['You keep your clothes inside it.', 'What is it?', ['a wardrobe', 'a lamp', 'a rug'], 'Es un armario (wardrobe).'],
-      ['You write and study at it.', 'What is it?', ['a desk', 'a chair', 'a clock'], 'Es un escritorio (desk).'],
-      ['It gives you light when you read.', 'What is it?', ['a lamp', 'a pillow', 'a poster'], 'Es una lámpara (lamp).'],
-      ['It shows the time on the wall.', 'What is it?', ['a clock', 'a window', 'a teddy bear'], 'Es un reloj (clock).'],
-      ['You put your books on it.', 'What is it?', ['a bookcase', 'a rug', 'a pillow'], 'Es una estantería (bookcase).'],
-      ['It is soft and you rest your head on it.', 'What is it?', ['a pillow', 'a chair', 'a window'], 'Es una almohada (pillow).'],
-      ['It is soft and it is your favourite toy bear.', 'What is it?', ['a teddy bear', 'a rug', 'a desk'], 'Es un osito de peluche (teddy bear).']
+  "activities": {
+    "Teoría": [],
+    "Word Hangman": [],
+    "Alphabet Tiles": [],
+    "Reconoce el objeto": [
+      [
+        "You sleep on it.",
+        "What can you see?",
+        [
+          "bed",
+          "guitar",
+          "alarm clock"
+        ],
+        "La pista describe este objeto: bed.",
+        5
+      ],
+      [
+        "You play music with its strings.",
+        "What can you see?",
+        [
+          "guitar",
+          "bed",
+          "alarm clock"
+        ],
+        "La pista describe este objeto: guitar.",
+        6
+      ],
+      [
+        "It wakes you up.",
+        "What can you see?",
+        [
+          "alarm clock",
+          "bed",
+          "guitar"
+        ],
+        "La pista describe este objeto: alarm clock.",
+        7
+      ],
+      [
+        "It lies on the floor.",
+        "What can you see?",
+        [
+          "rug",
+          "bed",
+          "guitar"
+        ],
+        "La pista describe este objeto: rug.",
+        8
+      ],
+      [
+        "You hear music through it.",
+        "What can you see?",
+        [
+          "speaker",
+          "bed",
+          "guitar"
+        ],
+        "La pista describe este objeto: speaker.",
+        9
+      ],
+      [
+        "You switch them on when it is dark.",
+        "What can you see?",
+        [
+          "lights",
+          "bed",
+          "guitar"
+        ],
+        "La pista describe este objeto: lights.",
+        10
+      ],
+      [
+        "They show people or places in pictures.",
+        "What can you see?",
+        [
+          "photos",
+          "bed",
+          "guitar"
+        ],
+        "La pista describe este objeto: photos.",
+        11
+      ]
     ],
-    'Esto es o estos son': [
-      ['Point to one lamp.', 'Complete: ___ is my lamp.', ['This', 'These', 'Is'], 'Con un solo objeto se usa This is (Esto es).'],
-      ['Point to two posters.', 'Complete: ___ are our posters.', ['These', 'This', 'Are'], 'Con varios objetos se usa These are (Estos son).'],
-      ['Look at the window in the room.', 'Complete: ___ is our window.', ['This', 'These', 'Are'], 'Con un solo objeto se usa This is. Our significa nuestro.'],
-      ['Look at the teddy bears on the bed.', 'Complete: ___ are my teddy bears.', ['These', 'This', 'Is'], 'Con varios objetos se usa These are. My significa mi o mis.'],
-      ['We share the room. Which word goes with bedroom?', 'Complete: This is ___ bedroom. We share it.', ['our', 'my', 'these'], 'Cuando hablas de un espacio compartido con otras personas usas our (nuestro).'],
-      ['It belongs only to you.', 'Complete: This is ___ desk.', ['my', 'our', 'these'], 'Cuando el objeto es tuyo solo, usas my (mi).'],
-      ['Two chairs are next to the desk.', 'Complete: ___ are our chairs.', ['These', 'This', 'Is'], 'Con varios objetos se usa These are (Estos son).'],
-      ['Look at the clock on the wall.', 'Complete: ___ is my clock.', ['This', 'These', 'Are'], 'Con un solo objeto se usa This is (Esto es).']
+    "Esto es o estos son": [
+      [
+        "___ my bed.",
+        "Complete the sentence.",
+        [
+          "This is",
+          "These are",
+          "Is there"
+        ],
+        "This is acompaña a un solo objeto.",
+        5
+      ],
+      [
+        "___ my guitar.",
+        "Complete the sentence.",
+        [
+          "This is",
+          "These are",
+          "Is there"
+        ],
+        "This is acompaña a un solo objeto.",
+        6
+      ],
+      [
+        "___ my alarm clock.",
+        "Complete the sentence.",
+        [
+          "This is",
+          "These are",
+          "Is there"
+        ],
+        "This is acompaña a un solo objeto.",
+        7
+      ],
+      [
+        "___ my rug.",
+        "Complete the sentence.",
+        [
+          "This is",
+          "These are",
+          "Is there"
+        ],
+        "This is acompaña a un solo objeto.",
+        8
+      ],
+      [
+        "___ my speaker.",
+        "Complete the sentence.",
+        [
+          "This is",
+          "These are",
+          "Is there"
+        ],
+        "This is acompaña a un solo objeto.",
+        9
+      ],
+      [
+        "___ our lights.",
+        "Complete the sentence.",
+        [
+          "These are",
+          "This is",
+          "Is there"
+        ],
+        "These are acompaña a varios objetos.",
+        10
+      ],
+      [
+        "___ our photos.",
+        "Complete the sentence.",
+        [
+          "These are",
+          "This is",
+          "Is there"
+        ],
+        "These are acompaña a varios objetos.",
+        11
+      ]
     ],
-    'Hay o no hay': [
-      ['There is a rug on the floor.', 'Is there a rug?', ['Yes, there is.', 'No, there isn’t.', 'Yes, there are.'], 'Con un objeto se responde Yes, there is (sí, hay).'],
-      ['There isn’t a clock on the wall.', 'Is there a clock on the wall?', ['No, there isn’t.', 'Yes, there is.', 'No, there aren’t.'], 'La respuesta negativa es No, there isn’t (no, no hay).'],
-      ['There is a desk in the room.', 'Is there a desk in the room?', ['Yes, there is.', 'No, there isn’t.', 'Yes, there are.'], 'Con un objeto en singular se usa there is.'],
-      ['There is no bookcase in the room.', 'Is there a bookcase?', ['No, there isn’t.', 'Yes, there is.', 'No, it isn’t.'], 'Cuando no hay nada, la respuesta es No, there isn’t.'],
-      ['Look: a lamp, a bed and a window.', 'Is there a lamp?', ['Yes, there is.', 'No, there isn’t.', 'Yes, it is.'], 'Hay una lámpara, así que Yes, there is.'],
-      ['There is a teddy bear on the bed.', 'Is there a teddy bear on the bed?', ['Yes, there is.', 'No, there isn’t.', 'Yes, it is.'], 'Para preguntar por la existencia usas Is there…? y responde con there.'],
-      ['There isn’t a wardrobe here.', 'Is there a wardrobe here?', ['No, there isn’t.', 'Yes, there is.', 'No, it isn’t.'], 'No hay armario, así que No, there isn’t.'],
-      ['There is a pillow on the chair.', 'Is there a pillow on the chair?', ['Yes, there is.', 'No, there isn’t.', 'Yes, there are.'], 'Hay una almohada en la silla: Yes, there is.']
+    "Hay o no hay": [
+      [
+        "In the bedroom there is a bed.",
+        "Is there a bed?",
+        [
+          "Yes, there is.",
+          "No, there isn’t.",
+          "Yes, it is."
+        ],
+        "Yes, there is confirma que el objeto está.",
+        5
+      ],
+      [
+        "There is a bed. There is no guitar.",
+        "Is there a guitar?",
+        [
+          "No, there isn’t.",
+          "Yes, there is.",
+          "No, they aren’t."
+        ],
+        "No, there isn’t indica que el objeto falta.",
+        5
+      ],
+      [
+        "In the bedroom there is a guitar.",
+        "Is there a guitar?",
+        [
+          "Yes, there is.",
+          "No, there isn’t.",
+          "Yes, it is."
+        ],
+        "Yes, there is confirma que el objeto está.",
+        6
+      ],
+      [
+        "There is a guitar. There is no alarm clock.",
+        "Is there a alarm clock?",
+        [
+          "No, there isn’t.",
+          "Yes, there is.",
+          "No, they aren’t."
+        ],
+        "No, there isn’t indica que el objeto falta.",
+        6
+      ],
+      [
+        "In the bedroom there is a alarm clock.",
+        "Is there a alarm clock?",
+        [
+          "Yes, there is.",
+          "No, there isn’t.",
+          "Yes, it is."
+        ],
+        "Yes, there is confirma que el objeto está.",
+        7
+      ],
+      [
+        "There is a alarm clock. There is no rug.",
+        "Is there a rug?",
+        [
+          "No, there isn’t.",
+          "Yes, there is.",
+          "No, they aren’t."
+        ],
+        "No, there isn’t indica que el objeto falta.",
+        7
+      ],
+      [
+        "In the bedroom there is a rug.",
+        "Is there a rug?",
+        [
+          "Yes, there is.",
+          "No, there isn’t.",
+          "Yes, it is."
+        ],
+        "Yes, there is confirma que el objeto está.",
+        8
+      ],
+      [
+        "There is a rug. There is no speaker.",
+        "Is there a speaker?",
+        [
+          "No, there isn’t.",
+          "Yes, there is.",
+          "No, they aren’t."
+        ],
+        "No, there isn’t indica que el objeto falta.",
+        8
+      ],
+      [
+        "In the bedroom there is a speaker.",
+        "Is there a speaker?",
+        [
+          "Yes, there is.",
+          "No, there isn’t.",
+          "Yes, it is."
+        ],
+        "Yes, there is confirma que el objeto está.",
+        9
+      ],
+      [
+        "There is a speaker. There is no bed.",
+        "Is there a bed?",
+        [
+          "No, there isn’t.",
+          "Yes, there is.",
+          "No, they aren’t."
+        ],
+        "No, there isn’t indica que el objeto falta.",
+        9
+      ]
     ],
-    'Dónde está': [
-      ['The teddy bear is inside the wardrobe.', 'Where is the teddy bear?', ['in the wardrobe', 'on the wardrobe', 'under the wardrobe'], 'Inside significa dentro, así que se usa in (en / dentro de).'],
-      ['The cat sleeps under the bed.', 'Where is the cat?', ['under the bed', 'on the bed', 'next to the bed'], 'Under significa debajo de.'],
-      ['The book is on the desk.', 'Where is the book?', ['on the desk', 'under the desk', 'between the chairs'], 'On significa encima de.'],
-      ['The lamp is next to the bed.', 'Where is the lamp?', ['next to the bed', 'in the bed', 'under the bed'], 'Next to significa al lado de.'],
-      ['The pillow is between the chairs.', 'Where is the pillow?', ['between the chairs', 'under the chairs', 'on the chairs'], 'Between significa entre dos cosas.'],
-      ['The poster is on the wall.', 'Where is the poster?', ['on the wall', 'under the wall', 'in the wall'], 'El póster está encima de la pared, así que on the wall.'],
-      ['The rug is under the desk.', 'Where is the rug?', ['under the desk', 'on the desk', 'next to the wardrobe'], 'La alfombra está debajo del escritorio: under the desk.'],
-      ['The window is next to the bookcase.', 'Where is the window?', ['next to the bookcase', 'between the bookcase', 'under the bookcase'], 'Next to indica que está al lado de la estantería.']
+    "Dónde está": [
+      [
+        "The guitar is beneath the bed.",
+        "Choose the preposition.",
+        [
+          "under",
+          "in",
+          "on"
+        ],
+        "Under significa debajo de.",
+        6
+      ],
+      [
+        "The alarm clock is on top of the speaker.",
+        "Choose the preposition.",
+        [
+          "on",
+          "in",
+          "under"
+        ],
+        "On significa encima de y en contacto.",
+        7
+      ],
+      [
+        "The rug is beside the bed.",
+        "Choose the preposition.",
+        [
+          "next to",
+          "in",
+          "on"
+        ],
+        "Next to significa al lado de.",
+        8
+      ],
+      [
+        "The bed is on one side of the speaker and the rug is on the other.",
+        "Choose the preposition.",
+        [
+          "between",
+          "in",
+          "on"
+        ],
+        "Between significa entre dos cosas.",
+        9
+      ],
+      [
+        "The photos are inside the bedroom.",
+        "Choose the preposition.",
+        [
+          "in",
+          "on",
+          "under"
+        ],
+        "In significa dentro de.",
+        11
+      ],
+      [
+        "The lights are beside the photos.",
+        "Choose the preposition.",
+        [
+          "next to",
+          "in",
+          "on"
+        ],
+        "Next to significa al lado de.",
+        10
+      ],
+      [
+        "The bed is inside the bedroom.",
+        "Choose the preposition.",
+        [
+          "in",
+          "on",
+          "under"
+        ],
+        "In indica que la cama está dentro del dormitorio.",
+        5
+      ]
     ]
   }
 };

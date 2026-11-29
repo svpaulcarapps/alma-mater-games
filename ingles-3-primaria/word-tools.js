@@ -4,22 +4,18 @@ const englishWordTools = (() => {
     1: [
       ['PARROT', 'A colourful bird that can copy sounds.'],
       ['SNAKE', 'A long animal with no legs.'],
-      ['ZEBRA', 'An animal with black and white stripes.'],
-      ['TIGER', 'A big cat with orange fur and dark stripes.'],
-      ['ELEPHANT', 'A large animal with a trunk.'],
-      ['TURTLE', 'An animal with a hard shell.'],
-      ['MONKEY', 'An animal that often climbs trees.'],
-      ['PENGUIN', 'A bird that swims and cannot fly.']
+      ['BUTTERFLY', 'It has colourful wings.'],
+      ['FROG', 'It can jump and it has wet skin.'],
+      ['DOLPHIN', 'It swims in the sea.']
     ],
     2: [
       ['BED', 'You sleep on it.'],
       ['RUG', 'It is on the floor and feels soft.'],
       ['GUITAR', 'You play music on its strings.'],
-      ['CLOCK', 'It tells you the time.'],
-      ['PILLOW', 'You rest your head on it.'],
-      ['LAMP', 'You turn it on when it is dark.'],
+      ['ALARM CLOCK', 'It wakes you up.'],
       ['SPEAKER', 'You can hear music coming from it.'],
-      ['WARDROBE', 'You hang your clothes inside it.']
+      ['LIGHTS', 'You switch them on in the dark.'],
+      ['PHOTOS', 'They show people or places in pictures.']
     ]
   };
   const lastWord = new Map();
@@ -50,15 +46,9 @@ const englishWordTools = (() => {
       status.textContent = 'Activa Sonido para escuchar.';
       return;
     }
-    if (!('speechSynthesis' in window)) {
-      status.textContent = 'Audio is unavailable in this browser.';
-      return;
-    }
-    speechSynthesis.cancel();
-    const message = new SpeechSynthesisUtterance(text);
-    message.lang = 'en-GB';
-    message.rate = 0.82;
-    speechSynthesis.speak(message);
+    playEnglishAudio(text).catch(() => {
+      status.textContent = 'No se pudo reproducir la voz inglesa.';
+    });
   }
   function tile(letter, action) {
     const item = control(letter, action, 'english-letter');
@@ -87,7 +77,7 @@ const englishWordTools = (() => {
 
       function update() {
         const finished = won || misses === 6;
-        const visible = [...word].map(letter => finished || guesses.has(letter) ? letter : '＿');
+        const visible = [...word].map(letter => finished || letter === ' ' || guesses.has(letter) ? letter : '＿');
         tiles.textContent = visible.join(' ');
         tiles.setAttribute('aria-label', visible.map(letter => letter === '＿' ? 'blank' : letter).join(', '));
         petals.textContent = Array.from({length:6}, (_, index) => index < misses ? '·' : '✿').join(' ');
@@ -108,7 +98,7 @@ const englishWordTools = (() => {
           guesses.add(letter);
           button.disabled = true;
           if (!word.includes(letter)) misses++;
-          won = [...word].every(character => guesses.has(character));
+          won = [...word].every(character => character === ' ' || guesses.has(character));
           update();
         });
         keys.append(button);

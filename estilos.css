@@ -41,6 +41,9 @@ main { width: min(96%, 78rem); margin: auto; padding: 0 0 2rem; }
 .ingles { --claro: #4267ad; --oscuro: #351c61; --boton: #623367; }
 .materias { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 @media (min-width: 65rem) {
-  .juegos { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .juegos { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .juego .escudo { width: min(100%, 13rem); }
 }
+
+.sociales { --claro: #448996; --oscuro: #113957; --boton: #285b73; }
+.religion { --claro: #8957a9; --oscuro: #3f285f; --boton: #684086; }

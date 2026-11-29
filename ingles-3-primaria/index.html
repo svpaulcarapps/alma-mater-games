@@ -180,6 +180,7 @@ footer{border-color:#c5d9bd}
 </style>
 <link rel="stylesheet" href="word-tools.css?v=1">
 <style>.glyph.illustrated.english-game-icon{background-image:url('iconos-ingles.png');background-repeat:no-repeat}</style>
+<style>.quiz-picture{display:block;width:clamp(5.5rem,15vw,9rem);aspect-ratio:1;background:url('vocabulario.png') var(--col) var(--row)/400% 300% no-repeat;margin:.5rem 0}</style>
 </head>
 <body>
 <header class="game-header"><a class="brand" href="./"><img src="escudo-ingles-banderas.png" alt="" width="66" height="66"><span>Aventuras de Inglés<br><strong>English Adventures 3.º</strong></span></a><nav aria-label="Menú principal">
@@ -214,18 +215,19 @@ footer{border-color:#c5d9bd}
 </div>
 <div id="game-content">
 
-<div class="hero"><div><h1>English<br><em>Adventures</em></h1><p>Aprende el vocabulario y las frases de la unidad con animales y dormitorios.</p><a class="cta" href="#curso">Elegir curso</a></div><img class="hero-art" src="escudo-ingles-banderas.png" alt="Escudo de Inglés con banderas"></div>
+<div class="hero"><div><h1>English<br><em>Adventures</em></h1><p>Aprende el vocabulario y las frases de la unidad con animales y dormitorios.</p><a class="cta" href="#curso">Elegir curso</a></div><img class="hero-art" src="portada.png" alt="Dos escolares con uniforme de Alma Mater juegan con bloques ABC"></div>
 <section id="curso"><h2>Elige tu curso</h2><nav id="courses" aria-label="Cursos"></nav><p id="availability"></p></section>
 <section id="units" hidden><h2 id="course-title" tabindex="-1"></h2><nav id="unit-list" aria-label="Temas"></nav><p id="unit-status" role="status"></p></section>
 <section id="menu" hidden><h2 id="unit-title" tabindex="-1"></h2><p id="unit-description"></p><nav id="levels" aria-label="Dificultad"></nav><p id="level-help"></p><nav id="games" aria-label="Actividades"></nav></section>
 <section id="activity" hidden><button id="switch">Cambiar de juego</button><h2 id="title" tabindex="-1"></h2><div id="exercise"></div><p id="feedback" role="status"></p></section>
 </div></main>
-<footer><strong>★ Aventuras de Inglés</strong><span>Listen. Learn. Play.</span><span>Creador: Carlos Mercader Conesa</span><a href="https://svpaulcarapps.github.io/aventuras-matematicas/"><img src="https://svpaulcarapps.github.io/aventuras-matematicas/assets/art/oaoa-logo-v5.webp" alt="" width="28" height="28"> Aventuras Matemáticas ↗</a></footer>
-<script src="unidad-1.js?v=1"></script>
-<script src="unidad-2.js?v=1"></script>
+<footer><strong>★ Aventuras de Inglés</strong><span>Listen. Learn. Play.</span><span>Creador: Carlos Mercader Conesa</span></footer>
+<script src="unidad-1.js?v=2"></script>
+<script src="unidad-2.js?v=2"></script>
 <script src="juegos.js?v=2"></script>
 <script src="config.js"></script>
-<script src="word-tools.js?v=1"></script>
+<script src="voz-inglesa.js?v=1"></script>
+<script src="word-tools.js?v=2"></script>
 <script>
 const byId = id => document.getElementById(id)
 const button = (label, action) => {
@@ -738,6 +740,7 @@ byId('switch').onclick = () => {
   nav.firstElementChild.focus()
 }
 function stopAudio() {
+  stopEnglishAudio()
   if ('speechSynthesis' in window) speechSynthesis.cancel()
 }
 function speak(value, rate = 0.9, reportError = true, language = 'es-ES') {
@@ -835,10 +838,19 @@ function render() {
   roundTicker = setInterval(updateClock, 250)
   progress.append(document.createTextNode('Reto ' + (round + 1) + ' de ' + questions.length), meter, clock)
   exercise.append(progress)
-  const [text, question, options, explanation] = questions[round]
+  const [text, question, options, explanation, picture] = questions[round]
+  const visual = document.createElement('span')
+  visual.className = 'quiz-picture'
+  visual.setAttribute('aria-hidden', 'true')
+  visual.style.setProperty('--col', (picture % 4) * 100 / 3 + '%')
+  visual.style.setProperty('--row', Math.floor(picture / 4) * 50 + '%')
+  exercise.append(visual)
   paragraph(text, 'blockquote')
   if (question) paragraph(question)
-  exercise.append(button('Escuchar la pregunta', () => speak([text, question].filter(Boolean).join(' '), 0.84, true, 'en-GB')))
+  exercise.append(button('Escuchar la pregunta', () => {
+    if (!soundOn) { feedback.textContent = 'Activa Sonido para escuchar.'; return }
+    playEnglishAudio([text, question].filter(Boolean).join(' ')).catch(() => { feedback.textContent = 'No se pudo reproducir la voz inglesa.' })
+  }))
   const answers = document.createElement('div')
   answers.className = 'answers'
   const order = shuffled(options.map((_, index) => index))
