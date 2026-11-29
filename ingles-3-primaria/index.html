@@ -380,7 +380,7 @@ async function openAccount() {
   accountStatus.textContent = 'Cargando tu cuenta…'
   try {
     if (!accountReady) {
-      accountReady = import(oaoaBase + 'accounts-ui.js?v=20261124-cuentas-tangram')
+      accountReady = import(oaoaBase + 'accounts-ui.js?v=20261129-perfil')
         .then(async ({setupAccounts}) => {
           installOaoaAccountBridge()
           await setupAccounts({
