@@ -21,10 +21,11 @@ main { width: min(96%, 78rem); margin: auto; padding: 0 0 2rem; }
 .mates { --claro: #1267e9; --oscuro: #061b73; --boton: #0648af; }
 .lengua { --claro: #c61c4a; --oscuro: #620824; --boton: #a30833; }
 .escudo { display: block; width: clamp(7rem, 22vw, 15rem); height: auto; aspect-ratio: 1; object-fit: contain; filter: drop-shadow(0 .25rem .28rem #0007); }
-.ficha { width: 100%; background: #fff0cb; padding: .65rem .7rem; border-radius: 1.1rem; flex: 1; }
+.ficha { width: 100%; min-width: 0; container-type: inline-size; background: #fff0cb; padding: .65rem .7rem; border-radius: 1.1rem; flex: 1; }
 .ficha p { margin: .15rem 0; }
 .ficha p:first-child { font-weight: 800; color: #663f14; }
-.ficha h2 { font-size: clamp(1.35rem, 3vw, 2.65rem); line-height: 1.03; margin: .3rem 0; letter-spacing: -.035em; }
+.ficha h2 { font-size: clamp(1.35rem, 3vw, 2.65rem); line-height: 1.03; margin: .3rem 0; letter-spacing: -.035em; text-wrap: balance; overflow-wrap: anywhere; }
+@supports (font-size: 1cqi) { .ficha h2 { font-size: clamp(1.125rem, 11.5cqi, 2.65rem); } }
 .juego a { color: #fff; background: var(--boton); border: 2px solid #ffd975; border-radius: 3rem; padding: .55rem 1.7rem; font-size: clamp(1.25rem, 2.6vw, 1.9rem); font-weight: 850; text-decoration: none; box-shadow: 0 .22rem .3rem #0008; }
 .juego a:hover { filter: brightness(1.17); }
 .juego a:focus-visible { outline: 3px solid white; outline-offset: 4px; }
