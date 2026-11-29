@@ -217,7 +217,7 @@ const englishUnit2 = {
       ],
       [
         "There is a guitar. There is no alarm clock.",
-        "Is there a alarm clock?",
+        "Is there an alarm clock?",
         [
           "No, there isn’t.",
           "Yes, there is.",
@@ -227,8 +227,8 @@ const englishUnit2 = {
         6
       ],
       [
-        "In the bedroom there is a alarm clock.",
-        "Is there a alarm clock?",
+        "In the bedroom there is an alarm clock.",
+        "Is there an alarm clock?",
         [
           "Yes, there is.",
           "No, there isn’t.",
@@ -238,7 +238,7 @@ const englishUnit2 = {
         7
       ],
       [
-        "There is a alarm clock. There is no rug.",
+        "There is an alarm clock. There is no rug.",
         "Is there a rug?",
         [
           "No, there isn’t.",
