@@ -237,7 +237,6 @@ footer{border-color:#c5d9bd}
 </div></main>
 <footer><strong>★ La aventura de servir</strong><span>Lee. Juega. Aprende.</span><span>Creador: Carlos Mercader Conesa</span></footer>
 <script src="juegos.js?v=1"></script>
-<script src="config.js"></script>
 <script>
 const byId = id => document.getElementById(id)
 const button = (label, action) => {
@@ -417,10 +416,10 @@ async function openAccount() {
 const progressRoutes = Object.fromEntries(
   Object.entries(gameCatalog).filter(([, [route]]) => route).map(([name, [route]]) => [name, route])
 )
-async function progressRequest(action, body) {
-  const response = await fetch(naturalesProgressUrl, {
+async function progressRequest(action, body, session = token) {
+  const response = await fetch(oaoaAccountService, {
     method:'POST', headers:{'Content-Type':'text/plain;charset=utf-8'}, credentials:'omit',
-    body:JSON.stringify({action, body, token}), signal:AbortSignal.timeout(20000)
+    body:JSON.stringify({path:'/api/portal-games',method:'POST',body:{...body,action,game:'religion'},token:session}), signal:AbortSignal.timeout(20000)
   })
   const result = await response.json()
   if (!response.ok || result.status !== 200) throw Error(result.body?.error ?? 'No se pudo acceder al registro.')
@@ -455,12 +454,12 @@ async function showRanking() {
   rankStatus.textContent = 'Cargando…'
   try {
     const filters = {route:byId('rank-route').value,level:byId('rank-level').value}
-    const result = naturalesProgressUrl && token ? await progressRequest('ranking', filters) : localRanking(filters)
+    const result = token ? await progressRequest('ranking', filters) : localRanking(filters)
     if (revision !== rankRequest) return
     const activeRows = result.rows.filter(row => row.played > 0)
     rankStatus.textContent = activeRows.length ? '' : 'Aún no hay puntos con estos filtros. ¡Puedes empezar tú!'
     const own = result.rows.find(row => row.own)
-    if (own?.walletCorrect != null) rankResults.append(coinBadge(own.walletCorrect * 10))
+    if (token && Number.isFinite(result.walletCoins)) rankResults.append(coinBadge(result.walletCoins, 'monedas'))
     const table = document.createElement('ol')
     table.className = 'ranking-table'
     activeRows.forEach((row,index) => {
@@ -493,7 +492,7 @@ function openRanking() {
     url.searchParams.delete('cuenta')
     history.replaceState(null, '', url)
   }
-  byId('rank-scope').textContent = naturalesProgressUrl && token ? 'Estás consultando el ranking de tu clase.' : 'Estás consultando tus partidas en este dispositivo.'
+  byId('rank-scope').textContent = token ? 'Estás consultando el ranking de tu clase.' : 'Estás consultando tus partidas en este dispositivo.'
   byId('game-content').hidden = true
   rankPage.hidden = false
   byId('ranking-title').focus()
@@ -562,37 +561,50 @@ function completeRun() {
   const points = correct * 10 + bonus
   const status = document.createElement('p')
   status.setAttribute('role', 'status')
-  const runs = localRuns()
-  try {
-    if (!runs.some(entry => entry.id === run.id)) {
-      runs.push({id:run.id, route, level:level + 1, correct, points})
-      localStorage.setItem('religion-partidas', JSON.stringify(runs))
-      window.svpCelebrateCoins?.(run.id, correct * 10, true)
-    }
-    status.textContent = 'Partida guardada en este dispositivo. '
-  } catch {
-    status.textContent = 'El navegador no ha podido guardar la partida. '
-  }
-  status.append(coinBadge(correct * 10, 'monedas de práctica'),
-    document.createTextNode(' · ' + correct + '/' + total + ' al primer intento · ' + seconds + ' s · ' + points + ' puntos' +
-      (bonus ? ' (+' + bonus + ' por rapidez)' : '')))
-  exercise.append(status)
-  if (naturalesProgressUrl && token) {
-    const body = {id:run.id, route, level:level + 1, total, correct, elapsedMs}
-    const sync = document.createElement('p')
-    sync.setAttribute('role', 'status')
-    exercise.append(sync)
-    const save = async () => {
-      sync.textContent = 'Guardando en el ranking de tu clase…'
-      try {
-        await progressRequest('save', body)
-        sync.textContent = 'Partida guardada en el ranking de tu clase.'
-      } catch {
-        sync.replaceChildren(document.createTextNode('Puedes volver a enviar esta partida. '), button('Reintentar', save))
+  const completedRun = run
+  const session = completedRun.sessionToken
+  if (!session) {
+    try {
+      const runs = localRuns()
+      if (!runs.some(entry => entry.id === completedRun.id)) {
+        runs.push({id:completedRun.id, route, level:level + 1, correct, points})
+        localStorage.setItem('religion-partidas', JSON.stringify(runs))
       }
+      status.textContent = 'Práctica guardada en este navegador. Entra en Mi cuenta antes de jugar para ganar monedas.'
+    } catch {
+      status.textContent = 'El navegador no ha podido guardar la práctica.'
     }
-    void save()
   }
+  status.append(document.createTextNode(' ' + correct + '/' + total + ' al primer intento · ' + seconds + ' s · ' + points + ' puntos' +
+    (bonus ? ' (+' + bonus + ' por rapidez)' : '')))
+  exercise.append(status)
+  if (!session) return
+  const body = {id:completedRun.id, route, level:level + 1, total, correct, elapsedMs}
+  const sync = document.createElement('p')
+  sync.setAttribute('role', 'status')
+  exercise.append(sync)
+  const save = async () => {
+    if (session !== token) {
+      sync.textContent = 'La sesión cambió. Empieza una partida con la cuenta actual.'
+      return
+    }
+    sync.textContent = 'Guardando en tu cuenta…'
+    try {
+      const result = await progressRequest('save', body, session)
+      if (session !== token) return
+      sync.replaceChildren(document.createTextNode('Partida guardada. '))
+      if (result.coins > 0) {
+        sync.append(coinBadge(result.coins, result.coins === 1 ? 'moneda ganada' : 'monedas ganadas'))
+        window.svpCelebrateCoins?.(body.id, result.coins)
+      } else {
+        sync.append(document.createTextNode('Te faltan ' + result.next + ' puntos para tu próxima moneda.'))
+      }
+      sync.append(document.createTextNode(' '), coinBadge(result.walletCoins, 'monedas en tu cuenta'))
+    } catch {
+      sync.replaceChildren(document.createTextNode('Puedes volver a enviar esta partida. '), button('Reintentar', save))
+    }
+  }
+  void save()
 }
 function shuffled(items) {
   const result = [...items]
@@ -728,7 +740,7 @@ function startGame(name, random = false) {
   }
   active = name
   round = 0
-  run = {id:globalThis.crypto?.randomUUID?.() ?? Date.now() + '-' + Math.random(), answers:new Map(), started:performance.now()}
+  run = {id:globalThis.crypto?.randomUUID?.() ?? Date.now() + '-' + Math.random(), answers:new Map(), started:performance.now(), sessionToken:token}
   const maxRounds = gameCatalog[name][4] ?? 0
   const limit = Math.min(maxRounds, [3, 5, Infinity, Infinity][level])
   const bank = activities[name]
