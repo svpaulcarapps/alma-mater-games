@@ -19,7 +19,19 @@
 .portal-close{min-height:44px;padding:.4rem .75rem;border:1px solid #102c50;border-radius:.55rem;background:#102c50;color:#fff;font:inherit;font-weight:750;cursor:pointer}
 .portal-close:focus-visible{outline:3px solid #ad640c;outline-offset:3px}
 .reward-guide{padding:clamp(.85rem,3vw,2rem)}
-.reward-guide > p:first-child{margin-top:0}
+.reward-intro{margin:0 0 .8rem;font-size:clamp(1.05rem,3vw,1.3rem);font-weight:750;color:#10243e}
+.reward-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,14rem),1fr));gap:.75rem}
+.reward-card{display:grid;grid-template-columns:auto 1fr;gap:.65rem;align-items:start;padding:.8rem;border:1px solid #d5dfeb;border-radius:.9rem;background:#fff;color:#10243e}
+.reward-drawing{display:grid;place-items:center;min-width:2.55rem;height:2.55rem;border-radius:.7rem;background:#e8f2ff;font-size:1.55rem;line-height:1}
+.reward-card:nth-child(2) .reward-drawing{background:#ffefd2}
+.reward-card:nth-child(3) .reward-drawing{background:#e5f4e3}
+.reward-card h3{margin:0 0 .25rem;font-size:1.1rem}
+.reward-card p{margin:0;font-size:1rem;line-height:1.5}
+.reward-card p+p{margin-top:.45rem}
+.reward-ranking-note{display:flex;align-items:center;gap:.65rem;margin:.75rem 0 0;padding:.65rem .8rem;border-radius:.7rem;background:#e8f2ff;color:#10243e}
+.reward-grownups{margin-top:1rem;border-top:1px solid #e6cc98;padding-top:.7rem}
+.reward-grownups summary{cursor:pointer;font-weight:700;color:#173c65}
+.reward-grownups summary:focus-visible{outline:2px solid #ad640c;outline-offset:3px}
 .ranking-frame{display:block;width:100%;height:min(75dvh,48rem);border:0;background:#eef5f9}
 .portada-links .home-link:hover{background:#1b4371;text-decoration:none}
 .portada-links .home-link:focus-visible{outline:3px solid #ad640c;outline-offset:3px}
@@ -79,13 +91,36 @@
       <form method="dialog"><button class="portal-close" autofocus>Cerrar</button></form>
     </header>
     <div class="reward-guide">
-    <p>Los puntos cuentan para el ranking de cada juego. Las monedas y el progreso se consultan en el juego donde los conseguiste.</p>
-    <h3>Cómo funciona ahora</h3>
-    <table><thead><tr><th scope="col">Juego</th><th scope="col">Cuándo ganas y dónde se guarda</th></tr></thead><tbody>
-      <tr><th scope="row">Aventuras Matemáticas</th><td>Al completar un reto puntuable con tu cuenta, ganas 5 monedas por nivel: <strong class="reward-value">5, 10, 15 o 20</strong>. Los puntos pueden variar según el tiempo y los intentos.</td></tr>
-      <tr><th scope="row">El secreto de las palabras</th><td>Al terminar una actividad puntuable con tu cuenta, ganas <strong class="reward-value">10 monedas</strong> por acierto al primer intento. La rapidez puede sumar puntos.</td></tr>
-      <tr><th scope="row">Inglés, Naturales, Sociales y Religión</th><td>Ganas <strong class="reward-value">10 monedas de práctica</strong> por acierto al primer intento al terminar una actividad puntuable. Las partidas de práctica se guardan en este navegador.</td></tr>
-    </tbody></table>
+      <p class="reward-intro">¡Termina un reto y gana monedas!</p>
+      <div class="reward-cards">
+        <article class="reward-card">
+          <span class="reward-drawing" aria-hidden="true">🧮</span>
+          <div>
+            <h3>Matemáticas</h3>
+            <p>Entra en <strong>Mi cuenta</strong> y resuelve un reto con premio.</p>
+            <p>Ganas <strong class="reward-value">5, 10, 15 o 20 monedas</strong>, según el nivel.</p>
+          </div>
+        </article>
+        <article class="reward-card">
+          <span class="reward-drawing" aria-hidden="true">📖</span>
+          <div>
+            <h3>Lengua</h3>
+            <p>Entra en <strong>Mi cuenta</strong> y termina el reto.</p>
+            <p>Ganas <strong class="reward-value">10 monedas</strong> por cada respuesta que aciertes a la primera.</p>
+          </div>
+        </article>
+        <article class="reward-card">
+          <span class="reward-drawing" aria-hidden="true">🎮</span>
+          <div>
+            <h3>Inglés, Naturales, Sociales y Religión</h3>
+            <p>Al terminar, ganas <strong class="reward-value">10 monedas de práctica</strong> por cada acierto a la primera.</p>
+            <p>Se guardan en este navegador.</p>
+          </div>
+        </article>
+      </div>
+      <p class="reward-ranking-note"><span class="reward-drawing" aria-hidden="true">🏆</span><span>Los <strong>puntos</strong> sirven para el Ranking de cada juego.</span></p>
+      <details class="reward-grownups">
+        <summary>Para familias y profesorado</summary>
     <h3>Propuesta de regla común</h3>
     <p>Esta regla está pendiente de activación en los juegos.</p>
     <table><thead><tr><th scope="col">Al jugar con tu cuenta</th><th scope="col">Monedas propuestas</th></tr></thead><tbody>
@@ -95,6 +130,7 @@
       <tr><th scope="row">Llegas al límite diario</th><td>Vuelves a ganar a partir de las 00:00, hora peninsular.</td></tr>
       <tr><th scope="row">Juegas sin cuenta o en práctica libre</th><td><strong class="reward-value">0 monedas</strong> en el saldo de la cuenta.</td></tr>
     </tbody></table>
+      </details>
     </div>
   </dialog>
   <dialog class="portal-dialog" id="ranking-dialog" aria-labelledby="ranking-title">
