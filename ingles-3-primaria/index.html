@@ -204,6 +204,14 @@ footer{border-color:#c5d9bd}
 @keyframes cheer-spark{0%{opacity:0;transform:translateY(10px) scale(.35) rotate(-24deg)}75%{opacity:1;transform:translateY(-5px) rotate(10deg)}100%{opacity:1;transform:none}}
 @media(prefers-reduced-motion:reduce){.celebration .completion-avatar,.cheer-decoration span{animation:none}}
 </style>
+<style>
+.reward-coin{display:inline-grid;flex:none;place-items:center;box-sizing:border-box;width:1.55em;height:1.55em;border:.14em solid #a35412;border-radius:50%;background:radial-gradient(circle at 32% 24%,#fff5b4,#ffdb59 53%,#efa62e);box-shadow:inset 0 0 0 .11em #fff0a0,0 .12em 0 #763d13;color:#68340d;font-weight:900;line-height:1}
+.reward-announcement{position:fixed;z-index:10000;right:clamp(.65rem,3vw,1.4rem);bottom:clamp(.65rem,4vw,2rem);display:flex;align-items:center;gap:.55rem;width:max-content;max-width:calc(100vw - 1.3rem);box-sizing:border-box;padding:.6rem .85rem;border:1px solid #d59a3d;border-radius:999px;background:#fff8df;color:#472e13;box-shadow:0 .25rem .9rem #30220935;pointer-events:none;font:750 1rem system-ui,sans-serif}
+.reward-announcement[hidden]{display:none}
+.reward-announcement .reward-coin{animation:reward-coin-pop .55s ease-out}
+@keyframes reward-coin-pop{0%{transform:translateY(.4rem) scale(.8)}55%{transform:translateY(-.32rem) scale(1.13)}100%{transform:none}}
+@media(prefers-reduced-motion:reduce){.reward-announcement .reward-coin{animation:none}}
+</style>
 </head>
 <body>
 <header class="game-header"><a class="brand" href="./"><img src="escudo-ingles-banderas.png" alt="" width="66" height="66"><span>Aventuras de Inglés<br><strong>English Adventures 3.º</strong></span></a><nav aria-label="Menú principal">
@@ -587,6 +595,7 @@ function completeRun() {
     if (!runs.some(entry => entry.id === run.id)) {
       runs.push({id:run.id, route, level:level + 1, correct, points})
       localStorage.setItem('ingles-partidas', JSON.stringify(runs))
+      window.svpCelebrateCoins?.(run.id, correct * 10, true)
     }
     status.textContent = 'Partida guardada en este dispositivo. '
   } catch {
@@ -985,6 +994,32 @@ if (['Ranking','Profesor','Cómo se juega'].includes(linkedPanel)) {
 }
 if (params.get('cuenta') === '1') openAccount()
 window.addEventListener('popstate', () => location.reload())
+</script>
+<script>
+(() => {
+  const celebrated = new Set();
+  let announcement, dismiss;
+  window.svpCelebrateCoins = (runId, amount, practice = false) => {
+    amount = Number(amount);
+    if (!runId || !Number.isFinite(amount) || amount <= 0 || celebrated.has(runId)) return;
+    celebrated.add(runId);
+    if (!announcement) {
+      announcement = document.createElement('div');
+      announcement.className = 'reward-announcement';
+      announcement.setAttribute('role', 'status');
+      document.body.append(announcement);
+    }
+    const icon = document.createElement('span');
+    icon.className = 'reward-coin';
+    icon.setAttribute('aria-hidden', 'true');
+    icon.textContent = '★';
+    const label = amount === 1 ? ' moneda' : ' monedas';
+    announcement.hidden = false;
+    announcement.replaceChildren(icon, document.createTextNode('+' + amount + label + (practice ? ' de práctica' : '')));
+    clearTimeout(dismiss);
+    dismiss = setTimeout(() => { announcement.hidden = true; }, 3500);
+  };
+})();
 </script>
 </body>
 </html>
