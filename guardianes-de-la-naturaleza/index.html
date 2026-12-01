@@ -182,7 +182,15 @@ header nav button{color:#1b392c}
 dialog{background:#fbfefa;border-color:#bdd1b7;color:#1b392c}
 footer{border-color:#c5d9bd}
 </style>
-<style>.global-rank-link{font-family:inherit;font-weight:700;font-size:.88rem;line-height:normal;white-space:nowrap;letter-spacing:normal;color:inherit;border:0;border-radius:0;background:none;box-shadow:none;padding:0;text-decoration:none}.global-rank-link:hover{text-decoration:underline}.local-rank-trigger[hidden]{display:none!important}.global-rank-link:focus-visible{outline:3px solid #d58b18;outline-offset:2px}.ranking-embed body>header,.ranking-embed body>footer,.ranking-embed #rank-home,.ranking-embed .global-rank-link{display:none!important}.ranking-embed main{margin:0!important;padding:.35rem!important;max-width:none!important}.ranking-embed #ranking-page,.ranking-embed .ranking-page{margin:0!important}</style><script>if(window.parent!==window&&new URLSearchParams(location.search).get('rankingIntegrado')==='1')document.documentElement.classList.add('ranking-embed');</script></head>
+<style>.global-rank-link{font-family:inherit;font-weight:700;font-size:.88rem;line-height:normal;white-space:nowrap;letter-spacing:normal;color:inherit;border:0;border-radius:0;background:none;box-shadow:none;padding:0;text-decoration:none}.global-rank-link:hover{text-decoration:underline}.local-rank-trigger[hidden]{display:none!important}.global-rank-link:focus-visible{outline:3px solid #d58b18;outline-offset:2px}.ranking-embed body>header,.ranking-embed body>footer,.ranking-embed #rank-home,.ranking-embed .global-rank-link{display:none!important}.ranking-embed main{margin:0!important;padding:.35rem!important;max-width:none!important}.ranking-embed #ranking-page,.ranking-embed .ranking-page{margin:0!important}</style><script>if(window.parent!==window&&new URLSearchParams(location.search).get('rankingIntegrado')==='1')document.documentElement.classList.add('ranking-embed');</script><style>
+.reward-coin{display:inline-grid;flex:none;place-items:center;box-sizing:border-box;width:1.55em;height:1.55em;border:.14em solid #a35412;border-radius:50%;background:radial-gradient(circle at 32% 24%,#fff5b4,#ffdb59 53%,#efa62e);box-shadow:inset 0 0 0 .11em #fff0a0,0 .12em 0 #763d13;color:#68340d;font-weight:900;line-height:1}
+.reward-announcement{position:fixed;z-index:10000;right:clamp(.65rem,3vw,1.4rem);bottom:clamp(.65rem,4vw,2rem);display:flex;align-items:center;gap:.55rem;width:max-content;max-width:calc(100vw - 1.3rem);box-sizing:border-box;padding:.6rem .85rem;border:1px solid #d59a3d;border-radius:999px;background:#fff8df;color:#472e13;box-shadow:0 .25rem .9rem #30220935;pointer-events:none;font:750 1rem system-ui,sans-serif}
+.reward-announcement[hidden]{display:none}
+.reward-announcement .reward-coin{animation:reward-coin-pop .55s ease-out}
+@keyframes reward-coin-pop{0%{transform:translateY(.4rem) scale(.8)}55%{transform:translateY(-.32rem) scale(1.13)}100%{transform:none}}
+@media(prefers-reduced-motion:reduce){.reward-announcement .reward-coin{animation:none}}
+</style>
+</head>
 <body>
 <header class="game-header"><a class="brand" href="./"><img src="escudo-naturales.png" alt="" width="66" height="66"><span>Aventuras de Ciencias Naturales<br><strong>Guardianes de la Naturaleza</strong></span></a><nav aria-label="Menú principal">
 <button id="sound" aria-pressed="true"><span class="glyph" aria-hidden="true">🔊</span>Sonido</button>
@@ -555,6 +563,7 @@ function completeRun() {
     if (!runs.some(entry => entry.id === run.id)) {
       runs.push({id:run.id, route, level:level + 1, correct, points})
       localStorage.setItem('naturales-partidas', JSON.stringify(runs))
+      window.svpCelebrateCoins?.(run.id, correct * 10, true)
     }
     status.textContent = 'Partida guardada en este dispositivo. '
   } catch {
@@ -967,6 +976,32 @@ if (['Ranking','Profesor','Cómo se juega'].includes(linkedPanel)) {
 }
 if (params.get('cuenta') === '1') openAccount()
 window.addEventListener('popstate', () => location.reload())
+</script>
+<script>
+(() => {
+  const celebrated = new Set();
+  let announcement, dismiss;
+  window.svpCelebrateCoins = (runId, amount, practice = false) => {
+    amount = Number(amount);
+    if (!runId || !Number.isFinite(amount) || amount <= 0 || celebrated.has(runId)) return;
+    celebrated.add(runId);
+    if (!announcement) {
+      announcement = document.createElement('div');
+      announcement.className = 'reward-announcement';
+      announcement.setAttribute('role', 'status');
+      document.body.append(announcement);
+    }
+    const icon = document.createElement('span');
+    icon.className = 'reward-coin';
+    icon.setAttribute('aria-hidden', 'true');
+    icon.textContent = '★';
+    const label = amount === 1 ? ' moneda' : ' monedas';
+    announcement.hidden = false;
+    announcement.replaceChildren(icon, document.createTextNode('+' + amount + label + (practice ? ' de práctica' : '')));
+    clearTimeout(dismiss);
+    dismiss = setTimeout(() => { announcement.hidden = true; }, 3500);
+  };
+})();
 </script>
 </body>
 </html>
