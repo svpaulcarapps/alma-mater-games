@@ -28,6 +28,7 @@
 .reward-card h3{margin:0 0 .25rem;font-size:1.1rem}
 .reward-card p{margin:0;font-size:1rem;line-height:1.5}
 .reward-card p+p{margin-top:.45rem}
+.reward-equation{display:flex;align-items:center;flex-wrap:wrap;gap:.22rem .32rem;padding:.3rem .4rem;border-radius:.45rem;background:#ffe49a;color:#492508}
 .reward-ranking-note{display:flex;align-items:center;gap:.65rem;margin:.75rem 0 0;padding:.65rem .8rem;border-radius:.7rem;background:#e8f2ff;color:#10243e}
 .reward-grownups{margin-top:1rem;border-top:1px solid #e6cc98;padding-top:.7rem}
 .reward-grownups summary{cursor:pointer;font-weight:700;color:#173c65}
@@ -91,14 +92,15 @@
       <form method="dialog"><button class="portal-close" autofocus>Cerrar</button></form>
     </header>
     <div class="reward-guide">
-      <p class="reward-intro">¡Termina un reto y gana monedas!</p>
+      <p class="reward-intro">¿Cómo gano monedas?</p>
       <div class="reward-cards">
         <article class="reward-card">
           <span class="reward-drawing" aria-hidden="true">🧮</span>
           <div>
             <h3>Matemáticas</h3>
-            <p>Entra en <strong>Mi cuenta</strong> y resuelve un reto con premio.</p>
-            <p>Ganas <strong class="reward-value">5, 10, 15 o 20 monedas</strong>, según el nivel.</p>
+            <p>Entra en <strong>Mi cuenta</strong> y termina un reto.</p>
+            <p class="reward-equation"><span aria-hidden="true">⭐</span> <strong>100 puntos</strong> <span>→</span> <span class="reward-coin" aria-hidden="true">★</span> <strong>1 moneda</strong></p>
+            <p>Usa tus monedas para vestir a tu personaje. Tus puntos se quedan en el Ranking.</p>
           </div>
         </article>
         <article class="reward-card">
@@ -118,7 +120,7 @@
           </div>
         </article>
       </div>
-      <p class="reward-ranking-note"><span class="reward-drawing" aria-hidden="true">🏆</span><span>Los <strong>puntos</strong> sirven para el Ranking de cada juego.</span></p>
+      <p class="reward-ranking-note"><span class="reward-drawing" aria-hidden="true">🏆</span><span>En Matemáticas, el nivel 1 vale <strong>100 puntos</strong> de base y el nivel 2 vale <strong>200</strong>. Puedes sumar hasta <strong>50 más</strong> por rapidez.</span></p>
       <details class="reward-grownups">
         <summary>Para familias y profesorado</summary>
     <h3>Propuesta de regla común</h3>
