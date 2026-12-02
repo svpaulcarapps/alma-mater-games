@@ -7,8 +7,8 @@ main { width: min(96%, 78rem); margin: auto; padding: 0 0 2rem; }
   background: var(--personaje) center bottom / contain no-repeat;
   filter: drop-shadow(0 .3rem .35rem #02091580);
 }
-.portada::before { left: 7%; --personaje: url(personaje-izquierda-completo.png); }
-.portada::after { right: 7%; --personaje: url(personaje-derecha-completo.png); }
+.portada::before { left: 7%; --personaje: url(personaje-izquierda-uniforme.png); }
+.portada::after { right: 7%; --personaje: url(personaje-derecha-uniforme.png); }
 @media (max-width: 40rem) {
   .portada::before, .portada::after { inset-block-end: 4rem; width: 25%; }
   .portada::before { left: 0; }
