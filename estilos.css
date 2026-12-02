@@ -2,9 +2,18 @@
 body { margin: 0; background: linear-gradient(180deg, transparent 54%, #050d22 100%) top center / 100% min(90vw, 62rem) no-repeat, url(cielo-alma-mater.jpg) top center / max(100%, 62rem) auto no-repeat, #050d22; color: #101a30; font-family: ui-rounded, "Arial Rounded MT Bold", system-ui, sans-serif; min-height: 100vh; }
 main { width: min(96%, 78rem); margin: auto; padding: 0 0 2rem; }
 .portada { position: relative; display: grid; place-items: center; isolation: isolate; min-height: clamp(10rem, 23vw, 19rem); overflow: hidden; }
-.portada::before, .portada::after { content: ""; position: absolute; inset-block: 0; width: 24%; z-index: -1; background-repeat: no-repeat; background-size: contain; }
-.portada::before { left: 0; background: url(personaje-izquierda.png) right bottom / contain no-repeat; }
-.portada::after { right: 0; background: url(personaje-derecha.png) left bottom / contain no-repeat; }
+.portada::before, .portada::after {
+  content: ""; position: absolute; inset-block: .7rem .35rem; width: 24%; z-index: -1;
+  background: var(--personaje) center bottom / contain no-repeat;
+  filter: drop-shadow(0 .3rem .35rem #02091580);
+}
+.portada::before { left: 7%; --personaje: url(personaje-izquierda-completo.png); }
+.portada::after { right: 7%; --personaje: url(personaje-derecha-completo.png); }
+@media (max-width: 40rem) {
+  .portada::before, .portada::after { inset-block-end: 4rem; width: 25%; }
+  .portada::before { left: 0; }
+  .portada::after { right: 0; }
+}
 .marca {
   width: min(54%, clamp(10rem, 23vw, 19rem));
   margin: .2rem 0 .45rem;
