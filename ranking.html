@@ -23,15 +23,15 @@ input,select{width:100%}button{cursor:pointer}button[aria-pressed=true]{backgrou
 <header><img src="alma-mater-games-icono.png" alt=""><div><p>Alma Mater Games</p><h1>Ranking</h1></div><a class="return" id="return" href="./">← Volver a Alma Mater Games</a></header>
 <section class="search" aria-label="Filtros de clasificación">
 <label>Buscar una prueba <input id="search" type="search" placeholder="Ej.: dictado o invertebrados" autocomplete="off"></label>
-<label>Materia <select id="subject"><option value="">Todas las materias</option></select></label>
+<label>Materia <select id="subject"><option value="">Elige una materia</option></select></label>
 <label>Nivel <select id="level"><option value="">Todos los niveles</option><option value="1">1 · Empiezo</option><option value="2">2 · Avanzo</option><option value="3">3 · Reto</option><option value="4">4 · Experto</option></select></label>
 </section>
 <div id="choices" class="choices" aria-label="Pruebas encontradas" hidden></div>
 <p id="status" role="status"></p>
-<div id="results"></div>
+<div id="results" aria-label="Clasificación seleccionada"></div>
 </main>
 <script>
-const catalog = [{"id":"mates","name":"Matemáticas","path":"/aventuras-matematicas/","tests":[["Problemas de suma y resta","problems"],["Suma en árbol","add"],["Resta en árbol","subtract"],["Rocódromo","climb"],["Suma en vestidos","dresses"],["Sacos de Paco","sacks"],["Problemas de multiplicación","multiply"],["El geoplano","geoboard"],["El tangram","tangram"],["Multiplicación del tiburón","shark"],["Técnica italiana","italian"]]},{"id":"lengua","name":"Lengua","path":"/el-secreto-de-las-palabras/","tests":[["Lecturas comprensivas","lectura"],["Sustantivos","sustantivos"],["Tipos de texto","textos"],["Ortografía","ortografia"],["Tipos de rima","rima"],["Detective de faltas","faltas"],["Ordena los versos","versos"],["Completa el poema","completa"],["Dictado en audio","dictado"],["Sinónimos y antónimos",null],["Mensajes y señales",null],["Lenguas y lugares",null],["Adjetivos en acción",null],["Pon el punto",null],["Palabras grandes y pequeñas",null],["Describe tu avatar",null],["Campos semánticos",null],["Sustantivos colectivos",null],["Escribe tu poema",null]]},{"id":"naturales","name":"Naturales","path":"/alma-mater-games/guardianes-de-la-naturaleza/","tests":[["¿Está vivo?","seres-vivos"],["Las funciones vitales","funciones-vitales"],["Células y reinos","celulas-y-reinos"],["Explora los ecosistemas","ecosistemas"],["¿Qué invertebrado es?","grupos"],["Partes del cuerpo","cuerpo"],["¿Cómo viven?","vida"],["Detective de invertebrados","detective"],["Ordena el ciclo","ciclo"]]},{"id":"ingles","name":"Inglés","path":"/alma-mater-games/ingles-3-primaria/","tests":[["Word Hangman",null],["Alphabet Tiles",null],["Identifica el animal","identifica-animal"],["Describe el animal","describe-animal"],["Singular o plural","singular-plural"],["Preguntas breves","preguntas-breves"],["Reconoce el objeto","reconoce-objeto"],["Esto es o estos son","esto-es"],["Hay o no hay","hay"],["Dónde está","donde-esta"]]},{"id":"religion","name":"Religión","path":"/alma-mater-games/religion-3-primaria/","tests":[["El relato de Noé","religion-1"],["Antes y después","religion-2"],["Una misión para ayudar","religion-3"]]},{"id":"sociales","name":"Sociales","path":"/alma-mater-games/sociales-3-primaria/","tests":[["Convivimos","sociales-4"],["Mi localidad","sociales-5"],["Cruza con cuidado","sociales-6"],["Así nos organizamos","sociales-7"]]}]
+const catalog = [{"id":"mates","name":"Matemáticas","path":"/aventuras-matematicas/","tests":[["Problemas de suma y resta","problems"],["Suma en árbol","add"],["Resta en árbol","subtract"],["Rocódromo","climb"],["Suma en vestidos","dresses"],["Sacos de Paco","sacks"],["Problemas de multiplicación","multiply"],["El geoplano","geoboard"],["El tangram","tangram"],["Multiplicación del tiburón","shark"],["Técnica italiana","italian"]]},{"id":"lengua","name":"Lengua","path":"/el-secreto-de-las-palabras/","tests":[["Lecturas comprensivas","lectura"],["Sustantivos","sustantivos"],["Tipos de texto","textos"],["Ortografía","ortografia"],["Tipos de rima","rima"],["Detective de faltas","faltas"],["Ordena los versos","versos"],["Completa el poema","completa"],["Dictado en audio","dictado"],["Sinónimos y antónimos",null],["Mensajes y señales",null],["Lenguas y lugares",null],["Adjetivos en acción",null],["Pon el punto",null],["Palabras grandes y pequeñas",null],["Describe tu avatar",null],["Campos semánticos",null],["Sustantivos colectivos",null],["Escribe tu poema",null],["El cuaderno de la linterna",null]]},{"id":"naturales","name":"Naturales","path":"/alma-mater-games/guardianes-de-la-naturaleza/","tests":[["¿Está vivo?","seres-vivos"],["Las funciones vitales","funciones-vitales"],["Células y reinos","celulas-y-reinos"],["Explora los ecosistemas","ecosistemas"],["¿Qué invertebrado es?","grupos"],["Partes del cuerpo","cuerpo"],["¿Cómo viven?","vida"],["Detective de invertebrados","detective"],["Ordena el ciclo","ciclo"]]},{"id":"ingles","name":"Inglés","path":"/alma-mater-games/ingles-3-primaria/","tests":[["Word Hangman",null],["Alphabet Tiles",null],["Identifica el animal","identifica-animal"],["Describe el animal","describe-animal"],["Singular o plural","singular-plural"],["Preguntas breves","preguntas-breves"],["Reconoce el objeto","reconoce-objeto"],["Esto es o estos son","esto-es"],["Hay o no hay","hay"],["Dónde está","donde-esta"]]},{"id":"religion","name":"Religión","path":"/alma-mater-games/religion-3-primaria/","tests":[["El relato de Noé","religion-1"],["Antes y después","religion-2"],["Una misión para ayudar","religion-3"]]},{"id":"sociales","name":"Sociales","path":"/alma-mater-games/sociales-3-primaria/","tests":[["Convivimos","sociales-4"],["Mi localidad","sociales-5"],["Cruza con cuidado","sociales-6"],["Así nos organizamos","sociales-7"]]}]
 const byId = id => document.getElementById(id)
 const subject = byId('subject'), search = byId('search'), level = byId('level')
 const choices = byId('choices'), results = byId('results'), status = byId('status')
@@ -43,7 +43,14 @@ if (source) {
 }
 for (const item of catalog) subject.add(new Option(item.name, item.id))
 const normalized = value => value.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLocaleLowerCase('es')
-let selected = null
+const initialSubject = catalog.find(item => item.id === page.searchParams.get('materia')) || source
+subject.value = initialSubject?.id ?? ''
+const initialRoute = page.searchParams.get('prueba') ?? page.searchParams.get('ruta')
+const initialTest = initialRoute && initialSubject?.tests.find(test => test[1] && test[1] === initialRoute)
+const initialLevel = page.searchParams.get('nivelRanking')
+if (['1','2','3','4'].includes(initialLevel)) level.value = initialLevel
+let selected = initialTest ? {item:initialSubject,test:initialTest} : null
+let shownKey = ''
 function rankingUrl(item, route, embedded) {
   const url = new URL(item.path, location.origin)
   url.searchParams.set('panel', 'Ranking')
@@ -71,11 +78,13 @@ function addRanking(item, test) {
     frame.loading = 'lazy'
     frame.src = rankingUrl(item, test?.[1], true)
     frame.addEventListener('load', () => {
-      const body = frame.contentDocument?.body
+      let body
+      try { body = frame.contentDocument?.body } catch { return }
       if (!body) return
+      if (!('ResizeObserver' in window)) return
       const observer = new ResizeObserver(() => {
         const ranking = body.querySelector('#ranking-page,.ranking-page')
-        if (ranking && !ranking.hidden) frame.style.height = Math.max(200, ranking.offsetHeight + 40) + 'px'
+        if (frame.isConnected && ranking && !ranking.hidden) frame.style.height = Math.max(200, ranking.offsetHeight + 40) + 'px'
       })
       const ranking = body.querySelector('#ranking-page,.ranking-page')
       if (ranking) observer.observe(ranking)
@@ -96,32 +105,55 @@ function addRanking(item, test) {
   results.append(section)
 }
 function render() {
-  const items = catalog.filter(item => !subject.value || item.id === subject.value)
+  const item = catalog.find(entry => entry.id === subject.value)
+  const items = item ? [item] : catalog
   const query = normalized(search.value.trim())
-  const matches = items.flatMap(item => item.tests.filter(test => !query || normalized(item.name + ' ' + test[0]).includes(query)).map(test => ({item,test})))
+  const matches = items.flatMap(entry => entry.tests
+    .filter(test => !query || normalized(entry.name + ' ' + test[0]).includes(query))
+    .map(test => ({item:entry,test})))
   choices.replaceChildren()
-  choices.hidden = !query && !subject.value
-  if (!choices.hidden) for (const {item,test} of matches) {
+  choices.hidden = !query && !item
+  if (!choices.hidden && item) {
+    const all = document.createElement('button')
+    all.type = 'button'
+    all.textContent = 'Clasificación de ' + item.name
+    all.setAttribute('aria-pressed', String(!selected))
+    all.addEventListener('click', () => {
+      selected = null
+      render()
+      choices.firstElementChild?.focus()
+    })
+    choices.append(all)
+  }
+  if (!choices.hidden) for (const match of matches) {
     const button = document.createElement('button')
     button.type = 'button'
-    button.textContent = subject.value ? test[0] : item.name + ' · ' + test[0]
-    button.setAttribute('aria-pressed', String(selected?.test === test))
+    button.textContent = item ? match.test[0] : match.item.name + ' · ' + match.test[0]
+    button.dataset.test = match.test[0]
+    button.setAttribute('aria-pressed', String(selected?.test === match.test))
     button.addEventListener('click', () => {
-      selected = selected?.test === test ? null : {item,test}
+      subject.value = match.item.id
+      selected = match
       render()
-      const replacement = [...choices.children].find(control => control.textContent === button.textContent)
+      const replacement = [...choices.children].find(control => control.dataset.test === match.test[0])
       replacement?.focus()
     })
     choices.append(button)
   }
-  status.textContent = choices.hidden ? '' : matches.length ? matches.length + (matches.length === 1 ? ' prueba encontrada.' : ' pruebas encontradas.') : 'No se encontraron pruebas. Prueba con otro nombre.'
-  results.replaceChildren()
-  if (selected) addRanking(selected.item, selected.test)
-  else if (!query) for (const item of items) addRanking(item)
-  else if (matches.length === 1) addRanking(matches[0].item, matches[0].test)
-  else if (matches.length) status.textContent += ' Elige una para ver su clasificación.'
+  const count = matches.length
+  status.textContent = choices.hidden ? 'Elige una materia para ver su clasificación o busca una prueba.'
+    : count ? count + (count === 1 ? ' prueba encontrada.' : ' pruebas encontradas.')
+    : 'No se encontraron pruebas con ese nombre.'
+  const selectedItem = selected?.item ?? item
+  const selectedTest = selected?.test
+  const key = selectedItem ? JSON.stringify([selectedItem.id, selectedTest?.[0], selectedTest?.[1], level.value]) : ''
+  if (key !== shownKey) {
+    shownKey = key
+    results.replaceChildren()
+    if (selectedItem) addRanking(selectedItem, selectedTest)
+  }
 }
-search.addEventListener('input', () => {selected = null; render()})
+search.addEventListener('input', render)
 subject.addEventListener('change', () => {selected = null; render()})
 level.addEventListener('change', render)
 render()
