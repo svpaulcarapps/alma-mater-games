@@ -642,6 +642,12 @@ function shuffled(items) {
   }
   return result
 }
+const englishUnit3 = {
+  title: 'Dressing up',
+  description: 'Disfraces y accesorios · What’s he/she wearing? · He/She is / isn’t wearing…',
+  standalone: 'dressing-up.html'
+}
+courses[3].push(englishUnit3)
 for (let course = 1; course <= 6; course++) {
   const item = button(course + '.º Primaria', () => {
     for (const other of byId('courses').children) other.removeAttribute('aria-current')
@@ -722,6 +728,35 @@ function selectUnit(unit, course, unitIndex) {
   clearInterval(roundTicker)
   stopAudio()
   byId('activity').hidden = true
+  const standalone = Boolean(unit.standalone)
+  byId('levels').hidden = standalone
+  byId('level-help').hidden = standalone
+  if (standalone) {
+    activities = undefined
+    byId('unit-status').textContent = ''
+    byId('menu').hidden = false
+    byId('unit-title').textContent = unit.title
+    byId('unit-description').textContent = unit.description
+    byId('vocabulario').hidden = true
+    byId('gramatica').hidden = true
+    nav.replaceChildren()
+    const play = document.createElement('a')
+    play.href = unit.standalone
+    play.className = 'cta'
+    play.setAttribute('aria-label', 'Jugar a Curtain call!')
+    const copy = document.createElement('span')
+    copy.className = 'game-card-copy'
+    const title = document.createElement('strong')
+    const detail = document.createElement('small')
+    title.textContent = 'Curtain call!'
+    detail.textContent = 'Nueve retos, guía ilustrada y ejemplo para preparar el vestuario.'
+    copy.append(title, detail)
+    play.append(copy)
+    addIcon(play, 8, true)
+    nav.append(play)
+    byId('unit-title').focus()
+    return
+  }
   activities = unit.activities
   byId('menu').hidden = !activities
   byId('unit-status').textContent = activities ? '' : 'Actividades de este tema en preparación.'
@@ -982,6 +1017,9 @@ function openActivityPage(unit, course, unitIndex, name, random = false) {
 }
 if (requestedGame && requestedUnit?.activities && Object.hasOwn(requestedUnit.activities, requestedGame)) {
   openActivityPage(requestedUnit, requestedCourse, requestedUnitIndex, requestedGame)
+} else if (requestedUnit?.standalone) {
+  byId('courses').children[requestedCourse - 1].click()
+  byId('unit-list').children[requestedUnitIndex].click()
 } else if (requestedUnit && params.get('vocabulario') === '1') {
   byId('courses').children[requestedCourse - 1].click()
   byId('unit-list').children[requestedUnitIndex].click()
