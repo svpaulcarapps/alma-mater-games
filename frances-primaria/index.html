@@ -1,175 +1,1118 @@
 <!doctype html>
-<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<link rel="icon" href="escudo-frances.webp" type="image/webp"><title>Mission français · Alma Mater Games</title>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mission français · 5.º y 6.º</title><link rel="icon" href="escudo-frances.webp">
 <style>
-*{box-sizing:border-box}
+*{box-sizing:border-box}body{margin:0;background:#e9f1fa;color:#172e49;font:17px system-ui,sans-serif}header,main{max-width:1080px;margin:auto;padding:20px}header{font-weight:800}.hero,section{border-radius:24px;padding:clamp(22px,5vw,55px);margin-bottom:22px}.hero{color:#fff;background:radial-gradient(ellipse at 85% 35%,#a66847,transparent 55%),linear-gradient(110deg,#152842,#30395b);display:grid;grid-template-columns:1fr auto;align-items:center;gap:16px}h1{font-size:clamp(2.5rem,7vw,5.5rem);line-height:1;margin:0}h1 em{color:#ffdc83;font-style:normal}.books{font-size:clamp(3rem,12vw,8rem)}section{background:#fffdf5;border:1px solid #ded6bf}button,a.cta{font:inherit;font-weight:700;color:#172e49;background:#ffdb81;border:1px solid #d0aa57;padding:.75rem 1rem;border-radius:12px;cursor:pointer;text-decoration:none}nav,.answers{display:flex;gap:10px;flex-wrap:wrap}button[aria-current=true]{background:#172e49;color:#fff}button:focus-visible,a:focus-visible,textarea:focus-visible{outline:3px solid #3a73b5;outline-offset:3px}textarea{width:100%;font:inherit;padding:12px;margin:12px 0}#feedback{min-height:1.5em;font-weight:700}blockquote{white-space:pre-line;margin:16px 0;padding:16px;background:#eef4ff;border-radius:12px}label{display:block;margin:12px 0}
+@media(max-width:480px){.hero{grid-template-columns:1fr}.books{display:none}}
+
 [hidden]{display:none!important}
-body{margin:0;background:radial-gradient(ellipse at top right,#cbdcf5,transparent 62%),#eef4fb;color:#172e49;font:17px system-ui,sans-serif}
-header,main{max-width:1160px;margin:auto;padding:20px}
-.game-header{max-width:1320px;margin:20px auto 0;padding:14px 24px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;background:#fbfefa;border:1px solid #c4d9bc;border-radius:22px;box-shadow:0 10px 25px #30568018;color:#1b392c}
-.brand{display:flex;align-items:center;gap:.85rem;color:inherit;text-decoration:none;font-size:.9rem;font-weight:500;min-width:0}
-.brand strong{font-size:clamp(1rem,2.15vw,1.25rem);line-height:1.15}
-.brand img{flex:none;width:clamp(48px,7vw,76px);height:auto;aspect-ratio:1;object-fit:contain;filter:drop-shadow(0 3px 3px #0d38742b)}
-.game-header nav,.portal-link{display:flex;align-items:center;gap:10px}
-.portal-link{min-height:44px;color:#1b392c;text-decoration:none;font-size:.88rem;font-weight:750}
-.portal-link:hover{text-decoration:underline}
-.level-tag{border-left:1px solid #c5d6e9;padding-left:.75rem;font-size:.7rem;font-weight:800;white-space:nowrap}
-.hero,section{border-radius:24px;padding:clamp(22px,5vw,55px);margin-bottom:22px}
-.hero{min-height:430px;position:relative;isolation:isolate;overflow:hidden;border:2px solid #6f96c9;background:#1d3f7a;box-shadow:0 14px 30px #1d3f7a2f;color:#fff;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:center;gap:16px;padding-right:7%;padding-bottom:26px}
-.hero::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#10233ef5 0%,#172c57d9 35%,#172c5733 72%,#172c5718 100%),url('paris-portada.webp') 62% center/cover no-repeat,#283e67}
-.hero h1{font-size:clamp(2.5rem,7vw,5.5rem);line-height:1;margin:0;letter-spacing:-.03em}
-.hero h1 em{color:#ffdc83;font-style:normal}
-.hero p{max-width:30ch;margin:1.05rem 0;line-height:1.5}
-.hero-art{position:relative;width:100%;align-self:end}
-.companions{display:block;width:100%;height:auto;filter:drop-shadow(0 15px 5px #10092165)}
-section{background:#f9fcf5;border:1px solid #ccddc1}
-button,.cta{font:inherit;font-weight:700;color:#172e49;background:#ffdb81;border:1px solid #d0aa57;padding:.75rem 1rem;border-radius:12px;cursor:pointer;text-decoration:none;min-height:44px}
-.cta{display:inline-flex;align-items:center;margin-top:.35rem}
-button:focus-visible,a:focus-visible{outline:3px solid #3a73b5;outline-offset:3px}
-button:disabled{opacity:.5;cursor:default}
-#curso h2{text-align:center;margin:0}
-#courses{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:1rem auto 0;max-width:54rem}
-#courses button{display:flex;align-items:center;gap:.75rem;min-height:80px;text-align:left;background:var(--course-color);border-color:var(--course-edge);box-shadow:0 3px 0 #d3e1cc;color:#1b392c}
-#courses button:hover{outline:2px solid var(--course-edge);outline-offset:2px}
-.glyph{display:inline-grid;place-items:center;flex:none;width:2em;aspect-ratio:1;background:linear-gradient(#fff3d8,#ffd67e);border:1px solid #eac273;border-radius:10px;font-size:1.2em;box-shadow:inset 0 1px 0 #fff}
-.course-copy{display:grid;gap:.2rem}
-.course-copy small{color:#354c64;font-weight:500;font-size:.88rem}
-#notice{margin:0;font-weight:700}
-#notice:empty{display:none}
-#game{background:linear-gradient(140deg,#fffdf4,#fff);border-color:#d2c09b}
-#game h2{margin:.75rem 0;line-height:1.12;font-size:clamp(1.6rem,4vw,2.6rem)}
-.top{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:.7rem}
-.top button,#undo{background:#eaf2fc;border-color:#a9bbd1}
-.round-progress{display:flex;align-items:center;gap:.65rem;flex-wrap:wrap;color:#445d79;font-weight:750}
-.round-progress p{margin:0}
-.round-progress progress{width:min(100%,9.5rem);height:.8rem;accent-color:#347653}
-.answers,.actions{display:flex;gap:10px;flex-wrap:wrap;margin:.8rem 0}
-.answers button{min-height:48px;background:white;border-color:#d5c8ad;box-shadow:0 3px 0 #e5dccc}
-.answers button:hover:not(:disabled){background:#fff2cf}
-.phrase{min-height:3.2rem;padding:.75rem;border-radius:12px;background:#eef4ff}
-.feedback{min-height:1.5em;font-weight:700}
-.feedback:empty{display:none}
-.feedback.good{color:#176037}
-.feedback.retry{color:#9b2539}
-footer{max-width:1120px;margin:0 auto;padding:18px 20px 26px;border-top:1px solid #c5d9bd;display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;font-size:.86rem}
-@media(max-width:900px){.game-header{margin:10px}}
-@media(max-width:600px){
- main{padding:10px}
- .game-header{justify-content:center;padding:12px;gap:5px 12px}
- .brand{justify-content:center}
- .level-tag{display:none}
- .hero{grid-template-columns:1fr;min-height:auto;padding:24px 24px 14px;gap:8px}
- .hero::before{background:linear-gradient(180deg,#10233ef5 0%,#172c57c2 48%,#172c5726 100%),url('paris-portada.webp') 77% center/cover no-repeat,#283e67}
- .hero-art{max-width:23rem;justify-self:center}
- #courses{grid-template-columns:1fr}
+body{background:radial-gradient(ellipse at top right,#cbdff9,transparent 62%),#edf4fb}
+header{max-width:1240px;margin:18px auto 0;background:#fbfdff;border:1px solid #c5d6e9;border-radius:22px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;box-shadow:0 10px 25px #30568018}
+header nav{gap:4px}header button{background:transparent;border:0;padding:.6rem;font-size:.9rem}
+main{max-width:1160px}.hero{min-height:430px;position:relative;isolation:isolate;overflow:hidden;border:2px solid #769ecd;box-shadow:0 14px 30px #28467028;grid-template-columns:1fr 1fr}
+.hero::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#10233eea 0%,#10233e75 50%,transparent 80%),linear-gradient(#366649,#254c38)}
+.hero-art{display:block;width:100%;max-height:365px;object-fit:contain;align-self:end;filter:drop-shadow(0 12px 10px #10092189)}
+#courses button,#unit-list button,#games button{background:#fff;border:1px solid #d5c8ad;box-shadow:0 3px 0 #e5dccc;text-align:left}
+#courses button[aria-current=true],#unit-list button[aria-current=true]{background:#ffe39c;color:#142c47;border-color:#ac7f30}
+#games{display:grid;grid-template-columns:repeat(auto-fit,minmax(195px,1fr));gap:14px}
+#games button{display:flex;align-items:center;gap:10px;min-height:72px}
+.glyph{display:inline-grid;place-items:center;width:2.25em;height:2.25em;flex:none;background:linear-gradient(#fff3d8,#ffd67e);border:1px solid #eac273;border-radius:10px;font-size:1.2em;box-shadow:inset 0 1px 0 #fff}
+header .glyph{margin-right:.35em;font-size:1em}
+dialog{width:min(92vw,560px);border:1px solid #b7cbe2;border-radius:22px;padding:24px;color:#172e49;box-shadow:0 20px 70px #13284050}
+dialog::backdrop{background:#13284099}
+#feedback:empty{display:none}
+@media(max-width:600px){header{margin:10px}header nav{width:100%}.hero{grid-template-columns:1fr;min-height:auto}.hero-art{max-height:220px}}
+
+.glyph.illustrated{background-color:transparent;background-image:url('../guardianes-de-la-naturaleza/iconos.png');background-size:400% 300%;background-position:var(--column) var(--row);border:0;box-shadow:none;border-radius:0;width:2.5em;height:2.5em}
+#courses button,#unit-list button{display:inline-flex;align-items:center;gap:.4rem}
+
+.brand{display:flex;align-items:center;gap:.85rem;color:inherit;text-decoration:none;font-size:.9rem;font-weight:500}
+.brand strong{font-size:1.25rem}
+header nav{align-items:center}
+.level-tag{font-size:.7rem;border-left:1px solid #c5d6e9;padding-left:.75rem}
+footer{max-width:1120px;margin:0 auto;padding:18px 20px 26px;border-top:1px solid #c5d6e9;display:flex;gap:1rem;flex-wrap:wrap;justify-content:space-between;font-size:.86rem}
+#games a{display:flex;align-items:center;gap:10px;min-height:72px;padding:.75rem 1rem;border-radius:12px;background:#fff;border:1px solid #d5c8ad;box-shadow:0 3px 0 #e5dccc;color:#172e49;font-weight:700;text-decoration:none}
+footer a{display:inline-flex;align-items:center;gap:.45rem;color:#224d7c;font-weight:700}
+#games a:hover,#games button:hover{background:#fff2cf}
+
+#courses{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));justify-content:center;margin-top:1rem}
+#courses button{justify-content:center;min-height:80px;background:var(--course-color);border-color:var(--course-edge)}
+#courses button[aria-current=true]{background:var(--course-color);outline:3px solid #254376;outline-offset:2px}
+#courses button .glyph{width:2em;height:2em}
+#curso h2{text-align:center}
+#levels button{background:#eaf2fc;border-color:#a9bbd1}
+#levels button[aria-current=true]{background:#ffdc83;color:#172e49;border-color:#b28d43}
+#level-help{color:#445d79}
+#games a,#games button{border-left:4px solid #e7b95c}
+#activity{background:linear-gradient(140deg,#fffdf4,#fff);border-color:#d2c09b}
+.answer-correct{outline:2px solid #397750}
+.answer-wrong{outline:2px solid #a4413b}
+
+.reading-card{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:16px;align-items:center;margin:16px 0}
+.reading-card blockquote{margin:0;line-height:1.65}
+.reading-card img,.poem-art{width:100%;max-height:220px;object-fit:cover;border:1px solid #dfcba2;border-radius:14px;display:block}
+.poem-art{max-width:420px}
+@media(max-width:620px){.reading-card{grid-template-columns:1fr}.reading-card img{max-height:160px}}
+
+header{display:flex;max-width:1320px;margin:20px auto 0;padding:14px 24px;align-items:center;justify-content:space-between;gap:16px;border-radius:22px}
+header .brand img{width:76px;height:76px;object-fit:contain;filter:drop-shadow(0 3px 3px #0d38742b)}
+header nav{align-items:center;justify-content:center;gap:9px}
+header nav button{display:inline-flex;align-items:center;gap:.35rem;padding:.4rem .25rem;font-size:.88rem;white-space:nowrap}
+header nav .glyph{margin:0;width:1.8em;height:1.8em}
+header .level-tag{display:inline-flex;align-items:center;justify-content:center;padding:0 0 0 .75rem;border-left:1px solid #c5d6e9;white-space:nowrap}
+.hero{grid-template-columns:minmax(0,1fr) minmax(0,1fr);padding-right:11%;padding-bottom:26px}
+.hero-art{align-self:end;justify-self:center;transform:translateX(-3%);filter:drop-shadow(0 15px 5px #10092165)}
+@media(max-width:900px){header{margin:10px}header nav{flex:1;flex-wrap:wrap}}
+@media(max-width:600px){header{justify-content:center;padding:12px}header nav{flex-basis:100%}.hero{grid-template-columns:1fr;padding-right:24px}}
+#games a,#games button{background:linear-gradient(135deg,var(--game-bg),#fff);border:1px solid var(--game-edge);border-left:5px solid var(--game-edge);color:#172e49}
+#games a:hover,#games button:hover{background:var(--game-bg);box-shadow:0 4px 0 var(--game-edge)}
+#games .glyph{width:3em;height:3em}
+.account-selectors{display:grid;grid-template-columns:1fr 1fr;gap:0 .75rem}
+.account-selectors label:first-child{grid-column:1/-1}
+
+
+
+#teacher-form{margin-bottom:1rem}
+#teacher-form input,#teacher-form select{display:block;max-width:100%;min-height:42px;padding:.45rem;font:inherit;border:1px solid #adbdcf;border-radius:8px;background:#fff;color:#172e49}
+.results-table{width:100%;border-collapse:collapse;margin:1rem 0;font-size:.9rem;text-align:left}
+.results-table td,.results-table th{padding:.55rem .4rem;border-bottom:1px solid #d9e1eb}
+.results-table tr[data-own]{background:#f9e8b7}
+#progress-state{margin:1rem 0;color:#344f6b}
+
+.coin-badge{display:inline-flex;align-items:center;gap:.42rem;padding:.35rem .65rem;border:1px solid #d9aa47;border-radius:999px;background:#fff2c9;color:#533b10;font-weight:750}
+.coin-symbol{display:grid;place-items:center;width:1.4rem;height:1.4rem;border:1px solid #ac6e18;border-radius:50%;background:radial-gradient(circle at 35% 28%,#fff0a5,#edb440 65%,#c67c1c);color:#6c430d;box-shadow:inset 0 0 0 2px #ffd774;font-size:.77rem}
+.celebration{display:flex;align-items:center;gap:1rem;margin:1rem 0;padding:1rem;border:1px solid #e4c47c;border-radius:15px;background:#fff4d8}
+.celebration p{margin:.25rem 0}.completion-avatar{width:82px;flex:none;min-height:100px}
+.completion-avatar svg{display:block;width:100%;height:auto}
+.completion-avatar .sprite-frame{visibility:hidden;animation:celebration-frame 1.6s steps(1,end) infinite}
+.completion-avatar .frame-1{animation-delay:.4s}.completion-avatar .frame-2{animation-delay:.8s}.completion-avatar .frame-3{animation-delay:1.2s}
+@keyframes celebration-frame{0%{visibility:visible}25%,100%{visibility:hidden}}
+@media(prefers-reduced-motion:reduce){.completion-avatar .sprite-frame{animation:none}.completion-avatar .frame-0{visibility:visible}}
+
+#ranking-page{background:#f8fbff;border:1px solid #c4d5e7;box-shadow:0 8px 24px #194f7a16}
+#ranking-page h1{font-size:clamp(2rem,5vw,3.25rem);line-height:1.1;margin:0 0 12px;color:#173553}
+#ranking-page p{line-height:1.55}
+.rank-filters{display:flex;align-items:end;flex-wrap:wrap;gap:16px;margin:20px 0}
+.rank-filters label{display:grid;gap:6px;font-weight:700;font-size:.9rem;color:#38546d}
+.rank-filters select{min-height:44px;padding:8px 12px;border:1px solid #adc3d9;border-radius:10px;background:white;color:#173553;font:inherit}
+#rank-refresh{background:#eef4fc;border-color:#afc6de}
+.ranking-table{margin:14px 0;padding:0;list-style:none}
+.ranking-row{display:grid;grid-template-columns:42px minmax(0,1fr) auto;gap:12px;align-items:center;min-height:76px;margin:8px 0;padding:12px 18px;border:1px solid #d2dfec;border-radius:13px;background:#fff}
+.ranking-row[data-own]{border-color:#d7ac50;background:#fff7db}.ranking-row strong{color:#8b5406}.ranking-row small{display:block;color:#526e82}
+.empty-state{padding:.8rem 1rem;border:1px solid #d8c185;border-radius:12px;background:#fff6d7;color:#625125}
+.empty-state:empty{display:none}
+#rank-home{margin-top:14px}
+#games{grid-template-columns:repeat(auto-fit,minmax(min(100%,245px),1fr));gap:16px}
+#games a,#games button{min-height:152px;padding:1.1rem;justify-content:flex-start;text-align:left;gap:14px}
+#games .glyph{width:3.75rem;height:3.75rem}
+.game-card-copy{display:grid;gap:.4rem}.game-card-copy strong{font-size:1.25rem;line-height:1.15}.game-card-copy small{font-size:.9rem;font-weight:500;color:#354c64}
+
+.theory-map{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,185px),1fr));gap:.75rem;padding:0;list-style:none}
+.theory-map li{padding:.85rem 1rem;border:1px solid #c5d6e9;border-radius:14px;background:#f2f7fe}
+.theory-map h4{margin:0 0 .45rem}.theory-map p{margin:.35rem 0}
+</style>
+
+<style>
+.svp-portal-link { display:inline-flex; align-items:center; gap:.3em; min-height:28px; padding:.15rem .45rem; border:1px solid transparent; border-radius:.45rem; color:inherit; background:transparent; text-decoration:none; font:600 12px/1.2 system-ui,sans-serif; }
+.svp-portal-link .juegos-icono { display:block; flex:none; width:2.2rem; height:2.2rem; object-fit:contain; }
+.svp-portal-link:hover { border-color:currentColor; text-decoration:underline; text-underline-offset:.15em; }
+.svp-portal-link:focus-visible { outline:2px solid currentColor; outline-offset:2px; }
+/* Cabecera del juego */
+.game-header { display:grid; grid-template-columns:minmax(0, 1fr) auto; width:calc(100% - 20px); margin-inline:auto; column-gap:1rem; row-gap:.5rem; }
+.game-header .brand { min-width:0; justify-self:start; }
+.game-header .brand img { flex:none; width:clamp(48px, 7vw, 76px); height:auto; aspect-ratio:1; }
+.game-header .brand strong { font-size:clamp(1rem, 2.15vw, 1.25rem); line-height:1.15; }
+.game-header nav { width:auto; min-width:0; justify-content:flex-end; }
+@media(max-width:1040px) {
+  .game-header { grid-template-columns:minmax(0, 1fr); padding:12px 16px; }
+  .game-header .brand { justify-self:center; }
+  .game-header nav { justify-content:center; gap:3px 8px; }
+  .game-header .level-tag { display:none; }
 }
-</style></head>
+</style>
+<style>
+body{background:radial-gradient(ellipse at top right,#cbdcf5,transparent 62%),#eef4fb;color:#172e49}
+header,.game-header,#ranking-page{background:#fbfefa;border-color:#c4d9bc;color:#1b392c}
+.hero{border-color:#6f96c9;background:#1d3f7a;box-shadow:0 14px 30px #1d3f7a2f}
+.hero::before{background:linear-gradient(90deg,#10233ef2 0%,#1a3f6fd9 40%,#c8102e2e 100%),#1d3f7a}
+.theory-map h4{display:flex;align-items:center;gap:.35rem}
+#games .theory-link{grid-column:1/-1;min-height:82px;background:#e6f2df;border-color:#a1bc93}
+#games .random-link{min-height:82px;background:#eef4e5}
+#exercise .answers button{min-height:48px}
+.round-progress{display:flex;flex-wrap:wrap;align-items:center;gap:.75rem;margin:.6rem 0 1rem;font-weight:750}
+.round-timer{margin-inline-start:auto;padding:.25rem .65rem;border-radius:999px;background:#e6f2df;color:#214d35;font-variant-numeric:tabular-nums;white-space:nowrap}
+.round-progress progress{width:min(100%,12rem);height:.8rem;accent-color:#347653}
+#account-view{margin-top:1rem}
+#account-view>button{margin-bottom:.9rem}
+#pupil-link{display:none}
+#app .account-page{min-height:17rem;margin:0}
+#app h1{font-size:clamp(1.8rem,5vw,3.1rem);line-height:1.08;margin:.4rem 0 1rem}
+#app .eyebrow{font-size:.8rem;font-weight:850;color:#315c42}
+#app .account-form{max-width:36rem}
+#app .account-form label{display:grid;gap:.3rem;font-weight:700}
+#app input,#app select{min-height:44px;width:100%;border:1px solid #9fbd9c;border-radius:.6rem;background:#fff;color:#153628;padding:.5rem .65rem;font:inherit}
+#app .account-tabs,#app .account-actions,#app .character-choices,#app .motion-actions{display:flex;flex-wrap:wrap;gap:.65rem;margin:.85rem 0}
+#app .secondary{background:#ecf5e6;border-color:#a7c29e}
+#app [aria-pressed="true"]{border-color:#367758;box-shadow:inset 0 0 0 1px #367758}
+#app .account-card{display:flex;flex-wrap:wrap;align-items:center;gap:1rem}
+#app .pupil-avatar{width:6rem;max-width:100%;height:auto}
+#app #avatar-preview .pupil-avatar{width:9rem}
+#app .character-choice{display:inline-grid;justify-items:center;margin:.24rem}
+#app .character-choice .pupil-avatar{width:3rem}
+#app .motion-still .sprite-frame:not(.frame-0){display:none}
+#app .pupil-avatar:not(.motion-still) .sprite-frame{visibility:hidden;animation:celebration-frame 1.6s steps(1,end) infinite}
+#app .pupil-avatar .frame-1{animation-delay:.4s}
+#app .pupil-avatar .frame-2{animation-delay:.8s}
+#app .pupil-avatar .frame-3{animation-delay:1.2s}
+@media(prefers-reduced-motion:reduce){#app .pupil-avatar:not(.motion-still) .sprite-frame{visibility:hidden;animation:none}#app .pupil-avatar:not(.motion-still) .frame-0{visibility:visible}}
+
+section{background:#f9fcf5;border-color:#ccddc1}
+header nav button{color:#1b392c}
+#courses button,#unit-list button,#games a,#games button{border-color:#bbcfb0;box-shadow:0 3px 0 #d3e1cc;color:#1b392c}
+#courses button[aria-current=true],#unit-list button[aria-current=true]{background:#dceec8;color:#163722;border-color:#73966f}
+#levels button[aria-current=true]{background:#285740;color:#fff;border-color:#285740}
+.theory-map li,blockquote{background:#eaf4e4;border-color:#c8dbbf}
+dialog{background:#fbfefa;border-color:#bdd1b7;color:#1b392c}
+footer{border-color:#c5d9bd}
+</style>
+<link rel="stylesheet" href="word-tools.css?v=1">
+<style>.glyph.illustrated.english-game-icon{background-image:url('../ingles-3-primaria/iconos-ingles.png');background-repeat:no-repeat}</style>
+<style>.quiz-picture{display:block;width:clamp(5.5rem,15vw,9rem);aspect-ratio:1;background:url('vocabulario.png') var(--col) var(--row)/400% 300% no-repeat;margin:.5rem 0}</style>
+<style>
+.hero::before{background:linear-gradient(90deg,#10233ef5 0%,#172c57df 36%,#172c5733 67%,#172c5718 100%),url('paris-portada.webp') 62% center/cover no-repeat,#10233e}
+@media(max-width:600px){.hero::before{background:linear-gradient(180deg,#10233ef5 0%,#172c57b8 45%,#172c5726 100%),url('paris-portada.webp') 62% center/cover no-repeat,#10233e}}
+</style>
+<style>.global-rank-link{font-family:inherit;font-weight:700;font-size:.88rem;line-height:normal;white-space:nowrap;letter-spacing:normal;color:inherit;border:0;border-radius:0;background:none;box-shadow:none;padding:0;text-decoration:none}.global-rank-link:hover{text-decoration:underline}.local-rank-trigger[hidden]{display:none!important}.global-rank-link:focus-visible{outline:3px solid #d58b18;outline-offset:2px}.ranking-embed body>header,.ranking-embed body>footer,.ranking-embed #rank-home,.ranking-embed .global-rank-link{display:none!important}.ranking-embed main{margin:0!important;padding:.35rem!important;max-width:none!important}.ranking-embed #ranking-page,.ranking-embed .ranking-page{margin:0!important}</style><script>if(window.parent!==window&&new URLSearchParams(location.search).get('rankingIntegrado')==='1')document.documentElement.classList.add('ranking-embed');</script><link rel="stylesheet" href="vocabulario-unidades.css?v=2">
+<style>
+.grammar-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,15rem),1fr));gap:.8rem;margin:.6rem 0}
+.grammar-grid article{border:1px solid #b8d6e8;background:#fff;border-radius:.8rem;padding:.75rem}
+.grammar-grid h3,.grammar-grid p{margin:.2rem 0 .5rem}
+.grammar-example{padding:.45rem .55rem;background:#edf7ff;border-inline-start:3px solid #3676a7;color:#153f68;font-weight:700}
+.celebration.answer-celebration,.celebration.finish-celebration{position:relative;isolation:isolate;overflow:hidden;background:linear-gradient(115deg,#e5f5ff,#fff2bf 68%,#ffe1ed);border:2px solid #84b9da;color:#193a64}
+.celebration.finish-celebration{padding:1.1rem;border-color:#d3a741}
+.celebration.answer-celebration .completion-avatar{width:62px;min-height:68px}
+.celebration p{font-size:clamp(1.12rem,3vw,1.65rem);font-weight:850}
+.celebration .completion-avatar{animation:cheer-pop .6s cubic-bezier(.18,.78,.48,1.3) both}
+.cheer-decoration{display:flex;gap:.2rem;margin-inline-start:auto;color:#93520a;align-items:center;font-size:clamp(1rem,4vw,2.25rem);letter-spacing:.05em}
+.cheer-decoration span{display:block;animation:cheer-spark .75s ease-out both}
+.cheer-decoration span:nth-child(2n){color:#a62969;animation-delay:.1s}
+.cheer-decoration span:nth-child(3){color:#1d68a3;animation-delay:.16s}
+@keyframes cheer-pop{0%{transform:translateY(13px) scale(.7)}65%{transform:translateY(-5px) scale(1.1)}100%{transform:none}}
+@keyframes cheer-spark{0%{opacity:0;transform:translateY(10px) scale(.35) rotate(-24deg)}75%{opacity:1;transform:translateY(-5px) rotate(10deg)}100%{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){.celebration .completion-avatar,.cheer-decoration span{animation:none}}
+</style>
+<style>
+.reward-coin{display:inline-grid;flex:none;place-items:center;box-sizing:border-box;width:1.55em;height:1.55em;border:.14em solid #a35412;border-radius:50%;background:radial-gradient(circle at 32% 24%,#fff5b4,#ffdb59 53%,#efa62e);box-shadow:inset 0 0 0 .11em #fff0a0,0 .12em 0 #763d13;color:#68340d;font-weight:900;line-height:1}
+.reward-announcement{position:fixed;z-index:10000;right:clamp(.65rem,3vw,1.4rem);bottom:clamp(.65rem,4vw,2rem);display:flex;align-items:center;gap:.55rem;width:max-content;max-width:calc(100vw - 1.3rem);box-sizing:border-box;padding:.6rem .85rem;border:1px solid #d59a3d;border-radius:999px;background:#fff8df;color:#472e13;box-shadow:0 .25rem .9rem #30220935;pointer-events:none;font:750 1rem system-ui,sans-serif}
+.reward-announcement[hidden]{display:none}
+.reward-announcement .reward-coin{animation:reward-coin-pop .55s ease-out}
+@keyframes reward-coin-pop{0%{transform:translateY(.4rem) scale(.8)}55%{transform:translateY(-.32rem) scale(1.13)}100%{transform:none}}
+@media(prefers-reduced-motion:reduce){.reward-announcement .reward-coin{animation:none}}
+</style>
+<style>
+.hero .cta{display:inline-flex;align-items:center;min-height:48px;box-sizing:border-box;vertical-align:middle;margin-top:.55rem}
+.hero-video-trigger{margin:.55rem 0 0 .4rem;vertical-align:middle;box-sizing:border-box;display:inline-flex;gap:.55rem;align-items:center;justify-content:center;min-height:48px;max-width:100%;padding:.65rem 1.05rem;border:2px solid #fff;border-radius:999px;background:#123769;color:#fff;box-shadow:0 4px 16px #081c4570;font:750 1rem system-ui,sans-serif;white-space:nowrap;cursor:pointer}
+.hero-video-trigger:hover{background:#195397}
+.hero-video-trigger:focus-visible{outline:3px solid #ffdc72;outline-offset:3px}
+#hero-video-dialog{box-sizing:border-box;width:min(94vw,880px);max-width:94vw;max-height:92dvh;margin:auto;padding:1rem;overflow:auto;border:0;border-radius:1rem;color:#fff;background:#101f36}
+#hero-video-dialog::backdrop{background:#071427d9}
+.hero-video-header{display:flex;align-items:center;justify-content:space-between;gap:.75rem;margin-bottom:.65rem}
+.hero-video-header h2{margin:0;font-size:clamp(1rem,3vw,1.4rem);color:inherit}
+.hero-video-header button{min-height:44px;margin:0;padding:.4rem .8rem;border:1px solid #b0bfce;border-radius:.6rem;color:#fff;background:#234466;cursor:pointer}
+#hero-video-dialog video{display:block;width:100%;max-height:73dvh;background:#000}
+</style>
+</head>
 <body>
-<header class="game-header" lang="fr">
- <a class="brand" href="#inicio"><img src="escudo-frances.webp" width="76" height="76" alt=""><span>Jeux de français<br><strong lang="fr">Mission français</strong></span></a>
- <nav aria-label="Menu principal"><a class="portal-link" href="https://svpaulcarapps.github.io/alma-mater-games/"><img src="https://svpaulcarapps.github.io/alma-mater-games/alma-mater-games-icono-12.png" width="35" height="35" alt="">Retour aux jeux</a><span class="level-tag">FRANÇAIS · 5.º–6.º</span></nav>
-</header>
-<main id="inicio">
- <div class="hero" id="hero">
-  <div><h1 lang="fr">Mission<br><em>français</em></h1><p>Aprende y practica francés con juegos y retos.</p><a class="cta" href="#curso">Elegir curso</a></div>
-  <div class="hero-art"><img class="companions" src="escena-paris-vulpi.webp" width="1050" height="700" alt="Dos niños con boina y Vulpi Jr. exploran París con un plano y un croissant." fetchpriority="high">
-   </div>
- </div>
- <section id="curso" aria-labelledby="course-title">
-  <h2 id="course-title">Elige tu curso</h2>
-  <div id="courses">
-   <button data-unit="5" style="--course-color:#e8f4ff;--course-edge:#8eb1cd" aria-label="Jugar en 5.º"><span class="glyph" aria-hidden="true">5.º</span><span class="course-copy"><strong>5.º de Primaria</strong><small lang="fr">Salut, les amis !</small></span></button>
-   <button data-unit="6" style="--course-color:#fff1cf;--course-edge:#cbb471" aria-label="Jugar en 6.º"><span class="glyph" aria-hidden="true">6.º</span><span class="course-copy"><strong>6.º de Primaria</strong><small lang="fr">À quelle heure ?</small></span></button>
+<header class="game-header"><a class="brand" href="./"><img src="escudo-frances.webp" alt="" width="66" height="66"><span>Mission français<br><strong lang="fr">Français 5.º y 6.º</strong></span></a><nav aria-label="Menú principal">
+<button id="sound" aria-pressed="true"><span class="glyph" aria-hidden="true">🔊</span>Sonido</button>
+<button data-panel="Ranking" class="local-rank-trigger" hidden><span class="glyph" aria-hidden="true">🏆</span>Ranking</button><a class="global-rank-link" href="/alma-mater-games/ranking.html?desde=frances">🏆 Ranking</a>
+<button data-panel="Mi cuenta"><span class="glyph" aria-hidden="true">👤</span>Mi cuenta</button>
+<button id="teacher-link" data-panel="Profesor"><span class="glyph" aria-hidden="true">🧑‍🏫</span>Profesor</button>
+<button data-panel="Cómo se juega"><span class="glyph" aria-hidden="true">📖</span>Cómo se juega</button>
+<a class="svp-portal-link" href="https://svpaulcarapps.github.io/alma-mater-games/"><img class="juegos-icono" src="https://svpaulcarapps.github.io/alma-mater-games/alma-mater-games-icono-12.png" width="35" height="35" alt=""> Volver a juegos</a><span class="level-tag">INGLÉS · PRIMARIA</span></nav></header>
+<dialog id="panel" aria-labelledby="panel-title"><h2 id="panel-title"></h2><p id="panel-content" role="status"></p>
+<div id="panel-results"></div>
+<form method="dialog"><button>Cerrar</button></form></dialog>
+<main>
+<section id="ranking-page" hidden aria-labelledby="ranking-title">
+  <h1 id="ranking-title" tabindex="-1">🏆 Nuestro ranking</h1>
+  <p>Ganas puntos por acertar. Con al menos un 80 % de aciertos puedes sumar hasta 50 puntos por rapidez. El tiempo nunca resta puntos.</p>
+  <p>El ranking suma el mejor resultado de cada prueba.</p>
+  <p id="rank-scope"></p>
+  <div class="rank-filters">
+    <label>Prueba <select id="rank-route"><option value="">Todas las pruebas</option></select></label>
+    <label>Nivel <select id="rank-level"><option value="">Todos los niveles</option></select></label>
+    <button id="rank-refresh">↻ Actualizar</button>
   </div>
- </section>
- <p id="notice" role="status"></p>
- <section id="game" aria-labelledby="heading" hidden>
-  <div class="top"><button id="leave">Volver a cursos</button><div class="round-progress"><p id="step"></p><progress id="progress" aria-label="Progreso de la ronda" hidden></progress></div></div>
-  <h2 id="heading" tabindex="-1"></h2><p id="prompt"></p>
-  <div id="phrase" class="phrase" lang="fr" aria-live="polite" hidden></div>
-  <div id="choices" class="answers" lang="fr"></div>
-  <div id="feedback" class="feedback" role="status"></div>
-  <div class="actions"><button id="undo" hidden>Quitar última palabra</button><button id="check" hidden>Comprobar</button><button id="next" hidden>Siguiente</button></div>
- </section>
-</main>
-<footer><strong lang="fr">Mission français</strong><span>Alma Mater Games</span></footer>
+  <p id="rank-status" class="empty-state" role="status"></p>
+  <div id="rank-results"></div>
+  <button id="rank-home">¡A jugar! →</button>
+</section>
+<div id="account-view" hidden>
+  <button id="account-home">← Volver al juego</button>
+  <p id="account-loading" role="status"></p>
+  <div id="app" tabindex="-1"></div>
+</div>
+<div id="game-content">
+
+<div class="hero"><div><h1 lang="fr">Mission<br><em>français</em></h1><p>Aprende el vocabulario y las frases de cada tema de francés, en 5.º y 6.º de Primaria.</p><a class="cta" href="#curso">Elegir curso</a><button type="button" hidden class="hero-video-trigger" aria-haspopup="dialog" aria-controls="hero-video-dialog"><span aria-hidden="true">▶</span> Ver vídeo</button></div></div>
+<section id="curso"><h2>Elige tu curso</h2><nav id="courses" aria-label="Cursos"></nav><p id="availability"></p></section>
+<section id="units" hidden><h2 id="course-title" tabindex="-1"></h2><nav id="unit-list" aria-label="Temas"></nav><p id="unit-status" role="status"></p></section>
+<section id="menu" hidden><h2 id="unit-title" tabindex="-1"></h2><p id="unit-description"></p><details id="vocabulario" class="vocabulary-section" hidden><summary>Vocabulario y pronunciación <span class="vocabulary-count" id="vocabulary-count"></span></summary><p>Toca una tarjeta para escuchar la palabra en inglés británico.</p><div id="vocabulary-cards"></div><p id="vocabulary-status" class="vocabulary-status" role="status"></p></details><details id="gramatica" class="vocabulary-section" hidden><summary>Gramática en ejemplos</summary><div id="grammar-cards" class="grammar-grid"></div></details><nav id="levels" aria-label="Dificultad"></nav><p id="level-help"></p><nav id="games" aria-label="Actividades"></nav></section>
+<section id="activity" hidden><button id="switch">Cambiar de juego</button><a id="game-vocabulary" class="game-vocabulary" hidden>Vocabulario de la unidad</a><h2 id="title" tabindex="-1"></h2><div id="exercise"></div><p id="feedback" role="status"></p></section>
+</div></main>
+<footer><strong lang="fr">Mission français</strong><span lang="fr">Écoute. Apprends. Joue.</span><span>Creador: Carlos Mercader Conesa</span></footer>
+<script src="juegos.js?v=3"></script>
+<script src="temas-cursos.js?v=1"></script>
+<script src="voz-francesa.js?v=1"></script>
+<script src="vocabulario-unidades.js?v=2"></script>
+<script src="word-tools.js?v=4"></script>
 <script>
-const PREVIEW_BANK = [{"code": "5-1", "unit": "5", "mode": "sel", "prompt": "Entras en clase por la mañana. ¿Qué dices?", "answer": "Bonjour !", "choices": ["Bonjour !", "Bonsoir !", "Au revoir !"], "note": "Bonjour es el saludo habitual durante el día."}, {"code": "5-2", "unit": "5", "mode": "ord", "prompt": "Ordena la frase: «Me llamo Camille».", "answer": "Je m’appelle Camille.", "choices": ["Camille.", "Je", "m’appelle"], "note": "Je m’appelle significa «me llamo»."}, {"code": "5-3", "unit": "5", "mode": "sel", "prompt": "Te vas a casa y mañana vuelves a ver a tu amiga.", "answer": "À demain !", "choices": ["À demain !", "Enchanté !", "Ça va bien !"], "note": "À demain significa «hasta mañana»."}, {"code": "5-4", "unit": "5", "mode": "ord", "prompt": "Ordena la frase: «Tengo diez años».", "answer": "J’ai dix ans.", "choices": ["ans.", "dix", "J’ai"], "note": "Para expresar la edad, se usa avoir."}, {"code": "5-5", "unit": "5", "mode": "sel", "prompt": "¿Cómo preguntas el nombre a alguien de tu edad?", "answer": "Comment tu t’appelles ?", "choices": ["Comment tu t’appelles ?", "Où tu habites ?", "Quel âge as-tu ?"], "note": "Comment tu t’appelles ? significa «¿Cómo te llamas?»."}, {"code": "5-6", "unit": "5", "mode": "ord", "prompt": "Ordena la frase: «Vivo en Cartagena».", "answer": "J’habite à Cartagena.", "choices": ["Cartagena.", "à", "J’habite"], "note": "Con una ciudad se usa à."}, {"code": "6-1", "unit": "6", "mode": "sel", "prompt": "La clase empieza a las ocho y media.", "answer": "Huit heures et demie.", "choices": ["Huit heures et demie.", "Huit heures et quart.", "Neuf heures et demie."], "note": "Et demie añade treinta minutos."}, {"code": "6-2", "unit": "6", "mode": "ord", "prompt": "Ordena la frase: «Juego al fútbol los sábados».", "answer": "Je joue au football le samedi.", "choices": ["football", "samedi.", "Je", "le", "au", "joue"], "note": "Le samedi indica una costumbre."}, {"code": "6-3", "unit": "6", "mode": "sel", "prompt": "¿Qué expresión significa «todos los días»?", "answer": "Tous les jours.", "choices": ["Tous les jours.", "Une fois par semaine.", "Le mercredi."], "note": "Tous les jours expresa frecuencia diaria."}, {"code": "6-4", "unit": "6", "mode": "ord", "prompt": "Ordena la frase: «Me gusta tocar la guitarra».", "answer": "J’aime jouer de la guitare.", "choices": ["jouer", "guitare.", "J’aime", "la", "de"], "note": "Con instrumentos se usa jouer de."}, {"code": "6-5", "unit": "6", "mode": "sel", "prompt": "Son las 16:00. ¿Qué momento del día es?", "answer": "L’après-midi.", "choices": ["L’après-midi.", "Le matin.", "La nuit."], "note": "L’après-midi es la tarde."}, {"code": "6-6", "unit": "6", "mode": "ord", "prompt": "Ordena la frase: «El tren sale a las cinco».", "answer": "Le train part à cinq heures.", "choices": ["heures.", "part", "Le", "cinq", "à", "train"], "note": "Para indicar la hora de una actividad se usa à."}];
-const units = {'5':'Salut, les amis !','6':'À quelle heure ?'};
-const el = id => document.getElementById(id);
-const starts = [...document.querySelectorAll('[data-unit]')];
-let questions, unit, round, index, score, selected, tried, done, request = 0;
-const shuffle = list => {
- const result = [...list];
- for(let i=result.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[result[i],result[j]]=[result[j],result[i]];}
- return result;
-};
-function openGame(course) {
- unit=course; round=shuffle(questions.filter(question=>question.unit===course));
- if(!round.length){el('notice').textContent='Este curso todavía no tiene preguntas.';return;}
- index=0;score=0;el('notice').textContent='';el('hero').hidden=true;el('curso').hidden=true;el('game').hidden=false;render();
+const byId = id => document.getElementById(id)
+const button = (label, action) => {
+  const element = document.createElement('button')
+  element.textContent = label
+  element.onclick = action
+  return element
 }
-function load(course) {
- if(questions){openGame(course);return;}
- const current=++request;
- el('notice').textContent='Cargando preguntas…';
- if(!window.google?.script?.run){questions=PREVIEW_BANK;openGame(course);return;}
- google.script.run.withSuccessHandler(rows=>{
-   if(current!==request)return;
-   questions=rows;openGame(course);
- }).withFailureHandler(()=>{
-   if(current===request)el('notice').textContent='No se pudieron cargar las preguntas. Pulsa Jugar para reintentar.';
- }).getQuestions();
+const icons = Object.fromEntries(Object.entries(gameCatalog).map(([name, [, icon]]) => [name, icon]))
+function addIcon(control, index, activity = false) {
+  const icon = document.createElement('span')
+  icon.className = 'glyph illustrated'
+  if (activity) icon.classList.add('english-game-icon')
+  icon.setAttribute('aria-hidden', 'true')
+  icon.style.setProperty('--column', [0, 100 / 3, 200 / 3, 100][index % 4] + '%')
+  icon.style.setProperty('--row', Math.floor(index / 4) * 50 + '%')
+  control.prepend(icon)
+}
+let soundOn = true
+const panel = byId('panel')
+const oaoaBase = 'https://svpaulcarapps.github.io/aventuras-matematicas/'
+const oaoaAccountService = 'https://script.google.com/macros/s/AKfycbzmig6AICLgEwQEpHXZt1Mkgc3opXDwvyDG1hSLKZMzZMzZqyf4ALBCoiL9AyapN4YC/exec'
+let token = ''
+try { token = sessionStorage.getItem('oaoa-session') ?? '' } catch {}
+const avatarRenderer = () => import(oaoaBase + 'avatar.js?v=20261121-capirote-bajo')
+let playerAvatar
+async function loadPlayerAvatar() {
+  if (!token) return {}
+  if (!playerAvatar) playerAvatar = fetch(oaoaAccountService, {
+    method:'POST', headers:{'Content-Type':'text/plain;charset=utf-8'}, credentials:'omit',
+    body:JSON.stringify({path:'/api/accounts',method:'GET',query:{},body:null,headers:{},token}),
+    signal:AbortSignal.timeout(15000)
+  }).then(response => response.json()).then(result => {
+    const avatar = result.body?.account?.avatar
+    return typeof avatar === 'string' ? JSON.parse(avatar) : avatar ?? {}
+  }).catch(() => { playerAvatar = undefined; return {} })
+  return playerAvatar
+}
+const correctCheers = ['Brilliant!', 'Spot on!', 'Great work!', 'You got it!', 'Nicely done!']
+let previousCheer = -1
+async function showCongratulations(completed = true, host = exercise) {
+  host.querySelector('.answer-celebration')?.remove()
+  const cheerIndex = (previousCheer + 1 + Math.floor(Math.random() * (correctCheers.length - 1))) % correctCheers.length
+  previousCheer = cheerIndex
+  const card = document.createElement('div')
+  card.className = completed ? 'celebration finish-celebration' : 'celebration answer-celebration'
+  const portrait = document.createElement('div')
+  portrait.className = 'completion-avatar'
+  portrait.textContent = '👏'
+  portrait.setAttribute('aria-hidden', 'true')
+  const message = document.createElement('p')
+  message.setAttribute('role', 'status')
+  message.lang = 'fr-FR'
+  message.textContent = completed ? 'Challenge complete!' : correctCheers[cheerIndex]
+  const decoration = document.createElement('span')
+  decoration.className = 'cheer-decoration'
+  decoration.setAttribute('aria-hidden', 'true')
+  for (const symbol of ['✦', '★', '✧', '★', '✦']) {
+    const spark = document.createElement('span')
+    spark.textContent = symbol
+    decoration.append(spark)
+  }
+  card.append(portrait, message, decoration)
+  host.append(card)
+  try {
+    const [{avatarSvg}, avatar] = await Promise.all([avatarRenderer(), loadPlayerAvatar()])
+    if (!card.isConnected) return
+    const svgText = avatarSvg({...avatar,motion:'thumb'}, 'Tu personaje te da la enhorabuena')
+    const svg = new DOMParser().parseFromString(svgText,'image/svg+xml').documentElement
+    if (svg.localName !== 'svg') return
+    for (const element of [svg, ...svg.querySelectorAll('*')]) {
+      if (['script','foreignObject','iframe','object','embed'].includes(element.localName)) { element.remove(); continue }
+      for (const attr of [...element.attributes]) {
+        if (/^on/i.test(attr.name) || /^(javascript|vbscript):/i.test(attr.value.trim())) element.removeAttribute(attr.name)
+        else if (/^(href|xlink:href)$/i.test(attr.name) && /^assets\//.test(attr.value)) attr.value = new URL(attr.value,oaoaBase).href
+      }
+    }
+    portrait.removeAttribute('aria-hidden')
+    portrait.replaceChildren(svg)
+  } catch {}
+}
+function coinBadge(amount,label='monedas de práctica') {
+  const badge = document.createElement('span')
+  const symbol = document.createElement('span')
+  badge.className = 'coin-badge'
+  symbol.className = 'coin-symbol'
+  symbol.setAttribute('aria-hidden','true')
+  symbol.textContent = '★'
+  badge.append(symbol,document.createTextNode(amount + ' ' + label))
+  return badge
+}
+const accountView = byId('account-view')
+const accountStatus = byId('account-loading')
+let accountReady
+let returnToRanking = false
+
+function installOaoaAccountBridge() {
+  const nativeFetch = window.fetch.bind(window)
+  window.fetch = async (input, options = {}) => {
+    if (typeof input !== 'string' || !/^\/api\/accounts(?:\?|$)/.test(input)) {
+      return nativeFetch(input, options)
+    }
+    const url = new URL(input, location.origin)
+    try {
+      const response = await nativeFetch(oaoaAccountService, {
+        method: 'POST', credentials: 'omit',
+        headers: {'Content-Type': 'text/plain;charset=utf-8'},
+        signal: AbortSignal.timeout(20000),
+        body: JSON.stringify({
+          path: url.pathname,
+          method: options.method ?? 'GET',
+          query: Object.fromEntries(url.searchParams),
+          body: options.body ? JSON.parse(options.body) : null,
+          headers: options.headers ?? {},
+          token
+        })
+      })
+      const result = await response.json()
+      if (!response.ok || !result.body) throw Error('Respuesta inválida')
+      if (Object.hasOwn(result.body, 'sessionToken')) {
+        token = result.body.sessionToken || ''
+        playerAvatar = undefined
+        try {
+          if (token) sessionStorage.setItem('oaoa-session', token)
+          else sessionStorage.removeItem('oaoa-session')
+        } catch {}
+        delete result.body.sessionToken
+      }
+      return new Response(JSON.stringify(result.body), {
+        status: result.status ?? 200, headers: {'Content-Type': 'application/json'}
+      })
+    } catch {
+      throw Error('No se pudo conectar con tu cuenta. Vuelve a intentarlo.')
+    }
+  }
+}
+
+function closeAccount() {
+  accountView.hidden = true
+  rankPage.hidden = !returnToRanking
+  byId('game-content').hidden = returnToRanking
+  const url = new URL(location.href)
+  url.searchParams.delete('cuenta')
+  history.replaceState(null, '', url)
+  document.querySelector('[data-panel="Mi cuenta"]').focus()
+  if (returnToRanking) showRanking()
+}
+byId('account-home').onclick = closeAccount
+
+async function openAccount() {
+  stopAudio()
+  if (accountView.hidden) returnToRanking = !rankPage.hidden
+  rankPage.hidden = true
+  byId('game-content').hidden = true
+  accountView.hidden = false
+  const url = new URL(location.href)
+  url.searchParams.set('cuenta', '1')
+  history.replaceState(null, '', url)
+  accountStatus.textContent = 'Cargando tu cuenta…'
+  try {
+    if (!accountReady) {
+      accountReady = import(oaoaBase + 'accounts-ui.js?v=20261129-perfil')
+        .then(async ({setupAccounts}) => {
+          installOaoaAccountBridge()
+          await setupAccounts({
+            leave: show => show(),
+            home: closeAccount,
+            onAccount: () => { playerAvatar = undefined }
+          })
+          delete window.oaoaOpenAccounts
+        })
+    }
+    await accountReady
+    if (accountView.hidden) return
+    accountStatus.textContent = ''
+    byId('pupil-link').click()
+    byId('app').focus()
+  } catch {
+    accountReady = undefined
+    accountStatus.replaceChildren(document.createTextNode('No se pudo abrir tu cuenta. '), button('Reintentar', openAccount))
+  }
+}
+const progressRoutes = Object.fromEntries(
+  Object.entries(gameCatalog).filter(([, [route]]) => route).map(([name, [route]]) => [name, route])
+)
+async function progressRequest(action, body, session = token) {
+  const response = await fetch(oaoaAccountService, {
+    method:'POST', headers:{'Content-Type':'text/plain;charset=utf-8'}, credentials:'omit',
+    body:JSON.stringify({path:'/api/portal-games',method:'POST',body:{...body,action,game:'frances'},token:session}), signal:AbortSignal.timeout(20000)
+  })
+  const result = await response.json()
+  if (!response.ok || result.status !== 200) throw Error(result.body?.error ?? 'No se pudo acceder al registro.')
+  return result.body
+}
+function localRuns() {
+  try { return JSON.parse(localStorage.getItem('frances-partidas')) ?? [] }
+  catch { return [] }
+}
+function localRanking({ route, level }) {
+  const runs = localRuns()
+  const matching = runs.filter(run => (!route || run.route === route) && (!level || run.level === Number(level)))
+  const best = new Map()
+  for (const run of matching) best.set(run.route, Math.max(best.get(run.route) ?? 0, run.points))
+  return { rows: matching.length ? [{
+    name: 'Este dispositivo', own: true, played: matching.length,
+    points: [...best.values()].reduce((sum, points) => sum + points, 0),
+    walletCorrect: runs.reduce((sum, run) => sum + run.correct, 0)
+  }] : [] }
+}
+const reportStatus = byId('panel-content')
+const panelResults = byId('panel-results')
+const rankPage = byId('ranking-page')
+const rankStatus = byId('rank-status')
+const rankResults = byId('rank-results')
+let rankRequest = 0
+for (const [label, route] of Object.entries(progressRoutes)) byId('rank-route').add(new Option(label, route))
+for (const [i, name] of ['Empiezo','Avanzo','Reto','Experto'].entries()) byId('rank-level').add(new Option((i + 1) + ' · ' + name, i + 1))
+async function showRanking() {
+  const revision = ++rankRequest
+  rankResults.replaceChildren()
+  rankStatus.textContent = 'Cargando…'
+  try {
+    const filters = {route:byId('rank-route').value,level:byId('rank-level').value}
+    const result = token ? await progressRequest('ranking', filters) : localRanking(filters)
+    if (revision !== rankRequest) return
+    const activeRows = result.rows.filter(row => row.played > 0)
+    rankStatus.textContent = activeRows.length ? '' : 'Aún no hay puntos con estos filtros. ¡Puedes empezar tú!'
+    const own = result.rows.find(row => row.own)
+    if (token && Number.isFinite(result.walletCoins)) rankResults.append(coinBadge(result.walletCoins, 'monedas'))
+    const table = document.createElement('ol')
+    table.className = 'ranking-table'
+    activeRows.forEach((row,index) => {
+      const line = document.createElement('li')
+      line.className = 'ranking-row'
+      if (row.own) line.dataset.own = ''
+      const position = document.createElement('b')
+      position.textContent = ['🥇','🥈','🥉'][index] ?? index + 1
+      position.setAttribute('aria-label','Puesto ' + (index + 1))
+      const person = document.createElement('span')
+      const detail = document.createElement('small')
+      person.textContent = row.name
+      detail.textContent = row.played + ' ' + (row.played === 1 ? 'partida' : 'partidas')
+      person.append(detail)
+      const points = document.createElement('strong')
+      points.textContent = row.points + ' pts'
+      line.append(position,person,points)
+      table.append(line)
+    })
+    if (activeRows.length) rankResults.append(table)
+  } catch {
+    if (revision === rankRequest) rankStatus.textContent = 'No se pudo consultar el ranking. Puedes volver a intentarlo con Actualizar.'
+  }
+}
+function openRanking() {
+  stopAudio()
+  if (!accountView.hidden) {
+    accountView.hidden = true
+    const url = new URL(location.href)
+    url.searchParams.delete('cuenta')
+    history.replaceState(null, '', url)
+  }
+  byId('rank-scope').textContent = token ? 'Estás consultando el ranking de tu clase.' : 'Estás consultando tus partidas en este dispositivo.'
+  byId('game-content').hidden = true
+  rankPage.hidden = false
+  byId('ranking-title').focus()
+  showRanking()
+}
+byId('rank-refresh').onclick = showRanking
+byId('rank-route').onchange = showRanking
+byId('rank-level').onchange = showRanking
+byId('rank-home').onclick = () => {
+  ++rankRequest
+  rankPage.hidden = true
+  byId('game-content').hidden = false
+  if (new URLSearchParams(location.search).get('panel') === 'Ranking') {
+    const url = new URL(location.href)
+    url.searchParams.delete('panel')
+    history.replaceState(null,'',url)
+  }
+  document.querySelector('.global-rank-link').focus()
+}
+for (const control of document.querySelectorAll('[data-panel]')) {
+  control.onclick = () => {
+    const title = control.dataset.panel
+    if (title === 'Mi cuenta') return openAccount()
+    if (title === 'Ranking') return openRanking()
+    panelResults.replaceChildren()
+    byId('panel-title').textContent = title
+    byId('panel-content').textContent = {
+      'Profesor': 'La consulta por clase y semana estará disponible al conectar el registro de Francés.',
+      'Cómo se juega': 'Elige un curso, abre un tema y selecciona una actividad. Usa Cambiar de juego para volver al menú del tema.'
+    }[title]
+    panel.showModal()
+  }
+}
+byId('sound').onclick = () => {
+  soundOn = !soundOn
+  byId('sound').setAttribute('aria-pressed', String(soundOn))
+  byId('sound').lastChild.textContent = soundOn ? 'Sonido' : 'Sonido silenciado'
+  if (!soundOn) stopAudio()
+}
+const descriptions = Object.fromEntries(Object.entries(gameCatalog).map(([name, [, , description]]) => [name, description]))
+const nav = byId('games')
+const exercise = byId('exercise')
+const feedback = byId('feedback')
+const params = new URLSearchParams(location.search)
+const requestedGame = params.get('prueba')
+const levels = ['Empiezo', 'Avanzo', 'Reto', 'Experto']
+const levelHelp = ['Hasta tres retos por partida.', 'Hasta cinco retos por partida.', 'Hasta seis retos por partida.', 'Hasta seis retos para afianzar la unidad.']
+const palette = [['#dfeaf9','#7fa3d6'],['#fbe3e6','#d98a94'],['#e4f1fb','#8fb8dc'],['#fdf1d9','#e0b56b'],['#e9e6f8','#a59bd6'],['#e3f4ee','#86c2aa']]
+let level = Math.max(0, levels.indexOf(params.get('nivel')))
+let active, round, activities, queue, run, dedicatedPage = false
+let roundTicker
+let randomMode = false
+const randomBags = new WeakMap()
+const previousQuestions = new WeakMap()
+function recordAttempt(correct) {
+  if (run && !run.answers.has(round)) run.answers.set(round, correct)
+}
+function completeRun() {
+  const route = progressRoutes[active]
+  if (!route || !run || !queue.length) return
+  const total = queue.length
+  const correct = [...run.answers.values()].filter(Boolean).length
+  const elapsedMs = Math.round(performance.now() - run.started)
+  const seconds = Math.round(elapsedMs / 1000)
+  const bonus = correct / total >= 0.8 ? Math.max(0, 50 - seconds) : 0
+  const points = correct * 10 + bonus
+  const status = document.createElement('p')
+  status.setAttribute('role', 'status')
+  const completedRun = run
+  const session = completedRun.sessionToken
+  if (!session) {
+    try {
+      const runs = localRuns()
+      if (!runs.some(entry => entry.id === completedRun.id)) {
+        runs.push({id:completedRun.id, route, level:level + 1, correct, points})
+        localStorage.setItem('frances-partidas', JSON.stringify(runs))
+      }
+      status.textContent = 'Práctica guardada en este navegador. Entra en Mi cuenta antes de jugar para ganar monedas.'
+    } catch {
+      status.textContent = 'El navegador no ha podido guardar la práctica.'
+    }
+  }
+  status.append(document.createTextNode(' ' + correct + '/' + total + ' al primer intento · ' + seconds + ' s · ' + points + ' puntos' +
+    (bonus ? ' (+' + bonus + ' por rapidez)' : '')))
+  exercise.append(status)
+  if (!session) return
+  const body = {id:completedRun.id, route, level:level + 1, total, correct, elapsedMs}
+  const sync = document.createElement('p')
+  sync.setAttribute('role', 'status')
+  exercise.append(sync)
+  const save = async () => {
+    if (session !== token) {
+      sync.textContent = 'La sesión cambió. Empieza una partida con la cuenta actual.'
+      return
+    }
+    sync.textContent = 'Guardando en tu cuenta…'
+    try {
+      const result = await progressRequest('save', body, session)
+      if (session !== token) return
+      sync.replaceChildren(document.createTextNode('Partida guardada. '))
+      if (result.coins > 0) {
+        sync.append(coinBadge(result.coins, result.coins === 1 ? 'moneda ganada' : 'monedas ganadas'))
+        window.svpCelebrateCoins?.(body.id, result.coins)
+      } else {
+        sync.append(document.createTextNode('Te faltan ' + result.next + ' puntos para tu próxima moneda.'))
+      }
+      sync.append(document.createTextNode(' '), coinBadge(result.walletCoins, 'monedas en tu cuenta'))
+    } catch {
+      sync.replaceChildren(document.createTextNode('Puedes volver a enviar esta partida. '), button('Reintentar', save))
+    }
+  }
+  void save()
+}
+function shuffled(items) {
+  const result = [...items]
+  for (let i = result.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1))
+    ;[result[i], result[j]] = [result[j], result[i]]
+  }
+  return result
+}
+
+for (let course = 5; course <= 6; course++) {
+  const item = button(course + '.º Primaria', () => {
+    for (const other of byId('courses').children) other.removeAttribute('aria-current')
+    item.setAttribute('aria-current', 'true')
+    byId('activity').hidden = true
+    clearInterval(roundTicker)
+    stopAudio()
+    byId('menu').hidden = true
+    const units = courses[course] ?? []
+    byId('availability').textContent = units.length ? '' : 'Temas de este curso en preparación.'
+    byId('units').hidden = !units.length
+    byId('unit-status').textContent = ''
+    byId('course-title').textContent = course + '.º de Primaria · Elige tema'
+    const unitList = byId('unit-list')
+    unitList.replaceChildren()
+    for (const [index, unit] of units.entries()) {
+      const item = button(unit.title, () => {
+        for (const other of unitList.children) other.removeAttribute('aria-current')
+        item.setAttribute('aria-current', 'true')
+        selectUnit(unit, course, index)
+      })
+      addIcon(item, index + 1)
+      unitList.append(item)
+    }
+    if (units.length) byId('course-title').focus()
+  })
+  addIcon(item, [0, 1, 4, 3, 6, 9][course - 1])
+  item.style.setProperty('--course-color', palette[course - 1][0])
+  item.style.setProperty('--course-edge', palette[course - 1][1])
+  byId('courses').append(item)
+}
+function pickRandomActivity(bank, previous) {
+  let bag = randomBags.get(bank)
+  if (!bag?.length) {
+    bag = shuffled(Object.keys(bank).filter(name => Object.hasOwn(progressRoutes, name) && bank[name].length))
+    randomBags.set(bank, bag)
+  }
+  const next = bag.findIndex(name => name !== previous)
+  return bag.splice(Math.max(0, next), 1)[0]
+}
+const englishGrammar = {
+  1: [
+    ['It is / They are', 'Usa It is para un animal y They are para varios.', 'It is a frog. / They are frogs.'],
+    ['It isn’t / They aren’t', 'Para decir que no, usa isn’t con uno y aren’t con varios.', 'It isn’t a snake. / They aren’t snakes.'],
+    ['Is it…? / Are they…?', 'Pon Is o Are al principio para preguntar.', 'Is it a parrot? Yes, it is. / Are they dolphins? No, they aren’t.']
+  ],
+  2: [
+    ['This is / These are', 'Usa This is para una cosa cercana y These are para varias.', 'This is my rug. / These are our lights.'],
+    ['Is there…? / Are there…?', 'Pregunta con Is there por una cosa o con Are there por varias.', 'Is there a bed? Yes, there is. / Are there any photos? Yes, there are.'],
+    ['Where is…?', 'Usa in, on, under, next to o between para decir dónde está algo.', 'Where is the alarm clock? It is next to the bed.']
+  ]
+}
+function renderEnglishGrammar(unit, ownExamples, course = 3) {
+  const examples = ownExamples ?? (course === 3 ? englishGrammar[unit] : undefined)
+  const section = byId('gramatica')
+  const cards = byId('grammar-cards')
+  section.hidden = !examples
+  section.open = false
+  cards.replaceChildren()
+  for (const [rule, hint, text] of examples ?? []) {
+    const card = document.createElement('article')
+    const title = document.createElement('h3')
+    const tip = document.createElement('p')
+    const example = document.createElement('p')
+    title.lang = example.lang = 'fr-FR'
+    title.textContent = rule
+    tip.textContent = hint
+    example.textContent = text
+    example.className = 'grammar-example'
+    card.append(title, tip, example)
+    cards.append(card)
+  }
+}
+let currentUnit, currentTheory, currentWordBank
+function selectUnit(unit, course, unitIndex) {
+  currentUnit = unitIndex + 1
+  currentTheory = unit.theory
+  clearInterval(roundTicker)
+  stopAudio()
+  byId('activity').hidden = true
+  const standalone = Boolean(unit.standalone)
+  byId('levels').hidden = standalone
+  byId('level-help').hidden = standalone
+  if (standalone) {
+    activities = undefined
+    byId('unit-status').textContent = ''
+    byId('menu').hidden = false
+    byId('unit-title').textContent = unit.title
+    byId('unit-description').textContent = unit.description
+    byId('vocabulario').hidden = true
+    byId('gramatica').hidden = true
+    nav.replaceChildren()
+    const play = document.createElement('a')
+    play.href = unit.standalone
+    play.className = 'cta'
+    play.setAttribute('aria-label', 'Jugar a Curtain call!')
+    const copy = document.createElement('span')
+    copy.className = 'game-card-copy'
+    const title = document.createElement('strong')
+    const detail = document.createElement('small')
+    title.textContent = 'Curtain call!'
+    detail.textContent = 'Nueve retos, guía ilustrada y ejemplo para preparar el vestuario.'
+    copy.append(title, detail)
+    play.append(copy)
+    addIcon(play, 8, true)
+    nav.append(play)
+    byId('unit-title').focus()
+    return
+  }
+  activities = unit.activities
+  byId('menu').hidden = !activities
+  byId('unit-status').textContent = activities ? '' : 'Actividades de este tema en preparación.'
+  if (!activities) return
+  byId('unit-title').textContent = unit.title
+  byId('unit-description').textContent = unit.description
+  // Los temas de 4.º, 5.º y 6.º traen su propio vocabulario y gramática.
+  currentWordBank = unit.vocabulary ? unit.vocabulary.flatMap(([, cards]) => cards).map(([word, translation]) => [word.normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/^(UN|UNE|DES|LE|LA|LES|L’|L')\s*/i, '').replace(/Œ/gi, 'OE').toUpperCase(), translation]).filter(([word]) => /^[A-Z ]+$/.test(word)) : currentUnit
+  renderEnglishVocabulary(currentUnit, course, unit.vocabulary)
+  renderEnglishGrammar(currentUnit, unit.grammar, course)
+  const levelNav = byId('levels')
+  levelNav.replaceChildren()
+  const drawLinks = () => {
+  byId('level-help').textContent = levelHelp[level]
+  nav.replaceChildren()
+  for (const name of Object.keys(activities)) {
+    if (name === 'Teoría') continue
+    const item = dedicatedPage ? button(name, () => startGame(name)) : document.createElement('a')
+    if (!dedicatedPage) {
+      const url = new URL(location.href)
+      url.hash = ''
+      url.search = new URLSearchParams({curso: course, unidad: unitIndex + 1, prueba: name, nivel: levels[level]})
+      item.href = url.href
+      item.textContent = name
+      item.onclick = event => {
+        if (event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return
+        event.preventDefault()
+        params.set('curso', String(course))
+        params.set('unidad', String(unitIndex + 1))
+        history.pushState(null, '', url)
+        openActivityPage(unit, course, unitIndex, name)
+      }
+    }
+    const colors = palette[icons[name] % palette.length]
+    item.style.setProperty('--game-bg', colors[0])
+    item.style.setProperty('--game-edge', colors[1])
+    const copy = document.createElement('span')
+    copy.className = 'game-card-copy'
+    const title = document.createElement('strong')
+    const detail = document.createElement('small')
+    title.textContent = name
+    detail.textContent = descriptions[name] ?? ''
+    item.setAttribute('aria-label',name)
+    copy.append(title,detail)
+    item.replaceChildren(copy)
+    addIcon(item, icons[name], true)
+    nav.append(item)
+  }
+  if (Object.keys(activities).some(name => Object.hasOwn(progressRoutes, name) && activities[name].length)) {
+    const random = button('Actividad al azar', () => {
+      const name = pickRandomActivity(activities, active)
+      if (!name) return
+      if (dedicatedPage) { startGame(name, true); return }
+      params.set('curso', String(course))
+      params.set('unidad', String(unitIndex + 1))
+      history.pushState(null, '', '?' + params)
+      openActivityPage(unit, course, unitIndex, name, true)
+    })
+    random.className = 'random-link'
+    addIcon(random, 10)
+    nav.append(random)
+  }
+  }
+  for (const [index, name] of levels.entries()) {
+    const item = button((index + 1) + ' · ' + name, () => {
+      level = index
+      for (const other of levelNav.children) other.removeAttribute('aria-current')
+      item.setAttribute('aria-current', 'true')
+      drawLinks()
+    })
+    item.setAttribute('aria-current', String(index === level))
+    levelNav.append(item)
+  }
+  drawLinks()
+  byId('unit-title').focus()
+}
+function startGame(name, random = false) {
+  randomMode = random
+  if (Object.hasOwn(progressRoutes, name)) {
+    void avatarRenderer().catch(() => {})
+    void loadPlayerAvatar()
+  }
+  active = name
+  round = 0
+  run = {id:globalThis.crypto?.randomUUID?.() ?? Date.now() + '-' + Math.random(), answers:new Map(), started:performance.now(), sessionToken:token}
+  const maxRounds = gameCatalog[name][4] ?? 0
+  const limit = Math.min(maxRounds, [3, 5, Infinity, Infinity][level])
+  const bank = activities[name]
+  const previous = previousQuestions.get(bank) ?? new Set()
+  const fresh = shuffled(bank.filter(question => !previous.has(question)))
+  const reused = fresh.length < limit
+    ? shuffled(bank.filter(question => previous.has(question))).slice(0, limit - fresh.length)
+    : []
+  queue = shuffled([...fresh.slice(0, limit), ...reused])
+  previousQuestions.set(bank, new Set(queue))
+  if (dedicatedPage) {
+    params.set('prueba', name)
+    params.set('nivel', levels[level])
+    history.replaceState(null, '', '?' + params)
+  }
+  byId('menu').hidden = dedicatedPage
+  byId('activity').hidden = false
+  render()
+  byId('title').focus()
+}
+byId('switch').onclick = () => {
+  clearInterval(roundTicker)
+  stopAudio()
+  byId('activity').hidden = true
+  byId('menu').hidden = false
+  nav.firstElementChild.focus()
+}
+function stopAudio() {
+  stopEnglishAudio()
+  if ('speechSynthesis' in window) speechSynthesis.cancel()
+}
+function speak(value, rate = 0.9, reportError = true, language = 'es-ES') {
+  if (!soundOn) {
+    feedback.textContent = 'Activa Sonido en el menú superior para escuchar.'
+    return
+  }
+  if (!('speechSynthesis' in window)) {
+    if (reportError) feedback.textContent = 'Este navegador no ofrece lectura en voz alta.'
+    return
+  }
+  speechSynthesis.cancel()
+  const utterance = new SpeechSynthesisUtterance(value)
+  const voices = speechSynthesis.getVoices()
+  const baseLanguage = language.slice(0, 2)
+  const languageVoices = voices.filter(voice => voice.lang.slice(0, 2).toLowerCase() === baseLanguage)
+  const preferred = languageVoices.find(voice => voice.lang.replace('_', '-').toLowerCase() === language.toLowerCase()) ?? languageVoices[0]
+  if (preferred) utterance.voice = preferred
+  utterance.lang = preferred?.lang ?? language
+  utterance.rate = rate
+  if (reportError) utterance.onerror = () => { feedback.textContent = 'El audio no está disponible en este navegador.' }
+  speechSynthesis.speak(utterance)
+}
+function paragraph(value, tag = 'p') {
+  const element = document.createElement(tag)
+  element.textContent = value
+  exercise.append(element)
+}
+function advance() {
+  round += 1
+  render()
+  byId('title').focus()
+}
+function addReplay(label) {
+  exercise.append(button(label, () => startGame(active)))
+  if (randomMode) {
+    exercise.append(button('Otra actividad al azar', () => {
+      const name = pickRandomActivity(activities, active)
+      if (name) startGame(name, true)
+    }))
+  }
 }
 function render() {
- selected=[];tried=false;done=false;
- const q=round[index];
- el('heading').lang='fr';el('heading').textContent=units[unit];
- el('step').textContent='Reto '+(index+1)+' de '+round.length;
- el('progress').max=round.length;el('progress').value=index;el('progress').hidden=false;
- el('prompt').textContent=q.prompt;el('feedback').textContent='';el('feedback').className='feedback';
- el('next').hidden=true;el('choices').replaceChildren();
- el('phrase').hidden=q.mode!=='ord';el('undo').hidden=q.mode!=='ord';el('check').hidden=q.mode!=='ord';
- for(const value of shuffle(q.choices)){
-   const button=document.createElement('button');button.textContent=value;
-   button.onclick=()=>{
-     if(q.mode==='sel'){if(value!==q.answer)button.disabled=true;answer(value);}
-     else{selected.push(button);button.disabled=true;updatePhrase();if(selected.length===q.choices.length)el('check').focus();}
-   };
-   el('choices').append(button);
- }
- updatePhrase();el('heading').focus();el('game').scrollIntoView({block:'nearest'});
+  clearInterval(roundTicker)
+  stopAudio()
+  byId('title').textContent = active
+  feedback.textContent = ''
+  exercise.replaceChildren()
+  if (active === 'Word Hangman') {
+    englishWordTools.hangman(exercise, currentWordBank ?? currentUnit, showCongratulations)
+    return
+  }
+  if (active === 'Alphabet Tiles') {
+    englishWordTools.alphabetTiles(exercise, showCongratulations)
+    return
+  }
+  if (active === 'Teoría') {
+    const map = document.createElement('ul')
+    map.className = 'theory-map'
+    for (const [title, text] of currentTheory) {
+      const card = document.createElement('li')
+      const heading = document.createElement('h4')
+      const description = document.createElement('p')
+      heading.textContent = title
+      description.textContent = text
+      card.append(heading, description)
+      map.append(card)
+    }
+    exercise.append(map, button('Escuchar el esquema', () => speak(
+      currentTheory.map(entry => entry.join('. ')).join(' ')
+    )))
+    return
+  }
+  const questions = queue
+  if (round === questions.length) {
+    showCongratulations()
+    completeRun()
+    addReplay('Volver a jugar')
+    return
+  }
+  const progress = document.createElement('div')
+  progress.className = 'round-progress'
+  const meter = document.createElement('progress')
+  meter.max = questions.length
+  meter.value = round
+  meter.setAttribute('aria-label', 'Retos completados')
+  const clock = document.createElement('span')
+  clock.className = 'round-timer'
+  const updateClock = () => {
+    const elapsed = Math.floor((performance.now() - run.started) / 1000)
+    const seconds = String(elapsed % 60).padStart(2, '0')
+    clock.textContent = 'Tiempo · ' + Math.floor(elapsed / 60) + ':' + seconds
+  }
+  updateClock()
+  roundTicker = setInterval(updateClock, 250)
+  progress.append(document.createTextNode('Reto ' + (round + 1) + ' de ' + questions.length), meter, clock)
+  exercise.append(progress)
+  const [text, question, options, explanation, picture] = questions[round]
+  if (typeof picture === 'number') {
+    const visual = document.createElement('span')
+    visual.className = 'quiz-picture'
+    visual.setAttribute('aria-hidden', 'true')
+    visual.style.setProperty('--col', (picture % 4) * 100 / 3 + '%')
+    visual.style.setProperty('--row', Math.floor(picture / 4) * 50 + '%')
+    exercise.append(visual)
+  } else if (typeof picture === 'string') {
+    const visual = document.createElement('span')
+    visual.className = 'quiz-emoji'
+    visual.setAttribute('aria-hidden', 'true')
+    visual.textContent = picture
+    exercise.append(visual)
+  }
+  paragraph(text, 'blockquote')
+  if (question) paragraph(question)
+  exercise.append(button('Escuchar la pregunta', () => {
+    if (!soundOn) { feedback.textContent = 'Activa Sonido para escuchar.'; return }
+    playEnglishAudio([text, question].filter(Boolean).join(' ')).catch(() => { feedback.textContent = 'No se pudo reproducir la voz francesa.' })
+  }))
+  const answers = document.createElement('div')
+  answers.className = 'answers'
+  const order = shuffled(options.map((_, index) => index))
+  for (const index of order) {
+    answers.append(button(options[index], () => {
+      recordAttempt(index === 0)
+      if (index === 0 && !exercise.querySelector('.answer-celebration')) void showCongratulations(false)
+      answers.children[order.indexOf(index)].classList.add(index === 0 ? 'answer-correct' : 'answer-wrong')
+      feedback.textContent = index === 0 ? '¡Correcto! ' + explanation : 'Prueba otra vez.'
+      if (index === 0 && !byId('next')) {
+        const next = button('Siguiente reto', advance)
+        next.id = 'next'
+        for (const option of answers.children) option.disabled = true
+        answers.append(next)
+        next.focus()
+      }
+    }))
+  }
+  exercise.append(answers)
 }
-function updatePhrase(){
- el('phrase').textContent=selected.map(btn=>btn.textContent).join(' ');
- el('undo').disabled=!selected.length;
- el('check').disabled=selected.length!==round[index].choices.length;
+for (const [selector, icon] of [['#sound', 8], ['[data-panel="Ranking"]', 10], ['[data-panel="Mi cuenta"]', 2], ['[data-panel="Profesor"]', 11], ['[data-panel="Cómo se juega"]', 4]]) {
+  const control = document.querySelector(selector)
+  control.querySelector('.glyph').remove()
+  addIcon(control, icon)
 }
-function answer(value){
- if(done)return;
- const q=round[index], correct=value===q.answer;
- el('feedback').className='feedback '+(correct?'good':'retry');
- el('feedback').textContent=(correct?'¡Bien! ':'Prueba otra vez. ')+q.note;
- if(!correct){tried=true;return;}
- done=true;if(!tried)score++;
- for(const button of el('choices').children)button.disabled=true;
- el('undo').hidden=true;el('check').hidden=true;
- el('next').hidden=false;el('next').textContent=index+1===round.length?'Ver resultado':'Siguiente';
- el('next').focus();
+const requestedCourse = Number(params.get('curso'))
+const requestedUnitIndex = Number(params.get('unidad')) - 1
+const requestedUnit = courses[requestedCourse]?.[requestedUnitIndex]
+function openActivityPage(unit, course, unitIndex, name, random = false) {
+  dedicatedPage = true
+  document.querySelector('.hero').hidden = true
+  byId('curso').hidden = true
+  byId('units').hidden = true
+  selectUnit(unit, course, unitIndex)
+  startGame(name, random)
 }
-function closeGame(){request++;el('game').hidden=true;el('hero').hidden=false;el('curso').hidden=false;el('notice').textContent='';starts.find(button=>button.dataset.unit===unit)?.focus();}
-starts.forEach(button=>button.addEventListener('click',()=>load(button.dataset.unit)));
-el('leave').onclick=closeGame;
-el('undo').onclick=()=>{const last=selected.pop();if(last){last.disabled=false;updatePhrase();last.focus();}};
-el('check').onclick=()=>answer(el('phrase').textContent);
-el('next').onclick=()=>{
- if(!done)return;
- index++;
- if(index<round.length){render();return;}
- el('heading').removeAttribute('lang');el('heading').textContent='¡Misión completada!';el('progress').hidden=true;el('step').textContent='';
- el('prompt').textContent=score+' de '+round.length+' retos acertados a la primera.';
- el('feedback').textContent='';el('phrase').hidden=true;el('choices').replaceChildren();el('next').hidden=true;
- const replay=document.createElement('button');replay.className='primary';replay.textContent='Volver a jugar';replay.onclick=()=>openGame(unit);
- el('choices').append(replay);el('heading').focus();
-};
-</script></body></html>
+if (requestedGame && requestedUnit?.activities && Object.hasOwn(requestedUnit.activities, requestedGame)) {
+  openActivityPage(requestedUnit, requestedCourse, requestedUnitIndex, requestedGame)
+} else if (requestedUnit?.standalone) {
+  byId('courses').children[requestedCourse - 1].click()
+  byId('unit-list').children[requestedUnitIndex].click()
+} else if (requestedUnit && params.get('vocabulario') === '1') {
+  byId('courses').children[requestedCourse - 1].click()
+  byId('unit-list').children[requestedUnitIndex].click()
+  const vocabulary = byId('vocabulario')
+  if (!vocabulary.hidden) {
+    vocabulary.open = true
+    vocabulary.querySelector('summary').focus()
+  }
+}
+const linkedPanel = params.get('panel')
+if (linkedPanel === 'Ranking') {
+  for (const [selector,key] of [['rank-route','ruta'],['rank-level','nivelRanking']]) {
+    const filter = byId(selector)
+    const value = params.get(key)
+    if ([...filter.options].some(option => option.value === value)) filter.value = value
+  }
+}
+if (['Ranking','Profesor','Cómo se juega'].includes(linkedPanel)) {
+  document.querySelectorAll('[data-panel]').forEach(control => {
+    if (control.dataset.panel === linkedPanel) control.click()
+  })
+}
+if (params.get('cuenta') === '1') openAccount()
+window.addEventListener('popstate', () => location.reload())
+</script>
+<script>
+(() => {
+  const celebrated = new Set();
+  let announcement, dismiss;
+  window.svpCelebrateCoins = (runId, amount, practice = false) => {
+    amount = Number(amount);
+    if (!runId || !Number.isFinite(amount) || amount <= 0 || celebrated.has(runId)) return;
+    celebrated.add(runId);
+    if (!announcement) {
+      announcement = document.createElement('div');
+      announcement.className = 'reward-announcement';
+      announcement.setAttribute('role', 'status');
+      document.body.append(announcement);
+    }
+    const icon = document.createElement('span');
+    icon.className = 'reward-coin';
+    icon.setAttribute('aria-hidden', 'true');
+    icon.textContent = '★';
+    const label = amount === 1 ? ' moneda' : ' monedas';
+    announcement.hidden = false;
+    announcement.replaceChildren(icon, document.createTextNode('+' + amount + label + (practice ? ' de práctica' : '')));
+    clearTimeout(dismiss);
+    dismiss = setTimeout(() => { announcement.hidden = true; }, 3500);
+  };
+})();
+</script>
+<dialog id="hero-video-dialog" aria-labelledby="hero-video-title">
+ <div class="hero-video-header">
+  <h2 id="hero-video-title">Mission français</h2>
+  <form method="dialog"><button autofocus>Cerrar vídeo</button></form>
+ </div>
+ <video controls playsinline preload="none" aria-labelledby="hero-video-title" src=""></video>
+ <p id="hero-video-error" role="status" hidden>No se pudo cargar el vídeo. Cierra el reproductor y vuelve a intentarlo.</p>
+</dialog>
+<script>
+(() => {
+ const dialog = document.querySelector('#hero-video-dialog');
+ const video = dialog.querySelector('video');
+ const error = document.querySelector('#hero-video-error');
+ let trigger;
+ document.addEventListener('click', event => {
+  const button = event.target.closest('.hero-video-trigger');
+  if (!button || dialog.open) return;
+  trigger = button;
+  error.hidden = true;
+  if (video.error) video.load();
+  dialog.showModal();
+  video.play().catch(() => { if (video.error && dialog.open) error.hidden = false; });
+ });
+ video.addEventListener('error', () => { if (dialog.open) error.hidden = false; });
+ dialog.addEventListener('close', () => { video.pause(); trigger?.focus(); });
+})();
+</script>
+</body>
+</html>
