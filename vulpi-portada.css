@@ -11,7 +11,7 @@
   inset-block-end: 8%;
   width: min(21%, 6.25rem);
   aspect-ratio: 1;
-  background: url('vulpi-jr-portada.webp') 0 center / 400% 100% no-repeat;
+  background: url('vulpi-jr-portada.webp') var(--pose, 0%) center / 400% 100% no-repeat;
   pointer-events: none;
 }
 
@@ -19,34 +19,24 @@
   inset-block-end: 13%;
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  .vulpi-jr {
-    animation: vulpi-entry 2.8s ease-in-out, vulpi-poses 2.8s steps(1, end);
-    transition: transform 180ms ease-out;
-  }
 
-  @media (hover: hover) {
-    .vulpi-stage:hover .vulpi-jr,
-    .static-school-pair:hover .vulpi-jr {
-      background-position: 33.333333% center;
-      transform: translate(8%, -6%);
-    }
-  }
+.vulpi-jr[data-tema]::after {
+  content: "";
+  position: absolute;
+  left: var(--obj-left, 66%);
+  top: var(--obj-top, 61%);
+  width: 43%;
+  aspect-ratio: 1;
+  background: url('vulpi-objetos.webp') var(--obj-x) var(--obj-y) / 300% 200% no-repeat;
+  filter: drop-shadow(0 2px 2px #101f3655);
 }
-
-@keyframes vulpi-entry {
-  0%, 12%, 100% { transform: none; }
-  30% { transform: translateX(10%); }
-  42% { transform: translate(14%, -23%); }
-  60%, 80% { transform: translateX(14%); }
-}
-
-@keyframes vulpi-poses {
-  0%, 86%, 100% { background-position: 0 center; }
-  23% { background-position: 33.333333% center; }
-  36% { background-position: 66.666667% center; }
-  57% { background-position: 100% center; }
-}
+.vulpi-portal { --pose: 33.333333%; }
+.vulpi-jr[data-tema="matematicas"] { --pose: 66.666667%; --obj-x: 0%; --obj-y: 0%; --obj-left: 65%; --obj-top: 68%; }
+.vulpi-jr[data-tema="lengua"] { --pose: 33.333333%; --obj-x: 50%; --obj-y: 0%; --obj-left: 60%; }
+.vulpi-jr[data-tema="naturales"] { --pose: 0%; --obj-x: 100%; --obj-y: 0%; --obj-left: 62%; --obj-top: 54%; }
+.vulpi-jr[data-tema="sociales"] { --pose: 33.333333%; --obj-x: 0%; --obj-y: 100%; --obj-left: 62%; }
+.vulpi-jr[data-tema="ingles"] { --pose: 66.666667%; --obj-x: 50%; --obj-y: 100%; --obj-left: 66%; --obj-top: 68%; }
+.vulpi-jr[data-tema="religion"] { --pose: 100%; --obj-x: 100%; --obj-y: 100%; --obj-left: 64%; --obj-top: 54%; }
 
 .portada > .vulpi-portal {
   inset-inline-start: 24%;
