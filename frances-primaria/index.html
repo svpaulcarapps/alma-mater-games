@@ -21,9 +21,7 @@ header,main{max-width:1160px;margin:auto;padding:20px}
 .hero h1 em{color:#ffdc83;font-style:normal}
 .hero p{max-width:30ch;margin:1.05rem 0;line-height:1.5}
 .hero-art{position:relative;width:100%;align-self:end}
-.companions{display:block;width:100%;height:auto;filter:drop-shadow(0 15px 5px #10092165);opacity:0}
-.companions.is-active{opacity:1}
-.companions.secondary-frame{position:absolute;inset:0}
+.companions{display:block;width:100%;height:auto;filter:drop-shadow(0 15px 5px #10092165)}
 section{background:#f9fcf5;border:1px solid #ccddc1}
 button,.cta{font:inherit;font-weight:700;color:#172e49;background:#ffdb81;border:1px solid #d0aa57;padding:.75rem 1rem;border-radius:12px;cursor:pointer;text-decoration:none;min-height:44px}
 .cta{display:inline-flex;align-items:center;margin-top:.35rem}
@@ -74,9 +72,7 @@ footer{max-width:1120px;margin:0 auto;padding:18px 20px 26px;border-top:1px soli
 <main id="inicio">
  <div class="hero" id="hero">
   <div><h1 lang="fr">Mission<br><em>français</em></h1><p>Aprende y practica francés con juegos y retos.</p><a class="cta" href="#curso">Elegir curso</a></div>
-  <div class="hero-art"><img class="companions is-active" src="escena-paris-vulpi.webp" width="1050" height="700" alt="Dos niños con boina y Vulpi Jr. exploran París con un plano y un croissant." fetchpriority="high">
-   <img class="companions secondary-frame" data-src="escena-plano-vulpi.webp" width="1050" height="700" alt="" aria-hidden="true">
-   <img class="companions secondary-frame" data-src="escena-saludo-vulpi.webp" width="1050" height="700" alt="" aria-hidden="true">
+  <div class="hero-art"><img class="companions" src="escena-paris-vulpi.webp" width="1050" height="700" alt="Dos niños con boina y Vulpi Jr. exploran París con un plano y un croissant." fetchpriority="high">
    </div>
  </div>
  <section id="curso" aria-labelledby="course-title">
@@ -98,24 +94,6 @@ footer{max-width:1120px;margin:0 auto;padding:18px 20px 26px;border-top:1px soli
 </main>
 <footer><strong lang="fr">Mission français</strong><span>Alma Mater Games</span></footer>
 <script>
-const frames = [...document.querySelectorAll('.hero-art .companions')];
-const motion = matchMedia('(prefers-reduced-motion: reduce)');
-async function playWelcome() {
- if (motion.matches) return;
- try {
-   for (const frame of frames.slice(1)) frame.src = frame.dataset.src;
-   await Promise.all(frames.map(frame => frame.decode()));
- } catch {
-   return;
- }
- if (motion.matches) return;
- for (const [index, time] of [[1, 1630], [2, 3160]]) {
-   setTimeout(() => {
-     if (!motion.matches) frames.forEach((frame, position) => frame.classList.toggle('is-active', index === position));
-   }, time);
- }
-}
-playWelcome();
 const PREVIEW_BANK = [{"code": "5-1", "unit": "5", "mode": "sel", "prompt": "Entras en clase por la mañana. ¿Qué dices?", "answer": "Bonjour !", "choices": ["Bonjour !", "Bonsoir !", "Au revoir !"], "note": "Bonjour es el saludo habitual durante el día."}, {"code": "5-2", "unit": "5", "mode": "ord", "prompt": "Ordena la frase: «Me llamo Camille».", "answer": "Je m’appelle Camille.", "choices": ["Camille.", "Je", "m’appelle"], "note": "Je m’appelle significa «me llamo»."}, {"code": "5-3", "unit": "5", "mode": "sel", "prompt": "Te vas a casa y mañana vuelves a ver a tu amiga.", "answer": "À demain !", "choices": ["À demain !", "Enchanté !", "Ça va bien !"], "note": "À demain significa «hasta mañana»."}, {"code": "5-4", "unit": "5", "mode": "ord", "prompt": "Ordena la frase: «Tengo diez años».", "answer": "J’ai dix ans.", "choices": ["ans.", "dix", "J’ai"], "note": "Para expresar la edad, se usa avoir."}, {"code": "5-5", "unit": "5", "mode": "sel", "prompt": "¿Cómo preguntas el nombre a alguien de tu edad?", "answer": "Comment tu t’appelles ?", "choices": ["Comment tu t’appelles ?", "Où tu habites ?", "Quel âge as-tu ?"], "note": "Comment tu t’appelles ? significa «¿Cómo te llamas?»."}, {"code": "5-6", "unit": "5", "mode": "ord", "prompt": "Ordena la frase: «Vivo en Cartagena».", "answer": "J’habite à Cartagena.", "choices": ["Cartagena.", "à", "J’habite"], "note": "Con una ciudad se usa à."}, {"code": "6-1", "unit": "6", "mode": "sel", "prompt": "La clase empieza a las ocho y media.", "answer": "Huit heures et demie.", "choices": ["Huit heures et demie.", "Huit heures et quart.", "Neuf heures et demie."], "note": "Et demie añade treinta minutos."}, {"code": "6-2", "unit": "6", "mode": "ord", "prompt": "Ordena la frase: «Juego al fútbol los sábados».", "answer": "Je joue au football le samedi.", "choices": ["football", "samedi.", "Je", "le", "au", "joue"], "note": "Le samedi indica una costumbre."}, {"code": "6-3", "unit": "6", "mode": "sel", "prompt": "¿Qué expresión significa «todos los días»?", "answer": "Tous les jours.", "choices": ["Tous les jours.", "Une fois par semaine.", "Le mercredi."], "note": "Tous les jours expresa frecuencia diaria."}, {"code": "6-4", "unit": "6", "mode": "ord", "prompt": "Ordena la frase: «Me gusta tocar la guitarra».", "answer": "J’aime jouer de la guitare.", "choices": ["jouer", "guitare.", "J’aime", "la", "de"], "note": "Con instrumentos se usa jouer de."}, {"code": "6-5", "unit": "6", "mode": "sel", "prompt": "Son las 16:00. ¿Qué momento del día es?", "answer": "L’après-midi.", "choices": ["L’après-midi.", "Le matin.", "La nuit."], "note": "L’après-midi es la tarde."}, {"code": "6-6", "unit": "6", "mode": "ord", "prompt": "Ordena la frase: «El tren sale a las cinco».", "answer": "Le train part à cinq heures.", "choices": ["heures.", "part", "Le", "cinq", "à", "train"], "note": "Para indicar la hora de una actividad se usa à."}];
 const units = {'5':'Salut, les amis !','6':'À quelle heure ?'};
 const el = id => document.getElementById(id);
