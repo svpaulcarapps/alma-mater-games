@@ -10,9 +10,12 @@ main { width: min(96%, 78rem); margin: auto; padding: 0 0 2rem; }
 .portada::before { left: 5%; width: 27%; --personaje: url(portal-nina-vulpi.webp); }
 .portada::after { right: 7%; --personaje: url(personaje-derecha-uniforme.png); }
 @media (max-width: 40rem) {
-  .portada::before, .portada::after { inset-block-end: 4rem; width: 25%; }
-  .portada::before { left: 0; width: 27%; }
-  .portada::after { right: 0; }
+  .portada::before, .portada::after {
+    inset-block: clamp(.85rem, 7vw, 2.1rem) auto;
+    height: clamp(6.7rem, 34vw, 10rem);
+  }
+  .portada::before { left: 0; width: 30%; background-position: left bottom; }
+  .portada::after { right: 0; width: 22%; background-position: right bottom; }
 }
 .marca {
   width: min(54%, clamp(10rem, 23vw, 19rem));
