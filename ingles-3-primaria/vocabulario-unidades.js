@@ -21,11 +21,11 @@ const englishVocabulary = {
   ]
 }
 
-function renderEnglishVocabulary(unit, course) {
+function renderEnglishVocabulary(unit, course, ownGroups) {
   const section = document.getElementById('vocabulario')
   const body = document.getElementById('vocabulary-cards')
   const status = document.getElementById('vocabulary-status')
-  const groups = englishVocabulary[unit]
+  const groups = ownGroups ?? (course === 3 ? englishVocabulary[unit] : undefined)
   const gameLink = document.getElementById('game-vocabulary')
   section.hidden = gameLink.hidden = !groups
   section.open = false
@@ -61,6 +61,9 @@ function renderEnglishVocabulary(unit, course) {
         tile.style.setProperty('--col', (art % 4) * 100 / 3 + '%')
         tile.style.setProperty('--row', Math.floor(art / 4) * 50 + '%')
         visual.append(tile)
+      } else if (!['in', 'on', 'under', 'next-to', 'between'].includes(art)) {
+        visual.classList.add('vocabulary-emoji')
+        visual.textContent = art ?? '🔤'
       } else {
         visual.classList.add('vocabulary-position')
         visual.dataset.position = art

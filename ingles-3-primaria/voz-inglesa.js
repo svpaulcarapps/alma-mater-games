@@ -5,7 +5,25 @@ const englishAudioBuffers = new Map();
 let englishAudioSource;
 let englishAudioRequest = 0;
 
+function speakEnglishFallback(text) {
+  // Palabras sin grabación propia (temas de 4.º, 5.º y 6.º): voz británica del navegador.
+  const synth = window.speechSynthesis;
+  if (!synth) return Promise.reject(new Error('Grabación no disponible'));
+  stopEnglishAudio();
+  return new Promise((resolve, reject) => {
+    const utterance = new SpeechSynthesisUtterance(text.toLowerCase());
+    utterance.lang = 'en-GB';
+    utterance.rate = 0.9;
+    const voice = synth.getVoices().find(v => v.lang === 'en-GB') ?? synth.getVoices().find(v => v.lang.startsWith('en'));
+    if (voice) utterance.voice = voice;
+    utterance.onend = resolve;
+    utterance.onerror = event => event.error === 'interrupted' || event.error === 'canceled' ? resolve() : reject(new Error(event.error));
+    synth.speak(utterance);
+  });
+}
+
 function stopEnglishAudio() {
+  window.speechSynthesis?.cancel();
   englishAudioRequest++;
   if (!englishAudioSource) return;
   englishAudioSource.stop();
@@ -16,7 +34,7 @@ async function playEnglishAudio(text) {
   const isVocabularyClip = Object.hasOwn(vocabularyAudioSegments, text);
   const segment = isVocabularyClip ? vocabularyAudioSegments[text] : englishAudioSegments[text];
   const filename = isVocabularyClip ? 'vocabulario-audio.mp3?v=1' : 'voz-inglesa.mp3?v=2';
-  if (!segment) throw new Error('Grabación no disponible');
+  if (!segment) return speakEnglishFallback(text);
   stopEnglishAudio();
   const request = englishAudioRequest;
   const AudioEngine = window.AudioContext ?? window.webkitAudioContext;

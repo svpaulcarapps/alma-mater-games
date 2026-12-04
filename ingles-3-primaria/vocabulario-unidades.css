@@ -29,3 +29,6 @@
 [data-position="between"] .vocabulary-ball{top:50%}
 .game-vocabulary{display:inline-block;margin:.25rem .75rem;color:#175689;font-weight:750}
 .vocabulary-status:empty{display:none}
+
+.vocabulary-emoji{display:grid;place-items:center;font-size:clamp(2.4rem,8vw,3.4rem);line-height:1}
+.quiz-emoji{display:block;font-size:clamp(3.5rem,12vw,5.5rem);line-height:1.1;margin:.5rem 0}

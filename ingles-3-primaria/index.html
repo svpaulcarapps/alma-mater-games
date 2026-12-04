@@ -185,7 +185,7 @@ footer{border-color:#c5d9bd}
 .hero::before{background:linear-gradient(90deg,#10233ef5 0%,#172c57df 36%,#172c5733 67%,#172c5718 100%),url('londres.jpg') 62% center/cover no-repeat,#10233e}
 @media(max-width:600px){.hero::before{background:linear-gradient(180deg,#10233ef5 0%,#172c57b8 45%,#172c5726 100%),url('londres.jpg') 62% center/cover no-repeat,#10233e}}
 </style>
-<style>.global-rank-link{font-family:inherit;font-weight:700;font-size:.88rem;line-height:normal;white-space:nowrap;letter-spacing:normal;color:inherit;border:0;border-radius:0;background:none;box-shadow:none;padding:0;text-decoration:none}.global-rank-link:hover{text-decoration:underline}.local-rank-trigger[hidden]{display:none!important}.global-rank-link:focus-visible{outline:3px solid #d58b18;outline-offset:2px}.ranking-embed body>header,.ranking-embed body>footer,.ranking-embed #rank-home,.ranking-embed .global-rank-link{display:none!important}.ranking-embed main{margin:0!important;padding:.35rem!important;max-width:none!important}.ranking-embed #ranking-page,.ranking-embed .ranking-page{margin:0!important}</style><script>if(window.parent!==window&&new URLSearchParams(location.search).get('rankingIntegrado')==='1')document.documentElement.classList.add('ranking-embed');</script><link rel="stylesheet" href="vocabulario-unidades.css?v=1">
+<style>.global-rank-link{font-family:inherit;font-weight:700;font-size:.88rem;line-height:normal;white-space:nowrap;letter-spacing:normal;color:inherit;border:0;border-radius:0;background:none;box-shadow:none;padding:0;text-decoration:none}.global-rank-link:hover{text-decoration:underline}.local-rank-trigger[hidden]{display:none!important}.global-rank-link:focus-visible{outline:3px solid #d58b18;outline-offset:2px}.ranking-embed body>header,.ranking-embed body>footer,.ranking-embed #rank-home,.ranking-embed .global-rank-link{display:none!important}.ranking-embed main{margin:0!important;padding:.35rem!important;max-width:none!important}.ranking-embed #ranking-page,.ranking-embed .ranking-page{margin:0!important}</style><script>if(window.parent!==window&&new URLSearchParams(location.search).get('rankingIntegrado')==='1')document.documentElement.classList.add('ranking-embed');</script><link rel="stylesheet" href="vocabulario-unidades.css?v=2">
 <style>
 .grammar-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,15rem),1fr));gap:.8rem;margin:.6rem 0}
 .grammar-grid article{border:1px solid #b8d6e8;background:#fff;border-radius:.8rem;padding:.75rem}
@@ -258,7 +258,7 @@ footer{border-color:#c5d9bd}
 </div>
 <div id="game-content">
 
-<div class="hero"><div><h1>English<br><em>Adventures</em></h1><p>Aprende el vocabulario y las frases de la unidad con animales y dormitorios.</p><a class="cta" href="#curso">Elegir curso</a><button type="button" class="hero-video-trigger" aria-haspopup="dialog" aria-controls="hero-video-dialog"><span aria-hidden="true">▶</span> Ver vídeo</button></div><img class="hero-art" src="portada-vulpi.webp" alt="Vulpi Jr. y los niños juegan juntos con bloques de letras" width="900" height="600"></div>
+<div class="hero"><div><h1>English<br><em>Adventures</em></h1><p>Aprende el vocabulario y las frases de cada tema, de 3.º a 6.º de Primaria.</p><a class="cta" href="#curso">Elegir curso</a><button type="button" class="hero-video-trigger" aria-haspopup="dialog" aria-controls="hero-video-dialog"><span aria-hidden="true">▶</span> Ver vídeo</button></div><img class="hero-art" src="portada-vulpi.webp" alt="Vulpi Jr. y los niños juegan juntos con bloques de letras" width="900" height="600"></div>
 <section id="curso"><h2>Elige tu curso</h2><nav id="courses" aria-label="Cursos"></nav><p id="availability"></p></section>
 <section id="units" hidden><h2 id="course-title" tabindex="-1"></h2><nav id="unit-list" aria-label="Temas"></nav><p id="unit-status" role="status"></p></section>
 <section id="menu" hidden><h2 id="unit-title" tabindex="-1"></h2><p id="unit-description"></p><details id="vocabulario" class="vocabulary-section" hidden><summary>Vocabulario y pronunciación <span class="vocabulary-count" id="vocabulary-count"></span></summary><p>Toca una tarjeta para escuchar la palabra en inglés británico.</p><div id="vocabulary-cards"></div><p id="vocabulary-status" class="vocabulary-status" role="status"></p></details><details id="gramatica" class="vocabulary-section" hidden><summary>Gramática en ejemplos</summary><div id="grammar-cards" class="grammar-grid"></div></details><nav id="levels" aria-label="Dificultad"></nav><p id="level-help"></p><nav id="games" aria-label="Actividades"></nav></section>
@@ -267,10 +267,11 @@ footer{border-color:#c5d9bd}
 <footer><strong>★ Aventuras de Inglés</strong><span>Listen. Learn. Play.</span><span>Creador: Carlos Mercader Conesa</span></footer>
 <script src="unidad-1.js?v=2"></script>
 <script src="unidad-2.js?v=3"></script>
-<script src="juegos.js?v=2"></script>
-<script src="voz-inglesa.js?v=3"></script>
-<script src="vocabulario-unidades.js?v=1"></script>
-<script src="word-tools.js?v=3"></script>
+<script src="juegos.js?v=3"></script>
+<script src="temas-cursos.js?v=1"></script>
+<script src="voz-inglesa.js?v=4"></script>
+<script src="vocabulario-unidades.js?v=2"></script>
+<script src="word-tools.js?v=4"></script>
 <script>
 const byId = id => document.getElementById(id)
 const button = (label, action) => {
@@ -659,7 +660,7 @@ const englishUnit3 = {
   description: 'Disfraces y accesorios · What’s he/she wearing? · He/She is / isn’t wearing…',
   standalone: 'dressing-up.html'
 }
-courses[3].push(englishUnit3)
+courses[3].push(englishUnit3, ...(typeof englishMoreUnits3 === 'undefined' ? [] : englishMoreUnits3))
 for (let course = 1; course <= 6; course++) {
   const item = button(course + '.º Primaria', () => {
     for (const other of byId('courses').children) other.removeAttribute('aria-current')
@@ -712,8 +713,8 @@ const englishGrammar = {
     ['Where is…?', 'Usa in, on, under, next to o between para decir dónde está algo.', 'Where is the alarm clock? It is next to the bed.']
   ]
 }
-function renderEnglishGrammar(unit) {
-  const examples = englishGrammar[unit]
+function renderEnglishGrammar(unit, ownExamples, course = 3) {
+  const examples = ownExamples ?? (course === 3 ? englishGrammar[unit] : undefined)
   const section = byId('gramatica')
   const cards = byId('grammar-cards')
   section.hidden = !examples
@@ -733,7 +734,7 @@ function renderEnglishGrammar(unit) {
     cards.append(card)
   }
 }
-let currentUnit, currentTheory
+let currentUnit, currentTheory, currentWordBank
 function selectUnit(unit, course, unitIndex) {
   currentUnit = unitIndex + 1
   currentTheory = unit.theory
@@ -775,8 +776,10 @@ function selectUnit(unit, course, unitIndex) {
   if (!activities) return
   byId('unit-title').textContent = unit.title
   byId('unit-description').textContent = unit.description
-  renderEnglishVocabulary(currentUnit, course)
-  renderEnglishGrammar(currentUnit)
+  // Los temas de 4.º, 5.º y 6.º traen su propio vocabulario y gramática.
+  currentWordBank = unit.vocabulary ? unit.vocabulary.flatMap(([, cards]) => cards).map(([word, translation]) => [word.toUpperCase(), translation]) : currentUnit
+  renderEnglishVocabulary(currentUnit, course, unit.vocabulary)
+  renderEnglishGrammar(currentUnit, unit.grammar, course)
   const levelNav = byId('levels')
   levelNav.replaceChildren()
   const drawLinks = () => {
@@ -930,7 +933,7 @@ function render() {
   feedback.textContent = ''
   exercise.replaceChildren()
   if (active === 'Word Hangman') {
-    englishWordTools.hangman(exercise, currentUnit, showCongratulations)
+    englishWordTools.hangman(exercise, currentWordBank ?? currentUnit, showCongratulations)
     return
   }
   if (active === 'Alphabet Tiles') {
@@ -979,12 +982,20 @@ function render() {
   progress.append(document.createTextNode('Reto ' + (round + 1) + ' de ' + questions.length), meter, clock)
   exercise.append(progress)
   const [text, question, options, explanation, picture] = questions[round]
-  const visual = document.createElement('span')
-  visual.className = 'quiz-picture'
-  visual.setAttribute('aria-hidden', 'true')
-  visual.style.setProperty('--col', (picture % 4) * 100 / 3 + '%')
-  visual.style.setProperty('--row', Math.floor(picture / 4) * 50 + '%')
-  exercise.append(visual)
+  if (typeof picture === 'number') {
+    const visual = document.createElement('span')
+    visual.className = 'quiz-picture'
+    visual.setAttribute('aria-hidden', 'true')
+    visual.style.setProperty('--col', (picture % 4) * 100 / 3 + '%')
+    visual.style.setProperty('--row', Math.floor(picture / 4) * 50 + '%')
+    exercise.append(visual)
+  } else if (typeof picture === 'string') {
+    const visual = document.createElement('span')
+    visual.className = 'quiz-emoji'
+    visual.setAttribute('aria-hidden', 'true')
+    visual.textContent = picture
+    exercise.append(visual)
+  }
   paragraph(text, 'blockquote')
   if (question) paragraph(question)
   exercise.append(button('Escuchar la pregunta', () => {

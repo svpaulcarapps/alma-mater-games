@@ -62,7 +62,8 @@ const englishWordTools = (() => {
   }
 
   function hangman(host, unit = 1, celebrate) {
-    const bank = wordBanks[unit] ?? wordBanks[1];
+    const bank = Array.isArray(unit) ? unit : (wordBanks[unit] ?? wordBanks[1]);
+    unit = Array.isArray(unit) ? bank.map(([word]) => word).join('|') : unit;
     function play() {
       const [word, clue] = shuffled(bank.filter(([candidate]) => candidate !== lastWord.get(unit)))[0];
       lastWord.set(unit, word);
