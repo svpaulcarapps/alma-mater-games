@@ -627,6 +627,66 @@ function shuffled(items) {
   }
   return result
 }
+// Enlaces de práctica del primer trimestre; no pertenecen a progressRoutes.
+const termPractice = {
+  "1": [
+    {
+      "title": "1. ¡Menudo despiste!",
+      "description": "La familia, la casa, el colegio y sus normas.",
+      "href": "/alma-mater-games/practica-primer-trimestre/Sociales-1-Menudo-despiste.html",
+      "game": "Guía para Nico"
+    },
+    {
+      "title": "2. Monstruito explorador",
+      "description": "Elementos naturales y huellas humanas en el paisaje.",
+      "href": "/alma-mater-games/practica-primer-trimestre/Sociales-1-Monstruito-explorador.html",
+      "game": "Detectives del paisaje"
+    }
+  ],
+  "2": [
+    {
+      "title": "1. El mundo en casa",
+      "description": "Tipos de localidad y sus características.",
+      "href": "/alma-mater-games/practica-primer-trimestre/Sociales-2-El-mundo-en-casa.html",
+      "game": "Fábrica de localidades"
+    },
+    {
+      "title": "2. Festival de globos",
+      "description": "Normas de seguridad vial, señales y peatones.",
+      "href": "/alma-mater-games/practica-primer-trimestre/Sociales-2-Festival-de-globos.html",
+      "game": "Rumbo al festival"
+    }
+  ]
+}
+const comparableUnitTitle = value => value.replace(/^\s*\d+[.]\s*/, '').trim().toLocaleLowerCase('es')
+for (const [course, entries] of Object.entries(termPractice)) {
+  const units = courses[course] ??= []
+  for (const [index, entry] of entries.entries()) {
+    const current = units[index]
+    if (!current) units[index] = {title:entry.title,description:entry.description,practiceOnly:true,termPractice:entry}
+    else if (comparableUnitTitle(current.title) === comparableUnitTitle(entry.title))
+      current.termPractice = entry
+  }
+}
+function appendTermPractice(unit) {
+  if (!unit.termPractice || dedicatedPage) return
+  const link = document.createElement('a')
+  link.href = unit.termPractice.href
+  const colors = palette[4 % palette.length]
+  link.style.setProperty('--game-bg', colors[0])
+  link.style.setProperty('--game-edge', colors[1])
+  const copy = document.createElement('span')
+  copy.className = 'game-card-copy'
+  const title = document.createElement('strong')
+  title.textContent = unit.termPractice.game
+  const detail = document.createElement('small')
+  detail.textContent = 'Teoría ilustrada y juego de práctica. No suma al ranking.'
+  copy.append(title, detail)
+  link.append(copy)
+  addIcon(link, 4)
+  nav.append(link)
+}
+
 for (let course = 1; course <= 6; course++) {
   const item = button(course + '.º Primaria', () => {
     for (const other of byId('courses').children) other.removeAttribute('aria-current')
@@ -674,6 +734,18 @@ function selectUnit(unit, course, unitIndex) {
   stopAudio()
   byId('activity').hidden = true
   activities = unit.activities
+  if (unit.termPractice && !activities) {
+    byId('unit-title').textContent = unit.title
+    byId('unit-description').textContent = unit.description
+    byId('levels').replaceChildren()
+    byId('levels').hidden = true
+    byId('level-help').textContent = ''
+    nav.replaceChildren()
+    appendTermPractice(unit)
+    byId('menu').hidden = false
+    byId('unit-title').focus()
+    return
+  }
   byId('menu').hidden = !activities
   byId('unit-status').textContent = activities ? '' : 'Actividades de este tema en preparación.'
   if (!activities) return
@@ -681,9 +753,11 @@ function selectUnit(unit, course, unitIndex) {
   byId('unit-description').textContent = unit.description
   const levelNav = byId('levels')
   levelNav.replaceChildren()
+  levelNav.hidden = false
   const drawLinks = () => {
   byId('level-help').textContent = levelHelp[level]
   nav.replaceChildren()
+  appendTermPractice(unit)
   for (const name of Object.keys(activities)) {
     const item = dedicatedPage ? button(name, () => startGame(name)) : document.createElement('a')
     if (!dedicatedPage) {
@@ -913,6 +987,10 @@ function openActivityPage(unit, course, unitIndex, name, random = false) {
 }
 if (requestedGame && requestedUnit?.activities && Object.hasOwn(requestedUnit.activities, requestedGame)) {
   openActivityPage(requestedUnit, requestedCourse, requestedUnitIndex, requestedGame)
+}
+if (!requestedGame && !params.has('panel') && !params.has('cuenta') && requestedUnit?.termPractice) {
+  byId('courses').children[requestedCourse - 1]?.click()
+  byId('unit-list').children[requestedUnitIndex]?.click()
 }
 const linkedPanel = params.get('panel')
 if (linkedPanel === 'Ranking') {
