@@ -18,6 +18,7 @@ input,select{width:100%;min-width:0}button{cursor:pointer}button[aria-pressed=tr
 .subject>h2{font-size:1.25rem}.subject[hidden],.choices[hidden]{display:none}
 @media(max-width:660px){header{grid-template-columns:auto minmax(0,1fr);gap:.75rem}.return{grid-column:1/-1}.search{grid-template-columns:repeat(2,minmax(0,1fr));gap:.65rem}.search label:first-child{grid-column:1/-1}}
 @media(max-width:420px){.search{grid-template-columns:minmax(0,1fr)}}
+#status:empty{display:none}
 </style>
 </head>
 <body><main>
@@ -117,7 +118,7 @@ function render() {
   if (!choices.hidden && item) {
     const all = document.createElement('button')
     all.type = 'button'
-    all.textContent = 'Clasificación de ' + item.name
+    all.textContent = 'Todas las pruebas'
     all.setAttribute('aria-pressed', String(!selected))
     all.addEventListener('click', () => {
       selected = null
@@ -143,8 +144,7 @@ function render() {
   }
   const count = matches.length
   status.textContent = choices.hidden ? 'Elige una materia para ver su clasificación o busca una prueba.'
-    : count ? count + (count === 1 ? ' prueba encontrada.' : ' pruebas encontradas.')
-    : 'No se encontraron pruebas con ese nombre.'
+    : count ? '' : 'No se encontraron pruebas con ese nombre.'
   const selectedItem = selected?.item ?? item
   const selectedTest = selected?.test
   const key = selectedItem ? JSON.stringify([selectedItem.id, selectedTest?.[0], selectedTest?.[1], level.value]) : ''
