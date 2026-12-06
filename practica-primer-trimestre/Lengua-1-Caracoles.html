@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="es" data-tema="carrera">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>¡Caracoles! | Alma Mater Games</title>
+<style>
+:root{color-scheme:light;--green:#176146;--dark:#163351;--accent:#f9cb59;--line:#c7dce2;--paper:#f0f7f9;font:100%/1.45 system-ui,sans-serif;color:var(--dark);background:var(--paper)}:root[data-tema=radio]{--green:#1c5481;--accent:#ffcf6a;--paper:#edf5ff}*{box-sizing:border-box}body{margin:0}main{width:min(100%,54rem);margin:auto;padding:clamp(.65rem,3vw,1.8rem)}[hidden]{display:none!important}.hero{background:var(--dark);color:white;display:grid;grid-template-columns: minmax(0,1.6fr) minmax(0,1fr);align-items:center;padding:clamp(.85rem,4vw,2rem);gap:1rem;border-radius:1.35rem;overflow:hidden}.hero h1{font-size:clamp(1.7rem,5vw,3rem);line-height:1.08;margin:.3rem 0}.hero p{margin:.4rem 0}.hero .brand{color:var(--accent);font-weight:850;font-size:.8rem;letter-spacing:.08em;text-transform:uppercase}.hero .legend{font-weight:750}.hero svg{width:100%;height:auto}.card{border:1px solid var(--line);border-radius:1.15rem;background:#fff;margin-top:1rem;padding:clamp(.75rem,4vw,1.55rem)}h2{margin:.05rem 0 .45rem;font-size:clamp(1.3rem,3vw,1.8rem)}h3,p{margin:.25rem 0 .55rem}summary{font-size:1.2rem;font-weight:800;cursor:pointer;min-height:44px}.grid,.answers{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.6rem}.tile{background:var(--paper);border:1px solid var(--line);padding:.75rem;border-radius:.75rem}.diagram{display:flex;gap:.45rem;flex-wrap:wrap;align-items:center;margin:.45rem 0}.diagram b{font-size:1.05rem;border-radius:.5rem;background:white;border:1px solid var(--line);padding:.23rem .52rem}.arrow{font-weight:900}button{font:inherit;color:inherit;cursor:pointer;background:#fff;border:1px solid #718c9c;border-radius:.65rem;min-height:46px;padding:.47rem .69rem;font-weight:750;overflow-wrap:anywhere}button:disabled{opacity:.68;cursor:default}button[aria-pressed=true]{color:white;background:var(--green);border-color:var(--green)}button.primary{color:#fff;background:var(--green);border-color:var(--green)}button:hover:not(:disabled){box-shadow:inset 0 0 0 2px var(--accent)}button:focus-visible,summary:focus-visible,[tabindex="-1"]:focus-visible{outline:3px solid #a55110;outline-offset:3px}.actions{display:flex;flex-wrap:wrap;gap:.55rem;margin-top:.7rem}.feedback{border-radius:.5rem;padding:.65rem .8rem;background:#fff0d9}.feedback.good{background:#deefe1}.feedback:empty{display:none}.progress-line{display:flex;gap:.5rem 1rem;align-items:center;justify-content:space-between;flex-wrap:wrap}.progress-line p{font-weight:800}progress{width:min(100%,15rem);accent-color:var(--green);height:.8rem}.sequence{display:flex;flex-wrap:wrap;align-items:center;gap:.4rem;margin:.5rem 0;min-height:1.7rem;list-style-type:decimal;padding-left:1.5rem}.sequence li{margin-right:1rem;font-weight:800}.footer{font-size:.875rem;display:block;margin:.7rem 0}.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}@media(max-width:460px){.hero{grid-template-columns:minmax(0,1fr) minmax(0,.52fr);gap:.45rem}.grid{grid-template-columns:1fr}}@media(max-width:365px){.answers{grid-template-columns:1fr}}
+</style></head>
+<body>
+<nav aria-label="Volver a la unidad" style="max-width:70rem;margin:.5rem auto;padding:0 1rem"><a style="color:#153b61;background:#fff;border:1px solid #b6ccdc;border-radius:.6rem;display:inline-flex;align-items:center;min-height:44px;padding:0 .7rem;font:700 1rem system-ui" href="/el-secreto-de-las-palabras/?curso=1&amp;unidad=3">← Volver a Lengua de 1.º</a></nav><main>
+<header class="hero"><div><p class="brand">Alma Mater Games</p><p id="grade" class="legend"></p><h1 id="unit">¡Caracoles!</h1><p id="game"></p><p id="strap"></p></div><div id="art"></div></header>
+<details class="card theory" id="theory" open>
+<summary>Teoría ilustrada y ejemplo</summary><div id="rules" class="grid"></div><article id="example" class="tile" style="margin-top:.65rem"></article>
+</details>
+<section class="card" aria-labelledby="round">
+<div class="progress-line"><p id="counter"></p><progress id="progress" aria-label="Retos superados"></progress></div>
+<h2 id="round" tabindex="-1"></h2>
+<p id="tip"></p><ol id="seq" class="sequence" aria-label="Orden elegido" hidden></ol>
+<div id="answers" class="answers"></div>
+<p id="hint" hidden></p>
+<div class="actions"><button id="undo" type="button" hidden>Quitar la última</button><button id="help" type="button">Ver pista</button><button id="check" class="primary" type="button">Comprobar</button><button id="next" class="primary" type="button" hidden></button></div>
+<p id="feedback" class="feedback" role="status" aria-live="polite"></p>
+</section>
+<small class="footer">Práctica: 1 estrella por reto superado. No se envían resultados ni se suman puntos al ranking.</small>
+</main>
+<script>
+const data={"file": "Lengua-1-Caracoles.html", "number": 3, "grade": 1, "unit": "¡Caracoles!", "game": "La carrera de las sílabas", "strap": "Acompaña a las fichas hasta la meta: lee grupos de letras juntos o sepáralos con una vocal.", "theme": "carrera", "rules": [["LL y Y al principio", ["LLAVE", "YEMA"], "Ll se escribe con dos eles; y es una sola letra. Llave y yema pueden empezar con un sonido parecido: fíjate en cómo se escriben."], ["Y al final", ["REY", "HOY", "MUY"], "Al final de estas palabras se escribe y, aunque suene como i: rey, hoy, muy."], ["K y W", ["KILO", "KIWI", "WEB"], "Kilo empieza por k. Kiwi tiene una k y una w. Web empieza por w. Mira la palabra entera para recordar qué letra lleva."], ["P, B y F con L o R", ["PL", "PR", "BL", "BR", "FL", "FR"], "Las dos consonantes se leen juntas con la vocal: PLA-to, PRA-do, BLU-sa, BRO-cha, FLA-co, FRE-sa."], ["D, T, C y G con L o R", ["DR", "TR", "CL", "CR", "GL", "GR"], "Busca las letras pegadas en DRa-gón, TRen, CLase, CRÁ-ter, GLo-bo y GRa-no."], ["Una vocal puede separar el grupo", ["PLA", "PA-LA", "FLO", "FO-LO"], "En PLA las consonantes P y L van juntas. En PALA, la A va entre P y L: leemos PA-LA, en dos partes. Compáralo también con FLO y FO-LO, dos ejemplos de fichas de lectura."]], "example": ["Ejemplo resuelto: GLOBO", ["G", "L", "O", "BO"], "Junto G, L y O y leo GLO en una sola sílaba. Luego leo BO. GLO + BO = GLOBO."], "rounds": [{"kind": "choice", "prompt": "¿Qué etiqueta empieza por LL?", "options": ["YEMA", "LLAVE", "HOY"], "answer": "LLAVE", "why": "LLAVE empieza por dos eles juntas. YEMA empieza por Y.", "hint": "Busca una L seguida de otra L."}, {"kind": "multi", "prompt": "Marca las dos palabras que terminan en Y.", "options": ["REY", "LLUVIA", "HOY", "YEMA"], "answer": ["REY", "HOY"], "why": "REY y HOY terminan en y. En las dos suena como i al final.", "hint": "Mira la última letra, no la primera."}, {"kind": "choice", "prompt": "¿Qué fruta se escribe con K y W?", "options": ["KILO", "KIWI", "UVA"], "answer": "KIWI", "why": "KIWI tiene k al principio y w antes de la última i.", "hint": "Busca las dos letras en la misma etiqueta."}, {"kind": "sequence", "prompt": "Pon tres fichas en orden para empezar la palabra PLATO: escribe PLA.", "options": ["L", "A", "P"], "answer": ["P", "L", "A"], "why": "P y L van pegadas antes de la A. Así se lee PLA en una sílaba.", "hint": "La P es la primera consonante y la A va al final."}, {"kind": "multi", "prompt": "Marca las dos palabras que empiezan por PR o BR.", "options": ["PRADO", "PLATO", "BROCHA", "BLUSA"], "answer": ["PRADO", "BROCHA"], "why": "En PRADO aparece PR y en BROCHA, BR. PLATO y BLUSA llevan L en lugar de R.", "hint": "Mira las dos primeras letras y busca R en segundo lugar."}, {"kind": "choice", "prompt": "¿Cómo empiezas a escribir BLUSA?", "options": ["BU", "BLU", "BUL"], "answer": "BLU", "why": "B y L van juntas antes de U: BLU. BLU-SA tiene dos sílabas.", "hint": "Compara dónde va la L."}, {"kind": "multi", "prompt": "Marca dos ejemplos que tengan FL o FR al principio.", "options": ["FLOR", "FRESA", "FARO", "FILA"], "answer": ["FLOR", "FRESA"], "why": "FLOR empieza por FL y FRESA empieza por FR. Faro y fila tienen vocal después de F.", "hint": "Busca dos consonantes seguidas al principio."}, {"kind": "multi", "prompt": "¿Cuáles empiezan por DR o TR?", "options": ["DRAGÓN", "TREN", "DADO", "TORRE"], "answer": ["DRAGÓN", "TREN"], "why": "DRAGÓN empieza por DR y TREN por TR; en DADO y TORRE la segunda letra es una vocal.", "hint": "Busca una R pegada inmediatamente después de D o T."}, {"kind": "multi", "prompt": "Elige una palabra con CL y otra con CR al principio.", "options": ["CLASE", "CRUZ", "CARA", "COLE"], "answer": ["CLASE", "CRUZ"], "why": "CLASE comienza por CL; CRUZ comienza por CR. En cara y cole hay una vocal después de C.", "hint": "Fíjate en las dos primeras letras."}, {"kind": "multi", "prompt": "Marca dos palabras con GL o GR pegadas.", "options": ["GLOBO", "GRANO", "GATO", "GORRA"], "answer": ["GLOBO", "GRANO"], "why": "GLOBO lleva GL y GRANO lleva GR. La primera vocal no separa las dos consonantes.", "hint": "Busca la L o la R justo después de G."}, {"kind": "choice", "prompt": "En PALA, ¿qué letra queda entre P y L?", "options": ["A", "L", "R"], "answer": "A", "why": "En PALA se lee PA-LA: la primera A queda entre P y L. En PLA, P y L van pegadas.", "hint": "Observa las primeras tres letras P A L."}, {"kind": "sequence", "prompt": "Construye FRESA con estas fichas.", "options": ["SA", "F", "RE"], "answer": ["F", "RE", "SA"], "why": "Al juntar F con RE lees FRE y luego SA: FRE-SA. F y R quedan juntas.", "hint": "Empieza por la F, continúa por RE y termina con SA."}]};
+const $=id=>document.getElementById(id);
+const art={"carrera": "<svg viewBox=\"0 0 230 160\" aria-hidden=\"true\" focusable=\"false\"><rect width=\"230\" height=\"160\" fill=\"#22695d\" rx=\"20\"/><path d=\"M0 113Q45 77 104 118t126-18v60H0Z\" fill=\"#477d5e\"/><path d=\"M8 141q49-29 102-10t105-37\" fill=\"none\" stroke=\"#ffd382\" stroke-width=\"12\" stroke-linecap=\"round\"/><path d=\"M192 29v70m1-64h28l-8 9 8 9h-29\" fill=\"#ffe5aa\" stroke=\"#163351\" stroke-width=\"4\"/><g fill=\"#eef8eb\" stroke=\"#163351\" stroke-width=\"4\"><rect x=\"33\" y=\"45\" width=\"46\" height=\"45\" rx=\"9\" transform=\"rotate(-10 56 68)\"/><rect x=\"89\" y=\"57\" width=\"46\" height=\"45\" rx=\"9\" transform=\"rotate(8 112 78)\"/><rect x=\"140\" y=\"31\" width=\"46\" height=\"45\" rx=\"9\" transform=\"rotate(-9 160 55)\"/></g><g text-anchor=\"middle\" fill=\"#163351\" font-size=\"20\" font-weight=\"850\" font-family=\"system-ui\"><text x=\"56\" y=\"74\">LL</text><text x=\"112\" y=\"87\">PL</text><text x=\"162\" y=\"62\">GR</text></g></svg>"};
+$('art').innerHTML=art[data.theme];
+$('grade').textContent='Lengua · '+data.grade+'.º de Primaria · Unidad '+data.number;
+$('game').textContent=data.game;
+$('strap').textContent=data.strap;
+function element(type,text){const e=document.createElement(type);if(text)e.textContent=text;return e}
+function tile(parent,[title,tokens,copy]){
+ if(parent.id!=='example'){const a=element('article');a.className='tile';parent.append(a);parent=a}
+ parent.append(element('h3',title));
+ const d=element('div');d.className='diagram';d.setAttribute('aria-hidden','true');
+ tokens.forEach((v,i)=>{if(i){const arrow=element('span','→');arrow.className='arrow';d.append(arrow)}d.append(element('b',v))});
+ parent.append(d,element('p',copy));
+}
+data.rules.forEach(r=>tile($('rules'),r));tile($('example'),data.example);
+let index=0, selected=[], done=false;
+const passed=new Set();
+function feedback(text,good=false){$('feedback').textContent=text;$('feedback').classList.toggle('good',good)}
+function meter(){const count=passed.size;$('progress').max=data.rounds.length;$('progress').value=count;$('counter').textContent=count+' / '+data.rounds.length+' estrellas'}
+function displaySelection(){
+ const curr=data.rounds[index],seq=curr.kind==='sequence';
+ for(const b of $('answers').children){
+  const was=selected.includes(b.textContent);
+  b.disabled=done||(seq&&was);
+  if(!seq)b.setAttribute('aria-pressed',String(was));
+ }
+ $('seq').replaceChildren(...selected.map(label=>element('li',label)));
+ $('undo').hidden=!seq||done;
+ $('undo').disabled=selected.length===0;
+ $('check').disabled=done||selected.length===0||(seq&&selected.length!==curr.answer.length);
+}
+function show(move=false){
+ const curr=data.rounds[index];done=false;selected=[];
+ $('round').textContent='Reto '+(index+1)+': '+curr.prompt;
+ $('tip').textContent={choice:'Elige una respuesta.',multi:'Marca todas las tarjetas correctas.',sequence:'Pulsa las tarjetas en el orden que elijas.'}[curr.kind];
+ $('seq').hidden=curr.kind!=='sequence';
+ $('hint').textContent='Pista: '+curr.hint;
+ $('hint').hidden=true;$('help').hidden=false;$('help').textContent='Ver pista';$('help').setAttribute('aria-expanded','false');$('help').setAttribute('aria-controls','hint');
+ $('check').hidden=false;$('next').hidden=true;
+ $('answers').replaceChildren(...curr.options.map(label=>{
+   const b=element('button',label);b.type='button';
+   b.onclick=()=>{
+    if(done)return;
+    if(curr.kind==='choice'){selected=[label]}
+    else if(curr.kind==='sequence'){if(selected.length<curr.answer.length&&!selected.includes(label))selected.push(label)}
+    else{selected=selected.includes(label)?selected.filter(v=>v!==label):[...selected,label]}
+    displaySelection();
+    if(curr.kind==='sequence'){const other=[...$('answers').children].find(x=>!x.disabled);(other&&!$('check').disabled?$('check'):other||$('check')).focus()}
+   };
+   return b;
+ }));
+ feedback('');displaySelection();meter();if(move)$('round').focus();
+}
+$('help').onclick=()=>{
+ $('hint').hidden=!$('hint').hidden;
+ $('help').setAttribute('aria-expanded',String(!$('hint').hidden));
+ $('help').textContent=$('hint').hidden?'Ver pista':'Ocultar pista';
+};
+$('undo').onclick=()=>{const last=selected.pop();displaySelection();[...$('answers').children].find(b=>b.textContent===last)?.focus()};
+$('check').onclick=()=>{
+ if(done||$('check').disabled)return;
+ const curr=data.rounds[index], key=Array.isArray(curr.answer)?curr.answer:[curr.answer],
+ isCorrect=selected.length===key.length&&(curr.kind==='sequence'?selected.every((v,i)=>v===key[i]):key.every(v=>selected.includes(v)));
+ if(!isCorrect){feedback('Todavía no. '+curr.hint+' Puedes intentarlo otra vez.');return}
+ done=true;passed.add(index);meter();displaySelection();
+ feedback('¡Bien! '+curr.why,true);$('check').hidden=true;
+ $('next').hidden=false;$('next').textContent=index===data.rounds.length-1?'Ver resultado':'Siguiente reto';$('next').focus();
+};
+$('next').onclick=()=>{
+ if(!done)return;
+ if(index+1<data.rounds.length){index++;show(true);return}
+ $('round').textContent='¡Misión completada!';
+ $('tip').textContent='Has superado los '+passed.size+' retos. Puedes volver a consultar la teoría y repetir la partida.';
+ $('seq').hidden=true;$('undo').hidden=true;$('hint').hidden=true;$('help').hidden=true;$('answers').replaceChildren();
+ $('next').textContent='Volver a jugar';feedback('');$('round').focus();
+ $('next').onclick=restart;
+};
+const nextRound=$('next').onclick;
+function restart(){$('next').onclick=nextRound;index=0;passed.clear();show(true)}
+show();
+</script></body></html>

@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="es" data-tema="fabrica">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Despiste en la fábrica | Alma Mater Games</title>
+<style>
+:root{color-scheme:light;--green:#176146;--dark:#163351;--accent:#f9cb59;--line:#c7dce2;--paper:#f0f7f9;font:100%/1.45 system-ui,sans-serif;color:var(--dark);background:var(--paper)}:root[data-tema=radio]{--green:#1c5481;--accent:#ffcf6a;--paper:#edf5ff}*{box-sizing:border-box}body{margin:0}main{width:min(100%,54rem);margin:auto;padding:clamp(.65rem,3vw,1.8rem)}[hidden]{display:none!important}.hero{background:var(--dark);color:white;display:grid;grid-template-columns: minmax(0,1.6fr) minmax(0,1fr);align-items:center;padding:clamp(.85rem,4vw,2rem);gap:1rem;border-radius:1.35rem;overflow:hidden}.hero h1{font-size:clamp(1.7rem,5vw,3rem);line-height:1.08;margin:.3rem 0}.hero p{margin:.4rem 0}.hero .brand{color:var(--accent);font-weight:850;font-size:.8rem;letter-spacing:.08em;text-transform:uppercase}.hero .legend{font-weight:750}.hero svg{width:100%;height:auto}.card{border:1px solid var(--line);border-radius:1.15rem;background:#fff;margin-top:1rem;padding:clamp(.75rem,4vw,1.55rem)}h2{margin:.05rem 0 .45rem;font-size:clamp(1.3rem,3vw,1.8rem)}h3,p{margin:.25rem 0 .55rem}summary{font-size:1.2rem;font-weight:800;cursor:pointer;min-height:44px}.grid,.answers{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.6rem}.tile{background:var(--paper);border:1px solid var(--line);padding:.75rem;border-radius:.75rem}.diagram{display:flex;gap:.45rem;flex-wrap:wrap;align-items:center;margin:.45rem 0}.diagram b{font-size:1.05rem;border-radius:.5rem;background:white;border:1px solid var(--line);padding:.23rem .52rem}.arrow{font-weight:900}button{font:inherit;color:inherit;cursor:pointer;background:#fff;border:1px solid #718c9c;border-radius:.65rem;min-height:46px;padding:.47rem .69rem;font-weight:750;overflow-wrap:anywhere}button:disabled{opacity:.68;cursor:default}button[aria-pressed=true]{color:white;background:var(--green);border-color:var(--green)}button.primary{color:#fff;background:var(--green);border-color:var(--green)}button:hover:not(:disabled){box-shadow:inset 0 0 0 2px var(--accent)}button:focus-visible,summary:focus-visible,[tabindex="-1"]:focus-visible{outline:3px solid #a55110;outline-offset:3px}.actions{display:flex;flex-wrap:wrap;gap:.55rem;margin-top:.7rem}.feedback{border-radius:.5rem;padding:.65rem .8rem;background:#fff0d9}.feedback.good{background:#deefe1}.feedback:empty{display:none}.progress-line{display:flex;gap:.5rem 1rem;align-items:center;justify-content:space-between;flex-wrap:wrap}.progress-line p{font-weight:800}progress{width:min(100%,15rem);accent-color:var(--green);height:.8rem}.sequence{display:flex;flex-wrap:wrap;align-items:center;gap:.4rem;margin:.5rem 0;min-height:1.7rem;list-style-type:decimal;padding-left:1.5rem}.sequence li{margin-right:1rem;font-weight:800}.footer{font-size:.875rem;display:block;margin:.7rem 0}.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}@media(max-width:460px){.hero{grid-template-columns:minmax(0,1fr) minmax(0,.52fr);gap:.45rem}.grid{grid-template-columns:1fr}}@media(max-width:365px){.answers{grid-template-columns:1fr}}
+</style></head>
+<body>
+<nav aria-label="Volver a la unidad" style="max-width:70rem;margin:.5rem auto;padding:0 1rem"><a style="color:#153b61;background:#fff;border:1px solid #b6ccdc;border-radius:.6rem;display:inline-flex;align-items:center;min-height:44px;padding:0 .7rem;font:700 1rem system-ui" href="/el-secreto-de-las-palabras/?curso=1&amp;unidad=2">← Volver a Lengua de 1.º</a></nav><main>
+<header class="hero"><div><p class="brand">Alma Mater Games</p><p id="grade" class="legend"></p><h1 id="unit">Despiste en la fábrica</h1><p id="game"></p><p id="strap"></p></div><div id="art"></div></header>
+<details class="card theory" id="theory" open>
+<summary>Teoría ilustrada y ejemplo</summary><div id="rules" class="grid"></div><article id="example" class="tile" style="margin-top:.65rem"></article>
+</details>
+<section class="card" aria-labelledby="round">
+<div class="progress-line"><p id="counter"></p><progress id="progress" aria-label="Retos superados"></progress></div>
+<h2 id="round" tabindex="-1"></h2>
+<p id="tip"></p><ol id="seq" class="sequence" aria-label="Orden elegido" hidden></ol>
+<div id="answers" class="answers"></div>
+<p id="hint" hidden></p>
+<div class="actions"><button id="undo" type="button" hidden>Quitar la última</button><button id="help" type="button">Ver pista</button><button id="check" class="primary" type="button">Comprobar</button><button id="next" class="primary" type="button" hidden></button></div>
+<p id="feedback" class="feedback" role="status" aria-live="polite"></p>
+</section>
+<small class="footer">Práctica: 1 estrella por reto superado. No se envían resultados ni se suman puntos al ranking.</small>
+</main>
+<script>
+const data={"file": "Lengua-1-Despiste-en-la-fabrica.html", "number": 2, "grade": 1, "unit": "Despiste en la fábrica", "game": "La cinta de las palabras", "strap": "Repara las etiquetas del taller con letras que suenan distinto según dónde van.", "theme": "fabrica", "rules": [["R fuerte al principio y RR entre vocales", ["RANA", "PERRO"], "Al comienzo, una sola r puede sonar fuerte: rana. Entre dos vocales, el sonido fuerte se escribe rr: perro."], ["R suave entre vocales", ["CARA", "CARRO"], "En cara, la r entre vocales suena suave. En carro suena fuerte y por eso lleva rr."], ["G, GU y GÜ", ["GATO", "GUITARRA", "PINGÜINO"], "Con a, o, u: ga, go, gu. Ante e, i, la u de gue/gui normalmente no suena; con los dos puntos de güe/güi sí la pronunciamos."], ["GE y GI suenan como JE y JI", ["GENTE", "GIRASOL", "JEFE", "JIRAFA"], "Delante de e o i puedes oír un sonido parecido con g o con j. Fíjate en cómo se escribe cada palabra; no basta con escuchar."], ["H, Ñ, X y CH", ["HILO", "PIÑA", "TAXI", "CHAPA"], "La h de hilo no suena. Ñ es una letra distinta de n. La x se reconoce en taxi. C y h juntas forman ch, como en chapa."], ["CE, CI y Z", ["CEBRA", "CINE", "ZAPATO", "ZORRO", "ZUMO"], "Escribimos ce y ci con c en cebra y cine. Observa za, zo, zu con z en zapato, zorro y zumo. El sonido varía según dónde vivas."]], "example": ["Ejemplo resuelto: PERRO y PERO", ["PE", "RR", "O"], "Perro lleva rr para que suene fuerte entre e y o. Pero lleva una sola r y suena suave. En rana, la r fuerte está al principio: basta con una r."], "rounds": [{"kind": "choice", "prompt": "El taller necesita la etiqueta de una RANA. ¿Cuál empieza bien?", "options": ["RANA", "RRANA", "ANA"], "answer": "RANA", "why": "Al principio de rana, una sola r ya representa el sonido fuerte.", "hint": "Mira si la r está al principio o entre dos vocales."}, {"kind": "multi", "prompt": "Marca las dos palabras que necesitan RR entre vocales.", "options": ["CARA", "CARRO", "PERRO", "PERA"], "answer": ["CARRO", "PERRO"], "why": "En carro y perro, rr va entre vocales para escribir un sonido fuerte. Cara y pera tienen r suave.", "hint": "Di cada palabra despacio y escucha la r."}, {"kind": "sequence", "prompt": "Coloca tres fichas para escribir la etiqueta GATO.", "options": ["TO", "G", "A"], "answer": ["G", "A", "TO"], "why": "G y A forman GA. Al añadir TO, lees GATO.", "hint": "G va al principio; después vienen la A y TO."}, {"kind": "choice", "prompt": "Completa: Alguien toca la _ITARRA.", "options": ["G", "GU", "GÜ"], "answer": "GU", "why": "Guitarra se escribe gui: la u está escrita, pero no se pronuncia.", "hint": "Escucha «gi» como en guitarra: no se oye la u."}, {"kind": "choice", "prompt": "Completa: El PIN_INO se zambulle.", "options": ["GU", "GÜ", "G"], "answer": "GÜ", "why": "En pingüino la u se oye. Los dos puntitos en la ü nos lo indican.", "hint": "Di «pin-güi-no». Busca la u con dos puntitos."}, {"kind": "multi", "prompt": "Marca las dos palabras con GE o GI escritas con G.", "options": ["GENTE", "JIRAFA", "GIRASOL", "JEFE"], "answer": ["GENTE", "GIRASOL"], "why": "Gente y girasol empiezan por ge y gi. Jirafa y jefe empiezan por ji y je.", "hint": "No te guíes solo por el sonido. Busca la G escrita."}, {"kind": "choice", "prompt": "¿Qué letra no suena al decir HILO?", "options": ["I", "H", "L"], "answer": "H", "why": "En hilo se escribe h, pero al pronunciar la palabra la h no se oye.", "hint": "Di «hilo» y escucha el primer sonido."}, {"kind": "choice", "prompt": "Completa: la PI_A está madura.", "options": ["N", "Ñ", "X"], "answer": "Ñ", "why": "Piña lleva ñ. Una n cambiaría la palabra y su sonido.", "hint": "Busca la letra con la pequeña raya ondulada encima."}, {"kind": "choice", "prompt": "Completa: tomamos un TA_I.", "options": ["J", "X", "CH"], "answer": "X", "why": "Taxi se escribe con x. La x aparece entre a e i.", "hint": "Lee «ta-xi» despacio."}, {"kind": "choice", "prompt": "¿Qué dos letras juntas inician CHAPA?", "options": ["CH", "CI", "GE"], "answer": "CH", "why": "C y h juntas representan ch en chapa.", "hint": "Fíjate en las dos primeras letras: C H."}, {"kind": "multi", "prompt": "Elige las dos etiquetas que empiezan por CE o CI.", "options": ["CINE", "ZUMO", "CEBRA", "ZAPATO"], "answer": ["CINE", "CEBRA"], "why": "Cine y cebra se escriben con ci y ce. Zumo y zapato llevan z al principio.", "hint": "Busca primero la C y luego una E o una I."}, {"kind": "sequence", "prompt": "Ordena tres fichas para la etiqueta ZAPATO.", "options": ["TO", "ZA", "PA"], "answer": ["ZA", "PA", "TO"], "why": "ZA, PA y TO forman ZAPATO. La primera sílaba se escribe con z.", "hint": "Di «za-pa-to» y ordena una sílaba cada vez."}]};
+const $=id=>document.getElementById(id);
+const art={"fabrica": "<svg viewBox=\"0 0 230 160\" aria-hidden=\"true\" focusable=\"false\"><rect width=\"230\" height=\"160\" fill=\"#334d68\" rx=\"20\"/><path d=\"M22 51h184v62H22z\" fill=\"#b9dae8\" stroke=\"#1b3148\" stroke-width=\"4\"/><path d=\"M25 120h180\" stroke=\"#ffd274\" stroke-width=\"14\" stroke-linecap=\"round\"/><g fill=\"#eaf4fb\" stroke=\"#163351\" stroke-width=\"4\"><rect x=\"36\" y=\"58\" width=\"46\" height=\"43\" rx=\"8\"/><rect x=\"91\" y=\"58\" width=\"46\" height=\"43\" rx=\"8\"/><rect x=\"146\" y=\"58\" width=\"46\" height=\"43\" rx=\"8\"/></g><g text-anchor=\"middle\" fill=\"#163351\" font-size=\"20\" font-weight=\"850\" font-family=\"system-ui\"><text x=\"59\" y=\"87\">RR</text><text x=\"114\" y=\"87\">GÜ</text><text x=\"169\" y=\"87\">CH</text></g><path d=\"M110 57V26h58\" fill=\"none\" stroke=\"#ffab61\" stroke-width=\"8\" stroke-linecap=\"round\"/><circle cx=\"170\" cy=\"26\" r=\"11\" fill=\"#ffd274\"/></svg>"};
+$('art').innerHTML=art[data.theme];
+$('grade').textContent='Lengua · '+data.grade+'.º de Primaria · Unidad '+data.number;
+$('game').textContent=data.game;
+$('strap').textContent=data.strap;
+function element(type,text){const e=document.createElement(type);if(text)e.textContent=text;return e}
+function tile(parent,[title,tokens,copy]){
+ if(parent.id!=='example'){const a=element('article');a.className='tile';parent.append(a);parent=a}
+ parent.append(element('h3',title));
+ const d=element('div');d.className='diagram';d.setAttribute('aria-hidden','true');
+ tokens.forEach((v,i)=>{if(i){const arrow=element('span','→');arrow.className='arrow';d.append(arrow)}d.append(element('b',v))});
+ parent.append(d,element('p',copy));
+}
+data.rules.forEach(r=>tile($('rules'),r));tile($('example'),data.example);
+let index=0, selected=[], done=false;
+const passed=new Set();
+function feedback(text,good=false){$('feedback').textContent=text;$('feedback').classList.toggle('good',good)}
+function meter(){const count=passed.size;$('progress').max=data.rounds.length;$('progress').value=count;$('counter').textContent=count+' / '+data.rounds.length+' estrellas'}
+function displaySelection(){
+ const curr=data.rounds[index],seq=curr.kind==='sequence';
+ for(const b of $('answers').children){
+  const was=selected.includes(b.textContent);
+  b.disabled=done||(seq&&was);
+  if(!seq)b.setAttribute('aria-pressed',String(was));
+ }
+ $('seq').replaceChildren(...selected.map(label=>element('li',label)));
+ $('undo').hidden=!seq||done;
+ $('undo').disabled=selected.length===0;
+ $('check').disabled=done||selected.length===0||(seq&&selected.length!==curr.answer.length);
+}
+function show(move=false){
+ const curr=data.rounds[index];done=false;selected=[];
+ $('round').textContent='Reto '+(index+1)+': '+curr.prompt;
+ $('tip').textContent={choice:'Elige una respuesta.',multi:'Marca todas las tarjetas correctas.',sequence:'Pulsa las tarjetas en el orden que elijas.'}[curr.kind];
+ $('seq').hidden=curr.kind!=='sequence';
+ $('hint').textContent='Pista: '+curr.hint;
+ $('hint').hidden=true;$('help').hidden=false;$('help').textContent='Ver pista';$('help').setAttribute('aria-expanded','false');$('help').setAttribute('aria-controls','hint');
+ $('check').hidden=false;$('next').hidden=true;
+ $('answers').replaceChildren(...curr.options.map(label=>{
+   const b=element('button',label);b.type='button';
+   b.onclick=()=>{
+    if(done)return;
+    if(curr.kind==='choice'){selected=[label]}
+    else if(curr.kind==='sequence'){if(selected.length<curr.answer.length&&!selected.includes(label))selected.push(label)}
+    else{selected=selected.includes(label)?selected.filter(v=>v!==label):[...selected,label]}
+    displaySelection();
+    if(curr.kind==='sequence'){const other=[...$('answers').children].find(x=>!x.disabled);(other&&!$('check').disabled?$('check'):other||$('check')).focus()}
+   };
+   return b;
+ }));
+ feedback('');displaySelection();meter();if(move)$('round').focus();
+}
+$('help').onclick=()=>{
+ $('hint').hidden=!$('hint').hidden;
+ $('help').setAttribute('aria-expanded',String(!$('hint').hidden));
+ $('help').textContent=$('hint').hidden?'Ver pista':'Ocultar pista';
+};
+$('undo').onclick=()=>{const last=selected.pop();displaySelection();[...$('answers').children].find(b=>b.textContent===last)?.focus()};
+$('check').onclick=()=>{
+ if(done||$('check').disabled)return;
+ const curr=data.rounds[index], key=Array.isArray(curr.answer)?curr.answer:[curr.answer],
+ isCorrect=selected.length===key.length&&(curr.kind==='sequence'?selected.every((v,i)=>v===key[i]):key.every(v=>selected.includes(v)));
+ if(!isCorrect){feedback('Todavía no. '+curr.hint+' Puedes intentarlo otra vez.');return}
+ done=true;passed.add(index);meter();displaySelection();
+ feedback('¡Bien! '+curr.why,true);$('check').hidden=true;
+ $('next').hidden=false;$('next').textContent=index===data.rounds.length-1?'Ver resultado':'Siguiente reto';$('next').focus();
+};
+$('next').onclick=()=>{
+ if(!done)return;
+ if(index+1<data.rounds.length){index++;show(true);return}
+ $('round').textContent='¡Misión completada!';
+ $('tip').textContent='Has superado los '+passed.size+' retos. Puedes volver a consultar la teoría y repetir la partida.';
+ $('seq').hidden=true;$('undo').hidden=true;$('hint').hidden=true;$('help').hidden=true;$('answers').replaceChildren();
+ $('next').textContent='Volver a jugar';feedback('');$('round').focus();
+ $('next').onclick=restart;
+};
+const nextRound=$('next').onclick;
+function restart(){$('next').onclick=nextRound;index=0;passed.clear();show(true)}
+show();
+</script></body></html>

@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="es" data-tema="radio">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Espíritu olímpico | Alma Mater Games</title>
+<style>
+:root{color-scheme:light;--green:#176146;--dark:#163351;--accent:#f9cb59;--line:#c7dce2;--paper:#f0f7f9;font:100%/1.45 system-ui,sans-serif;color:var(--dark);background:var(--paper)}:root[data-tema=radio]{--green:#1c5481;--accent:#ffcf6a;--paper:#edf5ff}*{box-sizing:border-box}body{margin:0}main{width:min(100%,54rem);margin:auto;padding:clamp(.65rem,3vw,1.8rem)}[hidden]{display:none!important}.hero{background:var(--dark);color:white;display:grid;grid-template-columns: minmax(0,1.6fr) minmax(0,1fr);align-items:center;padding:clamp(.85rem,4vw,2rem);gap:1rem;border-radius:1.35rem;overflow:hidden}.hero h1{font-size:clamp(1.7rem,5vw,3rem);line-height:1.08;margin:.3rem 0}.hero p{margin:.4rem 0}.hero .brand{color:var(--accent);font-weight:850;font-size:.8rem;letter-spacing:.08em;text-transform:uppercase}.hero .legend{font-weight:750}.hero svg{width:100%;height:auto}.card{border:1px solid var(--line);border-radius:1.15rem;background:#fff;margin-top:1rem;padding:clamp(.75rem,4vw,1.55rem)}h2{margin:.05rem 0 .45rem;font-size:clamp(1.3rem,3vw,1.8rem)}h3,p{margin:.25rem 0 .55rem}summary{font-size:1.2rem;font-weight:800;cursor:pointer;min-height:44px}.grid,.answers{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.6rem}.tile{background:var(--paper);border:1px solid var(--line);padding:.75rem;border-radius:.75rem}.diagram{display:flex;gap:.45rem;flex-wrap:wrap;align-items:center;margin:.45rem 0}.diagram b{font-size:1.05rem;border-radius:.5rem;background:white;border:1px solid var(--line);padding:.23rem .52rem}.arrow{font-weight:900}button{font:inherit;color:inherit;cursor:pointer;background:#fff;border:1px solid #718c9c;border-radius:.65rem;min-height:46px;padding:.47rem .69rem;font-weight:750;overflow-wrap:anywhere}button:disabled{opacity:.68;cursor:default}button[aria-pressed=true]{color:white;background:var(--green);border-color:var(--green)}button.primary{color:#fff;background:var(--green);border-color:var(--green)}button:hover:not(:disabled){box-shadow:inset 0 0 0 2px var(--accent)}button:focus-visible,summary:focus-visible,[tabindex="-1"]:focus-visible{outline:3px solid #a55110;outline-offset:3px}.actions{display:flex;flex-wrap:wrap;gap:.55rem;margin-top:.7rem}.feedback{border-radius:.5rem;padding:.65rem .8rem;background:#fff0d9}.feedback.good{background:#deefe1}.feedback:empty{display:none}.progress-line{display:flex;gap:.5rem 1rem;align-items:center;justify-content:space-between;flex-wrap:wrap}.progress-line p{font-weight:800}progress{width:min(100%,15rem);accent-color:var(--green);height:.8rem}.sequence{display:flex;flex-wrap:wrap;align-items:center;gap:.4rem;margin:.5rem 0;min-height:1.7rem;list-style-type:decimal;padding-left:1.5rem}.sequence li{margin-right:1rem;font-weight:800}.footer{font-size:.875rem;display:block;margin:.7rem 0}.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}@media(max-width:460px){.hero{grid-template-columns:minmax(0,1fr) minmax(0,.52fr);gap:.45rem}.grid{grid-template-columns:1fr}}@media(max-width:365px){.answers{grid-template-columns:1fr}}
+</style></head>
+<body>
+<nav aria-label="Volver a la unidad" style="max-width:70rem;margin:.5rem auto;padding:0 1rem"><a style="color:#153b61;background:#fff;border:1px solid #b6ccdc;border-radius:.6rem;display:inline-flex;align-items:center;min-height:44px;padding:0 .7rem;font:700 1rem system-ui" href="/el-secreto-de-las-palabras/?curso=2&amp;unidad=1">← Volver a Lengua de 2.º</a></nav><main>
+<header class="hero"><div><p class="brand">Alma Mater Games</p><p id="grade" class="legend"></p><h1 id="unit">Espíritu olímpico</h1><p id="game"></p><p id="strap"></p></div><div id="art"></div></header>
+<details class="card theory" id="theory" open>
+<summary>Teoría ilustrada y ejemplo</summary><div id="rules" class="grid"></div><article id="example" class="tile" style="margin-top:.65rem"></article>
+</details>
+<section class="card" aria-labelledby="round">
+<div class="progress-line"><p id="counter"></p><progress id="progress" aria-label="Retos superados"></progress></div>
+<h2 id="round" tabindex="-1"></h2>
+<p id="tip"></p><ol id="seq" class="sequence" aria-label="Orden elegido" hidden></ol>
+<div id="answers" class="answers"></div>
+<p id="hint" hidden></p>
+<div class="actions"><button id="undo" type="button" hidden>Quitar la última</button><button id="help" type="button">Ver pista</button><button id="check" class="primary" type="button">Comprobar</button><button id="next" class="primary" type="button" hidden></button></div>
+<p id="feedback" class="feedback" role="status" aria-live="polite"></p>
+</section>
+<small class="footer">Práctica: 1 estrella por reto superado. No se envían resultados ni se suman puntos al ranking.</small>
+</main>
+<script>
+const data={"file": "Lengua-2-Espiritu-olimpico.html", "grade": 2, "unit": "Espíritu olímpico", "game": "Radio del patio", "strap": "Ocho misiones para que un mensaje llegue a quien lo necesita.", "theme": "radio", "rules": [["Quién envía y quién recibe", ["🧒", "💬", "👧"], "Quien envía es el emisor. Lo que comunica es el mensaje. Quien lo recibe es el receptor. En una conversación se intercambian los papeles."], ["Oral y escrita", ["🎙️", "✉️"], "Un aviso que dices en voz alta es oral. Una nota que escribes es comunicación escrita. Elige la forma que mejor ayude a la otra persona."], ["Escuchar también cuenta", ["👂", "✋", "💬"], "Escucha, espera a que la otra persona termine y responde sobre lo que ha dicho. Puedes pedir que repita una parte con respeto."], ["La misma idea en distintas lenguas", ["HOLA", "BONJOUR", "HELLO"], "Son saludos en español, francés e inglés. Podemos hablar de una misma idea empleando lenguas diferentes."]], "example": ["Ejemplo resuelto: el relevo", ["Eva", "📣", "«Al patio»", "Leo"], "Eva dice «Al patio» a Leo. Eva es la emisora; «Al patio» es el mensaje; Leo es el receptor. Como Eva lo dice en voz alta, es oral."], "rounds": [{"kind": "choice", "prompt": "Ada dice «La carrera empieza a las diez» a Leo. ¿Quién emite el mensaje?", "options": ["Leo", "Ada", "La carrera"], "answer": "Ada", "why": "Ada habla primero; por eso es la emisora de ese mensaje. Leo lo recibe.", "hint": "Busca quién está hablando."}, {"kind": "choice", "prompt": "Nora escribe «Trae agua» a Joel. ¿Qué parte es el mensaje?", "options": ["Joel", "«Trae agua»", "Nora"], "answer": "«Trae agua»", "why": "El mensaje es lo que Nora quiere comunicar. Nora lo envía y Joel lo recibe.", "hint": "¿Qué información está pasando de Nora a Joel?"}, {"kind": "choice", "prompt": "Quienes llegan más tarde deben saber en qué pista se juega. ¿Qué harías?", "options": ["Decirlo ahora a un patio vacío", "Dejar un cartel claro junto a la entrada", "Guardar el aviso en mi mochila"], "answer": "Dejar un cartel claro junto a la entrada", "why": "El cartel escrito sigue a la vista cuando llega alguien. Pensar en el receptor ayuda a elegir.", "hint": "Piensa en las personas que aún no están allí."}, {"kind": "multi", "prompt": "Selecciona las dos situaciones de comunicación oral.", "options": ["Dictar un aviso por altavoz", "Escribir una nota en la puerta", "Contar por teléfono dónde quedamos", "Leer en silencio un cartel"], "answer": ["Dictar un aviso por altavoz", "Contar por teléfono dónde quedamos"], "why": "En las dos se pronuncian palabras para otra persona. En la nota y el cartel, el mensaje se lee.", "hint": "Busca situaciones en las que alguien usa la voz."}, {"kind": "sequence", "prompt": "Pon en orden los tres pasos de un intercambio respetuoso.", "options": ["Respondo a la pregunta", "Escucho cuando mi compañera empieza", "Espero a que termine"], "answer": ["Escucho cuando mi compañera empieza", "Espero a que termine", "Respondo a la pregunta"], "why": "Escuchar y esperar te permite entender toda la pregunta antes de responder.", "hint": "No puedes esperar a que termine sin saber que ha empezado."}, {"kind": "choice", "prompt": "En un mural aparecen «Hola», «Bonjour» y «Hello». ¿Qué nos enseña?", "options": ["Hay diferentes lenguas para saludar", "Solo existe un saludo correcto", "Las tres palabras son nombres de atletas"], "answer": "Hay diferentes lenguas para saludar", "why": "En las tres tarjetas se saluda, pero se usan lenguas diferentes.", "hint": "Las palabras son distintas; piensa si la intención cambia."}, {"kind": "choice", "prompt": "Un compañero habla muy bajo y no entiendes el turno. ¿Cómo ayudas a reparar el mensaje?", "options": ["«¿Lo puedes repetir, por favor?»", "«Da igual, ya me lo invento»", "Le interrumpo y grito mi respuesta"], "answer": "«¿Lo puedes repetir, por favor?»", "why": "Pedir una repetición con respeto permite que la conversación continúe.", "hint": "Busca la respuesta que ayuda sin interrumpir ni adivinar."}, {"kind": "sequence", "prompt": "Reconstruye el camino del mensaje: Eva dice «El relevo empieza» a Leo.", "options": ["Leo (receptor)", "Eva (emisora)", "«El relevo empieza» (mensaje)"], "answer": ["Eva (emisora)", "«El relevo empieza» (mensaje)", "Leo (receptor)"], "why": "El mensaje sale de Eva y llega a Leo. Si Leo contesta, él se convierte en emisor de su respuesta.", "hint": "Empieza por quien habla y termina por quien escucha."}]};
+const $=id=>document.getElementById(id);
+const art={
+ selva:'<svg viewBox="0 0 230 160" aria-hidden="true" focusable="false"><rect width="230" height="160" fill="#22755e" rx="20"/><circle cx="181" cy="38" r="20" fill="#ffd972"/><path d="M0 113Q25 108 54 88 94 63 139 93T230 110V160H0Z" fill="#389778"/><path d="M71 160Q95 124 146 117Q159 111 157 98" fill="none" stroke="#f1c96e" stroke-width="18" stroke-linecap="round"/><g fill="#9ad27c"><path d="M18 45Q8 21 29 9Q38 41 18 45M18 52Q43 30 55 54Q31 70 18 52M215 79Q190 61 207 48Q230 54 215 79M213 89Q196 91 188 76Q207 77 213 89"/></g><g stroke="#163351" stroke-width="4" fill="#fffaf0"><rect x="36" y="58" width="36" height="37" rx="8" transform="rotate(-13 54 77)"/><rect x="79" y="43" width="36" height="37" rx="8" transform="rotate(8 97 61)"/><rect x="124" y="63" width="36" height="37" rx="8" transform="rotate(-7 142 81)"/></g><g fill="#163351" font-size="21" font-family="system-ui" text-anchor="middle" font-weight="800"><text x="54" y="84">A</text><text x="97" y="70">E</text><text x="142" y="89">I</text></g></svg>',
+ radio:'<svg viewBox="0 0 230 160" aria-hidden="true" focusable="false"><rect width="230" height="160" fill="#23628c" rx="20"/><path d="M0 120Q78 96 230 120V160H0Z" fill="#387b9f"/><path d="M0 137Q75 124 230 137" stroke="#9bd1e7" stroke-width="3" fill="none"/><rect x="100" y="39" width="37" height="71" rx="18" stroke="#172e4a" stroke-width="5" fill="#ffd576"/><path d="M89 87V91A29 29 0 0 0 147 91V87M118 120V140M103 140H133M106 61H117M106 71H117M106 81H117" fill="none" stroke="#f9fcff" stroke-width="4" stroke-linecap="round"/><path d="M48 44H70Q78 44 78 52V67Q78 75 70 75H65L58 85V75H48Q40 75 40 67V52Q40 44 48 44ZM166 29H191Q198 29 198 36V50Q198 57 191 57H186L174 67V57H166Q159 57 159 50V36Q159 29 166 29Z" fill="#fffaf0"/><path d="M49 58H68M49 66H61M166 42H190M166 49H182" stroke="#23628c" stroke-width="3" stroke-linecap="round"/></svg>'
+};
+$('art').innerHTML=art[data.theme];
+$('grade').textContent='Lengua · '+data.grade+'.º de Primaria · Unidad 1';
+$('game').textContent=data.game;
+$('strap').textContent=data.strap;
+function element(type,text){const e=document.createElement(type);if(text)e.textContent=text;return e}
+function tile(parent,[title,tokens,copy]){
+ if(parent.id!=='example'){const a=element('article');a.className='tile';parent.append(a);parent=a}
+ parent.append(element('h3',title));
+ const d=element('div');d.className='diagram';d.setAttribute('aria-hidden','true');
+ tokens.forEach((v,i)=>{if(i){const arrow=element('span','→');arrow.className='arrow';d.append(arrow)}d.append(element('b',v))});
+ parent.append(d,element('p',copy));
+}
+data.rules.forEach(r=>tile($('rules'),r));tile($('example'),data.example);
+let index=0, selected=[], done=false;
+const passed=new Set();
+function feedback(text,good=false){$('feedback').textContent=text;$('feedback').classList.toggle('good',good)}
+function meter(){const count=passed.size;$('progress').max=data.rounds.length;$('progress').value=count;$('counter').textContent=count+' / '+data.rounds.length+' estrellas'}
+function displaySelection(){
+ const curr=data.rounds[index],seq=curr.kind==='sequence';
+ for(const b of $('answers').children){
+  const was=selected.includes(b.textContent);
+  b.disabled=done||(seq&&was);
+  if(!seq)b.setAttribute('aria-pressed',String(was));
+ }
+ $('seq').replaceChildren(...selected.map(label=>element('li',label)));
+ $('undo').hidden=!seq||done;
+ $('undo').disabled=selected.length===0;
+ $('check').disabled=done||selected.length===0||(seq&&selected.length!==curr.answer.length);
+}
+function show(move=false){
+ const curr=data.rounds[index];done=false;selected=[];
+ $('round').textContent='Reto '+(index+1)+': '+curr.prompt;
+ $('tip').textContent={choice:'Elige una respuesta.',multi:'Marca todas las tarjetas correctas.',sequence:'Pulsa las tarjetas en el orden que elijas.'}[curr.kind];
+ $('seq').hidden=curr.kind!=='sequence';
+ $('hint').textContent='Pista: '+curr.hint;
+ $('hint').hidden=true;$('help').hidden=false;$('help').textContent='Ver pista';$('help').setAttribute('aria-expanded','false');$('help').setAttribute('aria-controls','hint');
+ $('check').hidden=false;$('next').hidden=true;
+ $('answers').replaceChildren(...curr.options.map(label=>{
+   const b=element('button',label);b.type='button';
+   b.onclick=()=>{
+    if(done)return;
+    if(curr.kind==='choice'){selected=[label]}
+    else if(curr.kind==='sequence'){if(selected.length<curr.answer.length&&!selected.includes(label))selected.push(label)}
+    else{selected=selected.includes(label)?selected.filter(v=>v!==label):[...selected,label]}
+    displaySelection();
+    if(curr.kind==='sequence'){const other=[...$('answers').children].find(x=>!x.disabled);(other&&!$('check').disabled?$('check'):other||$('check')).focus()}
+   };
+   return b;
+ }));
+ feedback('');displaySelection();meter();if(move)$('round').focus();
+}
+$('help').onclick=()=>{
+ $('hint').hidden=!$('hint').hidden;
+ $('help').setAttribute('aria-expanded',String(!$('hint').hidden));
+ $('help').textContent=$('hint').hidden?'Ver pista':'Ocultar pista';
+};
+$('undo').onclick=()=>{const last=selected.pop();displaySelection();[...$('answers').children].find(b=>b.textContent===last)?.focus()};
+$('check').onclick=()=>{
+ if(done||$('check').disabled)return;
+ const curr=data.rounds[index], key=Array.isArray(curr.answer)?curr.answer:[curr.answer],
+ isCorrect=selected.length===key.length&&(curr.kind==='sequence'?selected.every((v,i)=>v===key[i]):key.every(v=>selected.includes(v)));
+ if(!isCorrect){feedback('Todavía no. '+curr.hint+' Puedes intentarlo otra vez.');return}
+ done=true;passed.add(index);meter();displaySelection();
+ feedback('¡Bien! '+curr.why,true);$('check').hidden=true;
+ $('next').hidden=false;$('next').textContent=index===data.rounds.length-1?'Ver resultado':'Siguiente reto';$('next').focus();
+};
+$('next').onclick=()=>{
+ if(!done)return;
+ if(index+1<data.rounds.length){index++;show(true);return}
+ $('round').textContent='¡Misión completada!';
+ $('tip').textContent='Has superado los '+passed.size+' retos. Puedes volver a consultar la teoría y repetir la partida.';
+ $('seq').hidden=true;$('undo').hidden=true;$('hint').hidden=true;$('help').hidden=true;$('answers').replaceChildren();
+ $('next').textContent='Volver a jugar';feedback('');$('round').focus();
+ $('next').onclick=restart;
+};
+const nextRound=$('next').onclick;
+function restart(){$('next').onclick=nextRound;index=0;passed.clear();show(true)}
+show();
+</script></body></html>
