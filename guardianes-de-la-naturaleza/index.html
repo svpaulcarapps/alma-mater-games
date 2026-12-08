@@ -726,6 +726,32 @@ function selectUnit(unit, course, unitIndex) {
     else item.prepend(animalIcon(animal))
     nav.append(item)
   }
+  // Prácticas autocontenidas: no se registran en el ranking.
+  if (!dedicatedPage && course === 3 && unitIndex < 2) {
+    const practice = [
+      ['Unir con flechas', 'Traza parejas con dos toques.', 'match', 3],
+      ['Completar oraciones', 'Elige la palabra de cada hueco.', 'fill', 5],
+    ]
+    if (unitIndex === 1) practice.push(['Clasificar fotos', 'Ocho fotos reales de animales invertebrados.', 'photo', 4])
+    for (const [name, description, mode, icon] of practice) {
+      const item = document.createElement('a')
+      item.href = 'retos-unidades-1-y-2.html?' + new URLSearchParams({unidad: unitIndex + 1, modo: mode})
+      item.className = 'nature-practice-link'
+      const [bg, edge] = palette[icon % palette.length]
+      item.style.setProperty('--game-bg', bg)
+      item.style.setProperty('--game-edge', edge)
+      const copy = document.createElement('span')
+      copy.className = 'game-card-copy'
+      const title = document.createElement('strong')
+      const detail = document.createElement('small')
+      title.textContent = name
+      detail.textContent = description
+      copy.append(title, detail)
+      item.append(copy)
+      addIcon(item, icon)
+      nav.append(item)
+    }
+  }
   if (Object.keys(activities).some(name => Object.hasOwn(progressRoutes, name) && activities[name].length)) {
     const random = button('Actividad al azar', () => {
       const name = pickRandomActivity(activities, active)
@@ -996,6 +1022,9 @@ function openActivityPage(unit, course, unitIndex, name, random = false) {
 }
 if (requestedGame && requestedUnit?.activities && Object.hasOwn(requestedUnit.activities, requestedGame)) {
   openActivityPage(requestedUnit, requestedCourse, requestedUnitIndex, requestedGame)
+} else if (!requestedGame && requestedCourse === 3 && requestedUnitIndex >= 0 && requestedUnitIndex < 2) {
+  byId('courses').children[2]?.click()
+  byId('unit-list').children[requestedUnitIndex]?.click()
 }
 const linkedPanel = params.get('panel')
 if (linkedPanel === 'Ranking') {
