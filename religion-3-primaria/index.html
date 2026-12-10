@@ -404,7 +404,7 @@ async function openAccount() {
   accountStatus.textContent = 'Cargando tu cuenta…'
   try {
     if (!accountReady) {
-      accountReady = import(oaoaBase + 'accounts-ui.js?v=20261129-perfil')
+      accountReady = import(oaoaBase + 'accounts-ui.js?v=20261210-selector')
         .then(async ({setupAccounts}) => {
           installOaoaAccountBridge()
           await setupAccounts({
