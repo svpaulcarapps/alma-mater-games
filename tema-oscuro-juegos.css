@@ -1,0 +1,97 @@
+/* Elegir curso, tema, nivel y juego con el estilo de la selección de personajes */
+html body section#curso,
+html body section#units,
+html body section#menu {
+  border: 1px solid #335983 !important;
+  border-radius: 24px !important;
+  background: linear-gradient(140deg, #0c1932, #163352 65%, #172643) !important;
+  box-shadow: 0 15px 34px #142b4940 !important;
+}
+html body section#curso h2,
+html body section#units h2,
+html body section#menu h2 { color: #fff !important; }
+html body section#curso > p,
+html body section#units > p,
+html body section#menu > p,
+html body section#menu details > p,
+html body #level-help { color: #d3e2f2 !important; }
+html body section#menu #vocabulary-cards > h3 { color: #ffe198 !important; }
+
+/* Curso y tema */
+html body #courses button,
+html body #unit-list button {
+  border: 1px solid #527695 !important;
+  border-radius: 16px !important;
+  outline: 0 !important;
+  background: linear-gradient(165deg, #2c547a, #19324f) !important;
+  box-shadow: 0 4px 10px #09152888 !important;
+  color: #fff !important;
+  transition: transform .15s, box-shadow .15s;
+}
+html body #courses button:hover,
+html body #unit-list button:hover { transform: translateY(-2px); border-color: #8cc4e7 !important; }
+html body #courses button[aria-current="true"],
+html body #unit-list button[aria-current="true"] {
+  border-color: #ffda7c !important;
+  background: radial-gradient(ellipse at 50% 30%, #4c9fbb, #27638a 55%, #143457) !important;
+  box-shadow: 0 0 0 3px #ffda7ca6, 0 0 22px #ffda7c55 !important;
+  color: #fff !important;
+}
+
+/* Nivel */
+html body #levels button {
+  border: 1px solid #527695 !important;
+  border-radius: 12px !important;
+  background: #0c193299 !important;
+  box-shadow: none !important;
+  color: #d3e2f2 !important;
+}
+html body #levels button[aria-current="true"] {
+  border-color: #ffda7c !important;
+  background: linear-gradient(180deg, #ffe38f, #f5c24a) !important;
+  color: #2b1d00 !important;
+  box-shadow: 0 0 14px #ffda7c66 !important;
+}
+
+/* Juegos */
+html body #games a,
+html body #games button {
+  border: 1px solid #527695 !important;
+  border-radius: 18px !important;
+  background: linear-gradient(165deg, #244666, #152944 74%) !important;
+  box-shadow: 0 6px 14px #0915288a !important;
+  color: #fff !important;
+  transition: transform .15s, box-shadow .15s, border-color .15s;
+}
+html body #games a:hover,
+html body #games button:hover {
+  transform: translateY(-3px);
+  border-color: #ffda7c !important;
+  box-shadow: 0 0 0 3px #ffda7ca6, 0 0 22px #ffda7c44 !important;
+}
+html body #games .theory-link {
+  background: radial-gradient(ellipse at 15% 0%, #3d86a8 0%, #22507a 45%, #152944 85%) !important;
+  border-color: #8cc4e7 !important;
+}
+html body #games .animal-icon,
+html body #games .glyph {
+  border-radius: 50%;
+  background-color: #27638a !important;
+  box-shadow: inset 0 0 12px #0f2648, 0 0 0 1px #8cc4e780;
+}
+html body #games .game-card-copy strong { color: #fff !important; }
+html body #games .game-card-copy small { color: #d3e2f2 !important; }
+html body #games a:focus-visible,
+html body #games button:focus-visible,
+html body #courses button:focus-visible,
+html body #unit-list button:focus-visible,
+html body #levels button:focus-visible { outline: 3px solid #ffda7c !important; outline-offset: 2px; }
+
+/* Vocabulario y gramática (Inglés y Francés) */
+html body section#menu details {
+  border: 1px solid #527695 !important;
+  border-radius: 16px !important;
+  background: #0c193299 !important;
+}
+html body section#menu details > summary { color: #ffe198 !important; }
+html body section#menu details > summary * { color: inherit !important; }
