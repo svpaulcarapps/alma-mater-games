@@ -182,8 +182,6 @@ footer{border-color:#c5d9bd}
 <style>.glyph.illustrated.english-game-icon{background-image:url('../ingles-3-primaria/iconos-ingles.png');background-repeat:no-repeat}</style>
 <style>.quiz-picture{display:block;width:clamp(5.5rem,15vw,9rem);aspect-ratio:1;background:url('vocabulario.png') var(--col) var(--row)/400% 300% no-repeat;margin:.5rem 0}</style>
 <style>
-.hero::before{background:linear-gradient(90deg,#10233ef5 0%,#172c57df 36%,#172c5733 67%,#172c5718 100%),url('paris-portada.webp') 62% center/cover no-repeat,#10233e}
-@media(max-width:600px){.hero::before{background:linear-gradient(180deg,#10233ef5 0%,#172c57b8 45%,#172c5726 100%),url('paris-portada.webp') 62% center/cover no-repeat,#10233e}}
 </style>
 <style>.global-rank-link{font-family:inherit;font-weight:700;font-size:.88rem;line-height:normal;white-space:nowrap;letter-spacing:normal;color:inherit;border:0;border-radius:0;background:none;box-shadow:none;padding:0;text-decoration:none}.global-rank-link:hover{text-decoration:underline}.local-rank-trigger[hidden]{display:none!important}.global-rank-link:focus-visible{outline:3px solid #d58b18;outline-offset:2px}.ranking-embed body>header,.ranking-embed body>footer,.ranking-embed #rank-home,.ranking-embed .global-rank-link{display:none!important}.ranking-embed main{margin:0!important;padding:.35rem!important;max-width:none!important}.ranking-embed #ranking-page,.ranking-embed .ranking-page{margin:0!important}.ranking-embed .ranking-page>.eyebrow,.ranking-embed .ranking-page>h1,.ranking-embed #ranking-page>h1,.ranking-embed .ranking-page>p:not([id]),.ranking-embed #ranking-page>p:not([id]),.ranking-embed #rank-refresh,.ranking-embed #refresh-ranking,.ranking-embed #rank-home,.ranking-embed #ranking-home,.ranking-embed #ranking-page .rank-filters,.ranking-embed .rank-filters label:has(#rank-mode),.ranking-embed .rank-filters label:has(#rank-level){display:none!important}</style><script>if(window.parent!==window&&new URLSearchParams(location.search).get('rankingIntegrado')==='1')document.documentElement.classList.add('ranking-embed');</script><link rel="stylesheet" href="vocabulario-unidades.css?v=2">
 <style>
@@ -225,10 +223,15 @@ footer{border-color:#c5d9bd}
 #hero-video-dialog video{display:block;width:100%;max-height:73dvh;background:#000}
 </style>
 <style>.rank-person{display:flex;align-items:center;gap:12px;min-width:0}.rank-avatar{flex:none;width:40px;height:60px}.rank-avatar svg{display:block;width:100%;height:100%}</style><style>
-.hero-ground{position:relative;align-self:end;justify-self:center;width:min(100%,547.5px);isolation:isolate;translate:-3% clamp(4px,1vw,14px)}
-.hero-ground::before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse 8% 2.4% at 11% 96%,#110f1dcc,transparent 100%),radial-gradient(ellipse 17% 3% at 35% 96%,#110f1dd9,transparent 100%),radial-gradient(ellipse 17% 3% at 69% 96%,#110f1dd9,transparent 100%);z-index:-1}
-.hero-ground .hero-art{height:auto;max-height:none;transform:none;filter:none}
-@media(max-width:600px){.hero-ground{width:min(100%,330px);translate:0 6px}.hero::before{background-position:center,bottom right,center}}
+.hero{grid-template-columns:minmax(0,1fr);padding-right:56%;padding-bottom:clamp(22px,5vw,55px);background:#10233e}
+.hero::before{content:none}
+.hero-scene{position:absolute;inset:0 0 0 auto;width:67%;z-index:-1;mask-image:linear-gradient(90deg,transparent 0%,#000 29%)}
+.hero-scene .hero-art{width:100%;height:100%;max-height:none;object-fit:cover;object-position:center;filter:none;transform:none}
+@media(max-width:680px){
+ .hero{min-height:0;padding:24px 24px 0;gap:12px}
+ .hero-scene{position:relative;inset:auto;width:auto;margin-inline:-24px;z-index:auto;mask-image:linear-gradient(180deg,transparent 0%,#000 16%)}
+ .hero-scene .hero-art{height:auto;aspect-ratio:3/2}
+}
 </style>
 <style>
 .quiz-scene{display:block;width:min(100%,11rem);aspect-ratio:1;border:1px solid #d7bc94;border-radius:.9rem;background-size:300% 200%;background-position:var(--col) var(--row);margin:.65rem 0}
@@ -269,7 +272,7 @@ footer{border-color:#c5d9bd}
 </div>
 <div id="game-content">
 
-<div class="hero"><div><h1 lang="fr">Mission<br><em>français</em></h1><p>Aprende el vocabulario y las frases de cada tema de francés, en 5.º y 6.º de Primaria.</p><a class="cta" href="#curso">Elegir curso</a><button type="button" class="hero-video-trigger" aria-haspopup="dialog" aria-controls="hero-video-dialog"><span aria-hidden="true">▶</span> Ver vídeo</button></div><div class="hero-ground"><img class="hero-art" src="escena-paris-vulpi.webp" width="1050" height="700" alt="Dos niños con boina y Vulpi Jr. exploran París con un plano y un croissant." fetchpriority="high"></div></div>
+<div class="hero"><div><h1 lang="fr">Mission<br><em>français</em></h1><p>Aprende el vocabulario y las frases de cada tema de francés, en 5.º y 6.º de Primaria.</p><a class="cta" href="#curso">Elegir curso</a><button type="button" class="hero-video-trigger" aria-haspopup="dialog" aria-controls="hero-video-dialog"><span aria-hidden="true">▶</span> Ver vídeo</button></div><div class="hero-scene"><img class="hero-art" src="paseo-paris-alma-mater-v2.jpg" width="1440" height="960" alt="Dos niños con boina y Vulpi Jr. exploran París con un plano y un croissant." fetchpriority="high"></div></div>
 <section id="curso"><h2>Elige tu curso</h2><nav id="courses" aria-label="Cursos"></nav><p id="availability"></p></section>
 <section id="units" hidden><h2 id="course-title" tabindex="-1"></h2><nav id="unit-list" aria-label="Temas"></nav><p id="unit-status" role="status"></p></section>
 <section id="menu" hidden><h2 id="unit-title" tabindex="-1"></h2><p id="unit-description"></p><details id="vocabulario" class="vocabulary-section" hidden><summary>Vocabulario y pronunciación <span class="vocabulary-count" id="vocabulary-count"></span></summary><p>Toca una tarjeta para escuchar la palabra en inglés británico.</p><div id="vocabulary-cards"></div><p id="vocabulary-status" class="vocabulary-status" role="status"></p></details><details id="gramatica" class="vocabulary-section" hidden><summary>Gramática en ejemplos</summary><div id="grammar-cards" class="grammar-grid"></div></details><nav id="levels" aria-label="Dificultad"></nav><p id="level-help"></p><nav id="games" aria-label="Actividades"></nav></section>
