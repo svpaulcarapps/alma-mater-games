@@ -230,6 +230,11 @@ footer{border-color:#c5d9bd}
 .hero-ground .hero-art{height:auto;max-height:none;transform:none;filter:none}
 @media(max-width:600px){.hero-ground{width:min(100%,330px);translate:0 6px}.hero::before{background-position:center,bottom right,center}}
 </style>
+<style>
+.quiz-scene{display:block;width:min(100%,11rem);aspect-ratio:1;border:1px solid #d7bc94;border-radius:.9rem;background-size:300% 200%;background-position:var(--col) var(--row);margin:.65rem 0}
+.quiz-scene-pieces{background-image:url('fr-chez-moi-pieces.jpg')}
+.quiz-scene-positions{background-image:url('fr-chez-moi-positions.jpg')}
+</style>
 </head>
 <body>
 <header class="game-header"><a class="brand" href="./"><img src="escudo-frances.webp" alt="" width="66" height="66"><span lang="fr">Jeux de français<br><strong>Mission français</strong></span></a><nav aria-label="Menú principal">
@@ -272,7 +277,7 @@ footer{border-color:#c5d9bd}
 </div></main>
 <footer><strong lang="fr">Mission français</strong><span lang="fr">Écoute. Apprends. Joue.</span><span>Creador: Carlos Mercader Conesa</span></footer>
 <script src="juegos.js?v=3"></script>
-<script src="temas-cursos.js?v=1"></script>
+<script src="temas-cursos.js?v=2"></script>
 <script src="voz-francesa.js?v=1"></script>
 <script src="vocabulario-unidades.js?v=2"></script>
 <script src="word-tools.js?v=4"></script>
@@ -992,7 +997,15 @@ function render() {
   progress.append(document.createTextNode('Reto ' + (round + 1) + ' de ' + questions.length), meter, clock)
   exercise.append(progress)
   const [text, question, options, explanation, picture] = questions[round]
-  if (typeof picture === 'number') {
+  if (Array.isArray(picture)) {
+    const [sheet, cell] = picture
+    const visual = document.createElement('span')
+    visual.className = 'quiz-scene quiz-scene-' + sheet
+    visual.setAttribute('aria-hidden', 'true')
+    visual.style.setProperty('--col', (cell % 3) * 50 + '%')
+    visual.style.setProperty('--row', Math.floor(cell / 3) * 100 + '%')
+    exercise.append(visual)
+  } else if (typeof picture === 'number') {
     const visual = document.createElement('span')
     visual.className = 'quiz-picture'
     visual.setAttribute('aria-hidden', 'true')
