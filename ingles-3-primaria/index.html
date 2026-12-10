@@ -86,7 +86,7 @@ header .level-tag{display:inline-flex;align-items:center;justify-content:center;
 .coin-symbol{display:grid;place-items:center;width:1.4rem;height:1.4rem;border:1px solid #ac6e18;border-radius:50%;background:radial-gradient(circle at 35% 28%,#fff0a5,#edb440 65%,#c67c1c);color:#6c430d;box-shadow:inset 0 0 0 2px #ffd774;font-size:.77rem}
 .celebration{display:flex;align-items:center;gap:1rem;margin:1rem 0;padding:1rem;border:1px solid #e4c47c;border-radius:15px;background:#fff4d8}
 .celebration p{margin:.25rem 0}.completion-avatar{width:82px;flex:none;min-height:100px}
-.completion-avatar svg{display:block;width:100%;height:auto}
+.completion-avatar>svg{display:block;width:100%;height:auto}
 .completion-avatar .sprite-frame{visibility:hidden;animation:celebration-frame 1.6s steps(1,end) infinite}
 .completion-avatar .frame-1{animation-delay:.4s}.completion-avatar .frame-2{animation-delay:.8s}.completion-avatar .frame-3{animation-delay:1.2s}
 @keyframes celebration-frame{0%{visibility:visible}25%,100%{visibility:hidden}}
@@ -296,7 +296,7 @@ const oaoaBase = 'https://svpaulcarapps.github.io/aventuras-matematicas/'
 const oaoaAccountService = 'https://script.google.com/macros/s/AKfycbzmig6AICLgEwQEpHXZt1Mkgc3opXDwvyDG1hSLKZMzZMzZqyf4ALBCoiL9AyapN4YC/exec'
 let token = ''
 try { token = sessionStorage.getItem('oaoa-session') ?? '' } catch {}
-const avatarRenderer = () => import(oaoaBase + 'avatar.js?v=20261206-vulpi2')
+const avatarRenderer = () => import(oaoaBase + 'avatar.js?v=20261210-fotogramas')
 let playerAvatar
 async function loadPlayerAvatar() {
   if (!token) return {}
