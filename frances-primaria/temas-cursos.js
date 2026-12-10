@@ -195,20 +195,20 @@ courses[5] = [
     ],
     games: {
       'Dans quelle pièce ?': ['Reconoce las habitaciones de la casa.', [
-        ['Aquí se prepara la comida.', 'C’est…', 'la cuisine', ['le salon', 'le garage'], 'La cuisine: la cocina.', '🍳'],
-        ['Aquí duermes.', 'C’est…', 'la chambre', ['la salle de bains', 'le jardin'], 'La chambre: el dormitorio.', '🛏️'],
-        ['Aquí te duchas.', 'C’est…', 'la salle de bains', ['la cuisine', 'le salon'], 'La salle de bains: el baño.', '🛁'],
-        ['Aquí ves la tele en el sofá.', 'C’est…', 'le salon', ['la chambre', 'le garage'], 'Le salon: el salón.', '🛋️'],
-        ['Aquí hay flores y árboles.', 'C’est…', 'le jardin', ['le garage', 'la cuisine'], 'Le jardin: el jardín.', '🌷'],
-        ['Aquí se guarda el coche.', 'C’est…', 'le garage', ['le jardin', 'la chambre'], 'Le garage: el garaje.', '🚗']
+        ['Aquí se prepara la comida.', 'C’est…', 'la cuisine', ['le salon', 'le garage'], 'La cuisine: la cocina.', ['pieces', 0]],
+        ['Aquí duermes.', 'C’est…', 'la chambre', ['la salle de bains', 'le jardin'], 'La chambre: el dormitorio.', ['pieces', 1]],
+        ['Aquí te duchas.', 'C’est…', 'la salle de bains', ['la cuisine', 'le salon'], 'La salle de bains: el baño.', ['pieces', 2]],
+        ['Aquí ves la tele en el sofá.', 'C’est…', 'le salon', ['la chambre', 'le garage'], 'Le salon: el salón.', ['pieces', 3]],
+        ['Aquí hay flores y árboles.', 'C’est…', 'le jardin', ['le garage', 'la cuisine'], 'Le jardin: el jardín.', ['pieces', 4]],
+        ['Aquí se guarda el coche.', 'C’est…', 'le garage', ['le jardin', 'la chambre'], 'Le garage: el garaje.', ['pieces', 5]]
       ]],
       'Où est le chat ?': ['Usa las preposiciones de lugar.', [
-        ['El gato está debajo de la cama.', 'Le chat est…', 'sous le lit', ['sur le lit', 'dans le lit'], 'Sous: debajo de.', '🐱'],
-        ['El libro está encima de la mesa.', 'Le livre est…', 'sur la table', ['sous la table', 'derrière la table'], 'Sur: encima de.', '📘'],
-        ['La pelota está dentro de la caja.', 'Le ballon est…', 'dans la boîte', ['sur la boîte', 'devant la boîte'], 'Dans: dentro de.', '⚽'],
-        ['El perro está detrás de la puerta.', 'Le chien est…', 'derrière la porte', ['devant la porte', 'sur la porte'], 'Derrière: detrás de.', '🐶'],
-        ['La silla está al lado de la mesa.', 'La chaise est…', 'à côté de la table', ['sous la table', 'dans la table'], 'À côté de: al lado de.', '🪑'],
-        ['La bici está delante de la casa.', 'Le vélo est…', 'devant la maison', ['derrière la maison', 'dans la maison'], 'Devant: delante de.', '🚲']
+        ['El gato está debajo de la cama.', 'Le chat est…', 'sous le lit', ['sur le lit', 'dans le lit'], 'Sous: debajo de.', ['positions', 0]],
+        ['El libro está encima de la mesa.', 'Le livre est…', 'sur la table', ['sous la table', 'derrière la table'], 'Sur: encima de.', ['positions', 1]],
+        ['La pelota está dentro de la caja.', 'Le ballon est…', 'dans la boîte', ['sur la boîte', 'devant la boîte'], 'Dans: dentro de.', ['positions', 2]],
+        ['El perro está detrás de la puerta.', 'Le chien est…', 'derrière la porte', ['devant la porte', 'sur la porte'], 'Derrière: detrás de.', ['positions', 3]],
+        ['La silla está al lado de la mesa.', 'La chaise est…', 'à côté de la table', ['sous la table', 'dans la table'], 'À côté de: al lado de.', ['positions', 4]],
+        ['La bici está delante de la casa.', 'Le vélo est…', 'devant la maison', ['derrière la maison', 'dans la maison'], 'Devant: delante de.', ['positions', 5]]
       ]],
       'Il y a…': ['Di lo que hay y lo que no hay.', [
         ['Quieres decir «Hay una cama».', 'Elige la frase.', 'Il y a un lit.', ['Il est un lit.', 'Il a un lit.'], 'Hay: il y a.', '🛏️'],
