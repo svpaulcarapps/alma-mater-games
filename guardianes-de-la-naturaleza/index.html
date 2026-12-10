@@ -770,6 +770,24 @@ function selectUnit(unit, course, unitIndex) {
     addIcon(item, 4)
     nav.append(item)
   }
+  if (!dedicatedPage && course === 4 && unitIndex === 5) {
+    const item = document.createElement('a')
+    item.href = 'estacion-brujula.html'
+    item.className = 'nature-practice-link'
+    const [bg, edge] = palette[4 % palette.length]
+    item.style.setProperty('--game-bg', bg)
+    item.style.setProperty('--game-edge', edge)
+    const copy = document.createElement('span')
+    copy.className = 'game-card-copy'
+    const title = document.createElement('strong')
+    const detail = document.createElement('small')
+    title.textContent = 'Estación Brújula'
+    detail.textContent = 'Pon a prueba los imanes y la brújula. Puntos de práctica.'
+    copy.append(title, detail)
+    item.append(copy)
+    addIcon(item, 4)
+    nav.append(item)
+  }
   if (Object.keys(activities).some(name => Object.hasOwn(progressRoutes, name) && activities[name].length)) {
     const random = button('Actividad al azar', () => {
       const name = pickRandomActivity(activities, active)
@@ -1040,7 +1058,7 @@ function openActivityPage(unit, course, unitIndex, name, random = false) {
 }
 if (requestedGame && requestedUnit?.activities && Object.hasOwn(requestedUnit.activities, requestedGame)) {
   openActivityPage(requestedUnit, requestedCourse, requestedUnitIndex, requestedGame)
-} else if (!requestedGame && ((requestedCourse === 3 && requestedUnitIndex >= 0 && requestedUnitIndex < 2) || (requestedCourse === 4 && requestedUnitIndex === 2))) {
+} else if (!requestedGame && ((requestedCourse === 3 && requestedUnitIndex >= 0 && requestedUnitIndex < 2) || (requestedCourse === 4 && [2, 5].includes(requestedUnitIndex)))) {
   byId('courses').children[requestedCourse - 1]?.click()
   byId('unit-list').children[requestedUnitIndex]?.click()
 }

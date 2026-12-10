@@ -769,6 +769,9 @@ function selectUnit(unit, course, unitIndex) {
   byId('level-help').textContent = levelHelp[level]
   nav.replaceChildren()
   appendTermPractice(unit)
+  if (!dedicatedPage && course === 3 && unitIndex === 2) {
+    appendTermPractice({termPractice:{href:'pistas-para-visitantes.html',game:'Pistas para visitantes'}})
+  }
   for (const name of Object.keys(activities)) {
     const item = dedicatedPage ? button(name, () => startGame(name)) : document.createElement('a')
     if (!dedicatedPage) {
@@ -999,7 +1002,7 @@ function openActivityPage(unit, course, unitIndex, name, random = false) {
 if (requestedGame && requestedUnit?.activities && Object.hasOwn(requestedUnit.activities, requestedGame)) {
   openActivityPage(requestedUnit, requestedCourse, requestedUnitIndex, requestedGame)
 }
-if (!requestedGame && !params.has('panel') && !params.has('cuenta') && requestedUnit?.termPractice) {
+if (!requestedGame && !params.has('panel') && !params.has('cuenta') && (requestedUnit?.termPractice || (requestedCourse === 3 && requestedUnitIndex === 2 && requestedUnit?.activities))) {
   byId('courses').children[requestedCourse - 1]?.click()
   byId('unit-list').children[requestedUnitIndex]?.click()
 }

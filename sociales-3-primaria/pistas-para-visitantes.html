@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="color-scheme" content="light">
+<title>¡No te lo pierdas! · Pistas para visitantes</title>
+<style>
+:root{--ink:#132a39;--muted:#415b68;--paper:#fffdf5;--panel:#fff;--line:#cbd8d4;--pine:#095a4a;--blue:#126482;--warm:#f6cb70;--light:#effbf4;--bad:#9c312b;--good:#075641;font:100%/1.53 system-ui,-apple-system,sans-serif}
+*,*::before,*::after{box-sizing:border-box}body{margin:0;color:var(--ink);background:#e8f4eb}main{max-width:70rem;margin:auto;padding:clamp(.65rem,3vw,2rem)}h1,h2,h3,p{margin:0 0 .7rem}h1{font-size:clamp(2rem,4.7vw,3.8rem);line-height:1.04;letter-spacing:-.045em}h2{font-size:clamp(1.42rem,3vw,2.1rem);line-height:1.15}h3{font-size:1.11rem}.eyebrow{font-size:.84rem;font-weight:800;letter-spacing:.13em;text-transform:uppercase}.hero{position:relative;display:grid;grid-template-columns:1.04fr 1fr;overflow:hidden;background:#103e42;color:#fff4d8;border-radius:1.35rem;box-shadow:0 .45rem 0 #b0c9bf}.intro{padding:clamp(1rem,3vw,2.3rem);display:grid;align-content:center}.hero p:last-child{margin-bottom:0}.hero .eyebrow{color:#aff0d1}.hero svg{display:block;width:100%;height:100%;min-height:12rem;object-fit:cover}.panel{margin-top:1.3rem;border:1px solid var(--line);border-radius:1.1rem;background:var(--panel);padding:clamp(.8rem,2.4vw,1.4rem);box-shadow:0 .3rem .6rem #39564812}.atlas summary{font-weight:800;cursor:pointer;color:var(--pine);padding:.25rem;min-height:2.75rem;align-content:center}.atlas h2{margin-top:.65rem}.atlas .tip{color:var(--muted)}.columns,.choices{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.65rem}.explain{border:1px solid var(--line);background:#f8fcf8;border-radius:.85rem;padding:.7rem}.explain svg{display:block;width:100%;height:5.7rem;margin:0 auto .32rem}.explain p{margin:0;font-size:.95rem}.worked{background:#fff3ce;padding:1rem;margin-top:.85rem;border-radius:.8rem;border-left:.38rem solid #b67522}.worked ol{padding-left:1.35rem;margin:0}.worked li+li{margin-top:.25rem}.dashboard{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:.45rem;margin-bottom:.6rem}.tags{padding:0;display:flex;flex-wrap:wrap;gap:.35rem;list-style:none;margin:0}.tag{border-radius:1rem;padding:.27rem .66rem;background:#edf1ee;color:#284a51;font-size:.84rem;font-weight:750}.tag[aria-current=step]{background:var(--pine);color:white}.tag.done{background:#dff5e7;color:#19563c}.score{font-weight:780}.meter{margin:.5rem 0 .85rem;height:.62rem;border-radius:1rem;background:#e6eeea;overflow:hidden}.meter span{display:block;height:100%;background:#16785a}.game-head{margin-bottom:.55rem;color:var(--pine)}.game-prompt{font-size:1.07rem;max-width:58ch}.map{margin:.15rem 0 .75rem;position:relative;border-radius:.7rem;overflow:hidden;background:#d3edf0}.map svg{width:100%;display:block;max-height:14rem}.map small{display:block;padding:.36rem .65rem;background:#def1f1;font-weight:700;color:#284a51}.map .marker{display:none}.map .marker.active{display:block}.map .marker text{font:800 21px system-ui;paint-order:stroke;stroke:#fff9de;stroke-width:6px;stroke-linejoin:round;fill:#162f32}.quiz-scene{border:1px solid #dfe9e5;background:#f0f8f6;padding:.5rem .65rem;border-radius:.8rem;margin:.5rem 0 .65rem;display:grid;grid-template-columns:minmax(5rem,9rem) 1fr;align-items:center;gap:.5rem}.quiz-scene svg{width:100%;height:4.7rem}.quiz-scene p{margin:0;color:#294c55;font-weight:650}.controls{display:flex;flex-wrap:wrap;align-items:center;gap:.55rem;margin-top:.68rem}button{font:inherit;font-weight:780;color:var(--ink);background:#fff;border-radius:.68rem;border:2px solid #8fadac;padding:.62rem .85rem;min-height:2.8rem;cursor:pointer}button:not(:disabled):hover{background:#e8f4ec;border-color:#207558}.choice{text-align:left;overflow-wrap:anywhere;line-height:1.35}.choice[aria-pressed=true]{background:#d9f3e7;border-color:var(--pine);box-shadow:inset 0 0 0 1px var(--pine)}.choice:disabled{opacity:1}.choice.good{background:#d2f3df;border-color:#137b4f}.primary{background:var(--pine);color:#fff;border-color:var(--pine)}button.primary:not(:disabled):hover{background:#064a3b;color:white}.secondary{border-color:#a9c2c3}.feedback{min-height:1.65rem;font-weight:750;padding:.15rem 0;margin:.65rem 0 0}.feedback.error{color:var(--bad)}.feedback.ok{color:var(--good)}.results{padding:.1rem 0}.result-detail{padding:0 0 0 1.4rem;margin-bottom:1.1rem}footer{margin-top:1.1rem;color:#35515a;font-size:.85rem}footer p{margin:.22rem 0}:where(summary,button,a):focus-visible,[tabindex="-1"]:focus-visible{outline:3px solid #004ca1;outline-offset:3px}[hidden]{display:none!important}.sr{position:absolute;width:1px;height:1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}.skip{position:absolute;top:.2rem;left:.8rem;padding:.5rem;background:white;z-index:5;transform:translateY(-200%)}.skip:focus{transform:none}
+@media(max-width:40rem){.hero{grid-template-columns:1fr}.hero svg{min-height:0;max-height:11rem}.intro{padding:1.1rem}.columns,.choices{grid-template-columns:1fr}.explain{display:grid;grid-template-columns:5rem 1fr;align-items:center;column-gap:.6rem}.explain svg{height:3.6rem;grid-row:span 2;margin:0}.explain h3{margin:0}.choices{gap:.43rem}.tag{font-size:.76rem}.quiz-scene{grid-template-columns:4.6rem 1fr}.quiz-scene svg{height:3.5rem}}
+
+.not-rendered{display:none}.not-rendered+p{grid-column:1/-1}.cover{width:100%;height:100%;max-height:17rem;object-fit:cover}.stops button{display:grid;place-items:center;gap:.22rem;text-align:center;min-height:8rem;border:1px solid var(--line);margin:0}.stops{margin:.75rem 0}.stops svg,.tree svg{width:100%;height:3rem}.stops small{font-weight:500}.tree{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.5rem;text-align:center}.tree>div{display:grid;align-content:space-between;font-size:.94rem}.diagram{margin-top:.8rem}#level{font:inherit;min-height:2.75rem;margin:.5rem;border:1px solid var(--line);border-radius:.5rem;color:var(--ink);background:#fff;padding:.25rem .55rem}#print-theory{display:none}
+@media(max-width:40rem){.cover{max-height:9rem}.stops button{grid-template-columns:4rem 1fr;min-height:4rem;text-align:left;justify-items:start;padding:.55rem .7rem}.stops svg{grid-row:span 2}.tree>div{font-size:.77rem;overflow-wrap:anywhere}}
+@page{size:A4;margin:13mm}
+@media print{body{background:white;color:#101514}body>main,body>.skip{display:none!important}#print-theory{display:block;color:#101514;font:11pt/1.26 system-ui,sans-serif}#print-theory h1{font-size:26pt}#print-theory h2{font-size:16pt}#print-theory .columns{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7pt}#print-theory .explain{display:block;padding:7pt;border:1px solid #87938c;background:white}#print-theory .explain svg{width:100%;height:35pt}#print-theory .worked{break-inside:avoid;padding:7pt;background:white;border:1px solid #87938c}#print-theory svg{height:30pt}#print-theory footer{margin:.6rem 0 0;text-align:left}}
+</style></head>
+<body><a class="skip" href="#selector-title">Saltar a las paradas</a>
+<svg width="0" height="0" aria-hidden="true" focusable="false" style="position:absolute">
+<defs>
+<symbol id="mount" viewBox="0 0 160 100"><path d="M2 91 45 21 67 55 96 10 151 91Z" fill="#6ba07c" stroke="#1b5b51" stroke-width="4"/><path d="m81 36 15-26 16 24-13-5-7 9Z" fill="#f3f8e6"/><path d="M2 91c26-20 45-23 74-11 38 15 38 10 80-4v24H2Z" fill="#82c5ab"/><path d="M17 85h38m60 3h31" stroke="#d3f0d7" stroke-width="4" stroke-linecap="round"/><path d="M27 67v19m-11-18 11-27 11 27Z" fill="#13785c" stroke="#17584b" stroke-width="3"/></symbol>
+<symbol id="stone" viewBox="0 0 160 100"><path d="M15 88h130M25 35h110l-15-13H38Z" fill="#ffc876" stroke="#714b36" stroke-width="4" stroke-linejoin="round"/><path d="M29 88V36h101v52" fill="#edb681" stroke="#714b36" stroke-width="4"/><path d="M44 76V58a12 12 0 0 1 24 0v18m18 0V58a12 12 0 0 1 24 0v18" fill="#7d584d" stroke="#714b36" stroke-width="4"/><path d="M28 75h16m24 0h18m24 0h19M28 44h102" stroke="#b57e57" stroke-width="3"/><path d="M136 89h18M128 94h26" stroke="#827661" stroke-width="3" stroke-linecap="round"/></symbol>
+<symbol id="bus" viewBox="0 0 160 100"><path d="M15 79V37a11 11 0 0 1 12-11h86a10 10 0 0 1 8 4l21 24v25Z" fill="#efb34d" stroke="#244954" stroke-width="4"/><path d="M24 37h30v22H24zm37 0h30v22H61zm37 0h15l19 22H98Z" fill="#cfeeee" stroke="#244954" stroke-width="3"/><path d="M23 67h12m94 0h11" stroke="#fff4b7" stroke-width="5"/><circle cx="45" cy="79" r="11" fill="#2c4151"/><circle cx="115" cy="79" r="11" fill="#2c4151"/><circle cx="45" cy="79" r="4" fill="#ccd6d0"/><circle cx="115" cy="79" r="4" fill="#ccd6d0"/></symbol>
+<symbol id="music" viewBox="0 0 160 100"><path d="M37 78V31l45-11v45M82 34l-45 11m78 29V38l27 10" stroke="#154d58" stroke-width="6" stroke-linecap="round" fill="none"/><ellipse cx="27" cy="79" rx="14" ry="9" fill="#c65946"/><ellipse cx="72" cy="68" rx="14" ry="9" fill="#c65946"/><ellipse cx="106" cy="78" rx="14" ry="9" fill="#d49444"/><path d="M111 19l9-10m4 20 14-9M20 45 8 38" stroke="#2b8781" stroke-width="4" stroke-linecap="round"/></symbol>
+<symbol id="shop" viewBox="0 0 160 100"><path d="M34 88V39h91v49Z" fill="#f3d09a" stroke="#744d42" stroke-width="4"/><path d="M28 42 39 15h81l11 27c-7 11-16 12-24 0-8 12-17 12-26 0-8 12-17 12-25 0-9 12-19 12-28 0Z" fill="#d75f57" stroke="#744d42" stroke-width="4"/><path d="M49 73V56h31v17Zm46 15V56h17v32Z" fill="#8fc8c9" stroke="#315354" stroke-width="3"/><path d="M57 18 51 39m28-21v21m22-21 6 21" stroke="#fff4d8" stroke-width="5"/></symbol>
+
+</defs></svg>
+<main>
+<header class="hero"><div class="intro"><p><a id="back-to-unit" href="./?curso=3&amp;unidad=3#curso" style="color:inherit">← Volver a la unidad 3</a></p><p class="eyebrow">Sociales · 3.º de Primaria · Unidad 3</p><h1>¡No te lo pierdas!</h1><p><strong>Pistas para visitantes</strong></p><p>La oficina de turismo abre en Puerto Alazán. Escoge una parada: orienta a los visitantes, descubre el patrimonio o ayuda a conservarlo.</p></div>
+<img class="cover" src="pistas-plaza.webp" alt="Ilustración de la plaza, procedente de la portada original de Sociales."></header>
+<section class="panel" id="selector" aria-labelledby="selector-title">
+<h2 id="selector-title" tabindex="-1">¿Dónde quieres empezar?</h2>
+<p>Elige la dificultad y luego una parada. Puedes hacerlas en cualquier orden.</p>
+<label for="level"><strong>Dificultad</strong></label>
+<select id="level" aria-describedby="level-help"><option value="0">Empiezo</option><option value="1">Avanzo</option><option value="2">Reto</option><option value="3">Experto</option></select>
+<p id="level-help"></p>
+<div class="columns stops">
+<button class="secondary" data-station="0" type="button"><svg aria-hidden="true" viewBox="0 0 160 100"><use href="#bus"/></svg><strong>Servicios</strong><small>¿Quién puede ayudar?</small></button>
+<button class="secondary" data-station="1" type="button"><svg aria-hidden="true" viewBox="0 0 160 100"><use href="#stone"/></svg><strong>Patrimonio</strong><small>¿Qué merece conservarse?</small></button>
+<button class="secondary" data-station="2" type="button"><svg aria-hidden="true" viewBox="0 0 160 100"><use href="#mount"/></svg><strong>Cuidados</strong><small>¿Cómo protegemos el lugar?</small></button>
+</div><button id="open-theory" class="secondary" type="button">Ver la teoría</button>
+</section>
+<details class="panel atlas" id="atlas"><summary>📖 Abrir o cerrar la guía ilustrada</summary>
+<h2>Servicios, patrimonio y cuidados</h2><p class="tip">Puedes consultar la guía antes y durante toda la partida.</p><button id="print" class="secondary" type="button">Imprimir solo la teoría</button><div id="theory">
+<div class="columns">
+<section class="explain"><svg viewBox="0 0 160 100" aria-hidden="true"><use href="#bus"/></svg><h3>Servicios</h3><p>El sector terciario presta servicios. Por ejemplo, un autobús lleva personas. Un servicio es <strong>público</strong> si lo organiza una administración y <strong>privado</strong> si lo organiza una persona o empresa privada.</p></section>
+<section class="explain"><svg viewBox="0 0 160 100" aria-hidden="true"><use href="#mount"/></svg><h3>Patrimonio natural</h3><p>Son lugares o elementos valiosos de la naturaleza. Para cuidar una laguna, obsérvala desde el sendero y deja allí lo que encuentres.</p></section>
+<section class="explain"><svg viewBox="0 0 160 100" aria-hidden="true"><use href="#stone"/></svg><h3>Patrimonio cultural</h3><p>Incluye lugares, objetos y tradiciones que una comunidad conserva. Un puente antiguo es <strong>material</strong>. Una canción tradicional es <strong>inmaterial</strong>: se transmite al aprenderla y cantarla.</p></section>
+</div>
+<aside class="worked"><h3>Ejemplo resuelto · Una visita doble</h3><ol><li>Una familia quiere ver el puente antiguo y necesita llegar sin coche.</li><li>El <strong>puente</strong> es patrimonio cultural: lo construyeron personas y se conserva por su valor histórico.</li><li>El <strong>autobús</strong> presta un servicio de transporte. La misma visita incluye patrimonio y un servicio, pero no son lo mismo.</li></ol></aside>
+<div class="worked diagram"><h3>El patrimonio, de un vistazo</h3><div class="tree">
+<div><strong>Natural</strong><svg viewBox="0 0 160 100" aria-hidden="true"><use href="#mount"/></svg>Laguna</div>
+<div><strong>Cultural material</strong><svg viewBox="0 0 160 100" aria-hidden="true"><use href="#stone"/></svg>Arco antiguo</div>
+<div><strong>Cultural inmaterial</strong><svg viewBox="0 0 160 100" aria-hidden="true"><use href="#music"/></svg>Canción tradicional</div>
+</div></div></div></details>
+<section class="panel" id="misión" hidden aria-labelledby="missionTitle">
+<div class="dashboard"><span class="tag" id="station-label"></span><span class="score" id="score">Puntos de práctica: 0</span></div>
+<div class="meter" id="meter" role="progressbar" aria-label="Retos resueltos" aria-valuemin="0" aria-valuemax="12" aria-valuenow="0"><span style="width:0"></span></div>
+<div id="active">
+<h2 class="game-head" id="missionTitle" tabindex="-1">Tu turno en la oficina</h2>
+<p class="game-prompt" id="prompt">Lee cada petición, elige una respuesta y comprueba. Si aciertas a la primera, sumas 10 puntos de práctica. Si fallas, lee la pista y prueba otra vez.</p>
+<div class="map" id="map" hidden><svg viewBox="0 0 620 215" role="img" aria-labelledby="mapTitle" preserveAspectRatio="xMidYMid meet"><title id="mapTitle">Mapa ilustrado de Puerto Alazán</title>
+<rect width="620" height="215" fill="#a2d8d2"/><path d="M0 87c58 20 100 19 120-6 31-37 75-51 136-46 105 13 145-17 205-17 62 0 122 22 159 56v141H0Z" fill="#e9e9ab"/><path d="M18 98c70 21 100 2 126-23 45-43 108-25 131-25M412 75c85-23 147-21 208 22" fill="none" stroke="#fbf4cb" stroke-width="6"/><path d="M8 175c123-56 162 2 280-45 91-36 200-4 332 37" stroke="#bd9165" stroke-width="9" fill="none"/><path d="M8 175c123-56 162 2 280-45 91-36 200-4 332 37" stroke="#fee9ae" stroke-width="2" fill="none" stroke-dasharray="6 6"/><path d="M415 213c7-21 127-47 205-37v39Z" fill="#69b7a0"/><path d="M455 202h71m25 1h49" stroke="#cbefca" stroke-width="3" stroke-linecap="round"/>
+<use href="#bus" x="73" y="89" width="96" height="60"/><use href="#stone" x="260" y="49" width="112" height="70"/><use href="#mount" x="470" y="74" width="128" height="80"/>
+<g class="marker" id="marker-service"><circle cx="120" cy="117" r="43" fill="none" stroke="#21667f" stroke-width="5" stroke-dasharray="6 6"/><text x="120" y="181" text-anchor="middle">Zona de servicios</text></g>
+<g class="marker" id="marker-culture"><circle cx="315" cy="79" r="45" fill="none" stroke="#8b4940" stroke-width="5" stroke-dasharray="6 6"/><text x="312" y="157" text-anchor="middle">Casco antiguo</text></g>
+<g class="marker" id="marker-nature"><circle cx="533" cy="109" r="52" fill="none" stroke="#11694e" stroke-width="5" stroke-dasharray="6 6"/><text x="526" y="178" text-anchor="middle">Reserva natural</text></g></svg><small id="mapCaption"></small></div>
+<div class="quiz-scene" id="scene" hidden><svg viewBox="0 0 160 100" aria-hidden="true"><use id="sceneIcon" href="#bus"/></svg><p id="quote"></p></div>
+<div class="choices" id="choices" role="group" aria-label="Respuestas" hidden></div>
+<p class="feedback" id="feedback" role="status" aria-live="polite"></p>
+<div class="controls"><button type="button" class="primary" id="check" hidden>Comprobar respuesta</button><button type="button" class="primary" id="next" hidden>Siguiente reto</button><button type="button" class="secondary" id="help">Consultar la guía</button><button type="button" class="secondary" id="return">Volver a las paradas</button></div>
+</div>
+<div class="results" id="results" hidden><h2 tabindex="-1" id="resultsTitle">¡Oficina atendida!</h2><p id="summary"></p><ul class="result-detail" id="review"></ul><button type="button" class="primary" id="again">Repetir esta parada</button> <button type="button" class="secondary" id="return-result">Elegir otra parada</button></div></section>
+<footer><p>Actividad original de práctica · Sin inicio de sesión, sin monedas y sin puntos en el ranking oficial.</p><p>Referencia curricular: Ciencias Sociales 3, Edelvives, unidad 3. Puerto Alazán y sus visitantes son ficticios.</p></footer>
+</main>
+<article id="print-theory"><header><p>Sociales · 3.º de Primaria · Unidad 3</p><h1>¡No te lo pierdas!</h1><h2>Servicios, patrimonio y cuidados</h2></header><div id="print-body"></div><footer>Ficha original · Referencia: Ciencias Sociales 3, Edelvives, unidad 3.</footer></article>
+<script>
+'use strict';
+const cards=[
+ {stage:0,zone:'service', art:'bus', icon:'🚏', title:'El autobús a la exposición', quote:'«No tenemos coche. ¿Cómo llegamos a la exposición?»', ask:'¿Qué servicio necesita esta familia?', options:['Biblioteca','Transporte público','Comercio'],key:1,hint:'Busca quién lleva personas de un lugar a otro.',ok:'El autobús presta un servicio de transporte. La biblioteca y una tienda ofrecen servicios distintos.'},
+ {stage:0,zone:'service', art:'stone',icon:'ℹ️',title:'Un primer día en el pueblo',quote:'«Acabamos de llegar. ¿Dónde nos explican qué podemos visitar?»',ask:'¿Qué servicio puede ayudarles a planear su visita?',options:['Oficina de turismo','Taller de reparaciones','Oficina de correos'],key:0,hint:'Estas personas necesitan información sobre las visitas, no enviar ni arreglar nada.',ok:'La oficina de turismo informa sobre lugares, horarios y visitas.'},
+ {stage:0,zone:'service',art:'shop',icon:'🛒',title:'La tienda del puerto',quote:'«Busco dónde comprar agua para la excursión».',ask:'¿Qué servicio describe esta necesidad?',options:['Transporte','Información turística','Comercio'],key:2,hint:'Fíjate en el verbo «comprar».',ok:'Una tienda presta un servicio de comercio: permite comprar productos.'},
+ {stage:0,zone:'service',art:'bus',icon:'🚍',title:'¿Quién organiza la línea?',quote:'«El Ayuntamiento organiza y presta directamente el servicio de autobús municipal».',ask:'En este caso, ¿qué clase de servicio es?',options:['Servicio público','Servicio privado','Patrimonio cultural'],key:0,hint:'Mira quién lo organiza: el Ayuntamiento es una administración pública.',ok:'Es un servicio público porque lo organiza una administración. No se clasifica por el precio del billete.'},
+ {stage:1,zone:'nature',art:'mount',icon:'🌿',title:'La laguna de las garzas',quote:'«Es una laguna natural. Aquí encuentran refugio muchas aves».',ask:'¿Qué tipo de patrimonio es la laguna?',options:['Patrimonio cultural','Patrimonio natural','Servicio de turismo'],key:1,hint:'La laguna se formó en la naturaleza. La oficina puede informar sobre ella, pero es algo distinto.',ok:'La laguna tiene valor por el lugar y los seres vivos que alberga: es patrimonio natural.'},
+ {stage:1,zone:'culture',art:'stone',icon:'🏛️',title:'El viejo arco de piedra',quote:'«El arco se construyó hace siglos y el pueblo lo conserva».',ask:'¿Por qué se clasifica como patrimonio cultural?',options:['Porque las piedras proceden de la naturaleza.','Porque informa a los turistas.','Porque lo hicieron personas y nos cuenta parte de la historia del lugar.'],key:2,hint:'Piensa en quién construyó el arco y en lo que podemos aprender de él.',ok:'El arco es una construcción antigua que ayuda a conocer la historia de la localidad.'},
+ {stage:1,zone:'culture',art:'music',icon:'🎶',title:'Las canciones de la fiesta',quote:'«Cada año cantamos canciones que nos enseñaron nuestros abuelos».',ask:'¿Qué tipo de patrimonio cultural son estas canciones tradicionales?',options:['Inmaterial','Material','Son patrimonio natural'],key:0,hint:'No todo el patrimonio cultural es un objeto. Piensa en lo que se transmite al aprender a cantarlas.',ok:'Son patrimonio cultural inmaterial. Una partitura es un objeto; la tradición de cantarlas se transmite de generación en generación.'},
+ {stage:1,zone:'culture',art:'stone',icon:'🏺',title:'La vasija del museo',quote:'«El museo conserva una vasija antigua hecha en nuestro pueblo».',ask:'¿Qué tipo de patrimonio cultural es la vasija?',options:['Inmaterial','Material','Es patrimonio natural'],key:1,hint:'Fíjate en qué conserva el museo: se trata de un objeto antiguo.',ok:'La vasija es patrimonio cultural material. Nos ayuda a conocer cómo se trabajaba y vivía en el pasado.'},
+ {stage:2,zone:'nature',art:'mount',icon:'🥾',title:'Una foto en la reserva',quote:'«Queremos acercarnos a las aves para verlas mejor».',ask:'¿Qué consejo cuida mejor el lugar y a los animales?',options:['Salir del sendero para acercarse.','Observar desde el sendero sin molestar y usar prismáticos.','Darles pan para que se acerquen.'],key:1,hint:'Una buena visita deja a los animales tranquilos, en su propio espacio.',ok:'Desde el sendero y con prismáticos podéis mirar sin alterar el refugio de las aves.'},
+ {stage:2,zone:'culture',art:'stone',icon:'🪨',title:'Un recuerdo del arco',quote:'«Queremos llevarnos un recuerdo de nuestro paseo».',ask:'¿Qué opción disfrutaría también la siguiente familia?',options:['Escribir nuestro nombre en la piedra.','Llevarnos un trozo de piedra.','Hacer un dibujo o una foto sin dañar nada.'],key:2,hint:'Elige algo que no cambie lo que encontrarán los demás.',ok:'Un dibujo o una foto son recuerdos que no alteran el monumento.'},
+ {stage:2,zone:'nature',art:'mount',icon:'🎒',title:'Merienda con vistas',quote:'«Hemos terminado la merienda, pero no hay una papelera aquí».',ask:'¿Qué podemos hacer con los envoltorios?',options:['Guardarlos y tirarlos en el contenedor adecuado al volver.','Dejarlos detrás de una roca.','Enterrarlos cerca del sendero.'],key:0,hint:'Aunque dejes de ver los envoltorios, seguirán en el entorno si no te los llevas.',ok:'Llevar los residuos al contenedor mantiene limpio el espacio para todos.'},
+ {stage:2,zone:'culture',art:'music',icon:'🎙️',title:'Que no se pierda la canción',quote:'«Solo unas pocas personas recuerdan la letra de la canción de la fiesta».',ask:'¿Qué podría ayudar a conservar esta tradición?',options:['Guardar una piedra del arco de recuerdo.','Pedir a quienes la conocen que la enseñen, con su permiso.','Salir del sendero para buscar la letra.'],key:1,hint:'Piensa en una acción que permita pasar la tradición a otras personas.',ok:'Aprender la canción de quienes la recuerdan permite seguir cantándola y transmitirla a otras generaciones.'}
+];
+const zones={service:'Zona de servicios',culture:'Casco antiguo',nature:'Reserva natural'};
+const $=id=>document.getElementById(id);
+const heads=['Servicios','Patrimonio','Cuidados'];
+const levelNames=['Empiezo','Avanzo','Reto','Experto'];
+const levelHelp=['Tres retos con dibujo, dos respuestas y una pista.','Cuatro retos con dibujo, tres respuestas y una pista.','Cuatro retos a partir de las palabras del visitante, sin pistas.','Cuatro casos: da una respuesta y señala qué dato la justifica.'];
+const reasons=[
+ ['Necesitan llegar a otro lugar.','Quieren leer un libro.','Buscan comprar un producto.'],
+ ['Quieren saber qué lugares se pueden visitar.','Se les ha roto algo.','Necesitan enviar un paquete.'],
+ ['Necesitan comprar agua.','Buscan que alguien les lleve.','Quieren un horario de visitas.'],
+ ['Lo presta el Ayuntamiento.','El billete podría costar dinero.','El autobús es un objeto que se puede tocar.'],
+ ['Se formó en la naturaleza y alberga aves.','Se construyó para informar a turistas.','La heredaron como canción.'],
+ ['Lo construyeron personas y se conserva por su historia.','Es un paso sin valor histórico.','Está hecho de piedras, así que no lo construyó nadie.'],
+ ['Se aprende de otras personas y se transmite al cantarla.','Se puede guardar en una vitrina como se guarda una vasija.','Las aves la cantan en la laguna.'],
+ ['Es un objeto antiguo hecho por personas.','Solo se conserva al cantar.','Se formó sin intervención humana.'],
+ ['Pueden mirar sin entrar en el refugio de las aves.','Para verlas mejor hay que alimentarlas.','Salir del sendero no altera la reserva.'],
+ ['La foto o el dibujo no cambian el monumento.','Escribir en la piedra ayuda a conservarla.','Cada visitante necesita llevarse un trozo.'],
+ ['Si los llevan de vuelta, no quedan residuos en la reserva.','Al esconderlos, los residuos dejan de existir.','Los envoltorios alimentan a las aves.'],
+ ['Al enseñarla, más personas podrán seguir cantándola.','La piedra conserva por sí sola la letra.','La canción depende de salir del sendero.']
+];
+let station=0,level=0,deck=[],index=0,selected=null,tries=0,score=0,done=false,phase=0;
+function say(msg,type=''){const e=$('feedback');e.className='feedback '+type;e.textContent=msg;}
+function updateProgress(n){
+ $('score').textContent='Puntos de práctica: '+score;
+ $('meter').setAttribute('aria-valuemax',String(deck.length));
+ $('meter').setAttribute('aria-valuenow',String(n));
+ $('meter').firstElementChild.style.width=(100*n/deck.length)+'%';
+ $('meter').setAttribute('aria-valuetext',n+' de '+deck.length+' retos resueltos');
+}
+function choices(items){
+ selected=null;const area=$('choices');area.hidden=false;area.replaceChildren();
+ for(const [value,correct] of items){
+  const button=document.createElement('button');button.type='button';button.className='choice';button.textContent=value;
+  button.setAttribute('aria-pressed','false');
+  button.addEventListener('click',()=>{selected={button,correct};for(const el of area.children)el.setAttribute('aria-pressed',String(el===button));});
+  area.append(button);
+ }
+}
+function render(){
+ const c=deck[index];tries=0;done=false;phase=0;
+ $('missionTitle').textContent=(index+1)+' de '+deck.length+' · '+c.title;
+ $('prompt').textContent=c.ask;
+ $('map').hidden=level!==0;
+ $('mapCaption').textContent=heads[c.stage]+' · '+zones[c.zone];
+ $('mapTitle').textContent='Mapa de Puerto Alazán. Lugar destacado: '+zones[c.zone]+'.';
+ for(const key of Object.keys(zones))$('marker-'+key).classList.toggle('active',c.zone===key);
+ $('sceneIcon').setAttribute('href','#'+c.art);$('sceneIcon').closest('svg').classList.toggle('not-rendered',level>=2);
+ $('scene').hidden=false;$('quote').textContent=c.quote;
+ const opts=c.options.map((x,i)=>[x,i===c.key]);
+ if(level===0)opts.splice((c.key+2)%opts.length,1);
+ choices(opts);$('check').hidden=false;$('next').hidden=true;say('');updateProgress(index);$('missionTitle').focus();
+}
+function begin(n){
+ station=n;level=Number($('level').value);index=0;score=0;
+ deck=cards.filter(c=>c.stage===station).slice(0,level===0?3:4);
+ $('station-label').textContent=heads[station]+' · '+levelNames[level];
+ $('selector').hidden=true;$('misión').hidden=false;$('results').hidden=true;$('active').hidden=false;
+ $('atlas').open=false;render();
+}
+function submit(){
+ if(done)return;
+ if(!selected){say('Elige una respuesta antes de comprobar.','error');return;}
+ const c=deck[index];
+ if(!selected.correct){
+  tries++;say(level<=1?'Pista: '+c.hint:'Vuelve a leer la petición y prueba otra vez.','error');
+  selected.button.focus();return;
+ }
+ if(level===3&&phase===0){
+  phase=1;const list=reasons[cards.indexOf(c)].map((s,i)=>[s,i===0]);list.push(...list.splice(0,(index+station)%list.length));
+  $('prompt').textContent='¿Qué dato justifica tu respuesta?';
+  say('Has elegido bien: '+selected.button.textContent+'. Ahora elige el motivo.','ok');choices(list);
+  $('choices').firstElementChild.focus();return;
+ }
+ done=true;const earned=tries===0?10:0;score+=earned;
+ say(c.ok+(earned?' +10 puntos de práctica.':' ¡Reto resuelto!'),'ok');
+ selected.button.classList.add('good');for(const button of $('choices').children)button.disabled=true;
+ $('check').hidden=true;$('next').hidden=false;$('next').textContent=index===deck.length-1?'Ver resultado':'Siguiente reto';
+ updateProgress(index+1);$('next').focus();
+}
+function advance(){
+ if(!done)return;
+ if(index<deck.length-1){index++;render();return;}
+ $('active').hidden=true;$('results').hidden=false;
+ $('summary').textContent=heads[station]+' completada. '+score+' de '+(deck.length*10)+' puntos de práctica.';
+ $('review').replaceChildren();const li=document.createElement('li');li.textContent=(score/10)+' de '+deck.length+' retos a la primera.';$('review').append(li);
+ $('resultsTitle').focus();
+}
+function back(){ $('misión').hidden=true;$('selector').hidden=false;$('selector-title').focus(); }
+function help(){ $('atlas').open=true;$('atlas').querySelector('summary').focus(); }
+function describe(){ $('level-help').textContent=levelHelp[Number($('level').value)]; }
+$('level').addEventListener('change',describe);describe();
+document.querySelectorAll('[data-station]').forEach(b=>b.addEventListener('click',()=>begin(Number(b.dataset.station))));
+$('again').addEventListener('click',()=>begin(station));
+$('check').addEventListener('click',submit);$('next').addEventListener('click',advance);
+$('return').addEventListener('click',back);$('return-result').addEventListener('click',back);
+$('help').addEventListener('click',help);$('open-theory').addEventListener('click',help);
+$('print-body').innerHTML=$('theory').innerHTML;
+$('print').addEventListener('click',()=>window.print());
+</script>
+</body></html>
