@@ -312,3 +312,65 @@ html body section#ranking-page .ranking-row small { color: #b9cde2 !important; }
 html body section#ranking-page .ranking-row > b,
 html body section#ranking-page .ranking-row > span:first-child { color: #ffe198 !important; }
 html.ranking-embed, html.ranking-embed body { background: transparent !important; }
+
+/* Ventanas (Cómo se juega, Profesor…) */
+html body dialog#panel {
+  border: 1px solid #335983 !important;
+  border-radius: 22px !important;
+  background: linear-gradient(140deg, #0c1932, #163352 65%, #172643) !important;
+  box-shadow: 0 20px 50px #050d1ccc !important;
+  color: #d3e2f2 !important;
+}
+html body dialog#panel h2 { color: #ffe198 !important; }
+html body dialog#panel p { color: #d3e2f2 !important; }
+html body dialog#panel form[method="dialog"] button {
+  border: 1px solid #e0a92e !important;
+  background: linear-gradient(180deg, #ffe38f, #f5c24a) !important;
+  color: #2b1d00 !important;
+}
+html body dialog#panel::backdrop { background: #050d1cb3; }
+
+/* Pantalla de juego: marco oscuro y el reto en una tarjeta clara para que se lea bien */
+html body section#activity {
+  border: 1px solid #335983 !important;
+  border-radius: 24px !important;
+  background: linear-gradient(140deg, #0c1932, #163352 65%, #172643) !important;
+  box-shadow: 0 15px 34px #142b4940 !important;
+}
+html body section#activity > #title { color: #fff !important; }
+html body section#activity > #switch {
+  border: 1px solid #ffda7c88 !important;
+  border-radius: 999px !important;
+  background: #0c1932aa !important;
+  box-shadow: none !important;
+  color: #ffe198 !important;
+}
+html body section#activity > #switch:hover { background: #ffffff14 !important; }
+html body section#activity > #exercise {
+  padding: clamp(14px, 2.4vw, 24px);
+  border: 1px solid #8cc4e766;
+  border-radius: 20px;
+  background: #f6f9ff;
+  color: #17304c;
+}
+html body section#activity > #feedback:not(:empty) {
+  padding: 12px 16px;
+  border-radius: 16px;
+  background: #f6f9ff;
+  color: #17304c;
+}
+html body #exercise .round-timer {
+  background: #0c1932 !important;
+  color: #ffe198 !important;
+}
+html body #exercise progress { accent-color: #f5c24a; }
+html body #exercise .answers:not(.big) button:not(.answer-correct):not(.answer-wrong) {
+  border: 1px solid #527695 !important;
+  border-radius: 14px !important;
+  background: linear-gradient(165deg, #2c547a, #19324f) !important;
+  box-shadow: 0 4px 0 #0c1a30 !important;
+  color: #fff !important;
+  font-weight: 750;
+}
+html body #exercise .answers:not(.big) button:not(.answer-correct):not(.answer-wrong):hover { border-color: #ffda7c !important; }
+html body #exercise .answers button:focus-visible { outline: 3px solid #f5a623 !important; outline-offset: 3px; }
