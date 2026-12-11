@@ -1,0 +1,72 @@
+/* Each game supplies data-alma-subject on its body. Art paths resolve here. */
+[data-alma-subject="matematicas"] {
+  --alma-sky: #111a36;
+  --alma-art: url("alma-fondo-matematicas.jpg");
+  --alma-accent: #bbcafe;
+}
+[data-alma-subject="lengua"] {
+  --alma-sky: #25172e;
+  --alma-art: url("alma-fondo-lengua.jpg");
+  --alma-accent: #f0cce7;
+}
+[data-alma-subject="naturales"] {
+  --alma-sky: #102a24;
+  --alma-art: url("alma-fondo-naturales.jpg");
+  --alma-accent: #b6e6c6;
+}
+[data-alma-subject="ingles"] {
+  --alma-sky: #121e3a;
+  --alma-art: url("alma-fondo-ingles.jpg");
+  --alma-accent: #d3ddff;
+}
+[data-alma-subject="frances"] {
+  --alma-sky: #1d1b3d;
+  --alma-art: url("alma-fondo-frances.jpg");
+  --alma-accent: #e2d3ff;
+}
+[data-alma-subject="sociales"] {
+  --alma-sky: #102930;
+  --alma-art: url("alma-fondo-sociales.jpg");
+  --alma-accent: #c1e6e2;
+}
+[data-alma-subject="religion"] {
+  --alma-sky: #301a2a;
+  --alma-art: url("alma-fondo-religion.jpg");
+  --alma-accent: #f3d9bd;
+}
+[data-alma-subject="musica"] {
+  --alma-sky: #231b3c;
+  --alma-art: url("alma-fondo-musica.jpg");
+  --alma-accent: #e6d3ff;
+}
+
+body[data-alma-subject] {
+  min-height: 100vh;
+  background:
+    linear-gradient(180deg, #090e1e66, #09101b99),
+    linear-gradient(120deg, color-mix(in srgb, var(--alma-sky) 65%, transparent), transparent 80%),
+    var(--alma-art) center / cover no-repeat fixed,
+    var(--alma-sky);
+}
+
+body[data-alma-subject] > header {
+  box-shadow: 0 12px 32px #0509165c;
+}
+
+body[data-alma-subject] > footer {
+  color: #eef4ff;
+  border-color: #e7efff38;
+  text-shadow: 0 1px 3px #050814;
+}
+
+body[data-alma-subject] > footer a {
+  color: var(--alma-accent);
+}
+
+body[data-alma-subject] #app > .account-page {
+  padding: clamp(16px, 3vw, 32px);
+  border: 1px solid #d6e0ef;
+  border-radius: 22px;
+  background: #f6f9ff;
+  box-shadow: 0 12px 28px #0509164d;
+}
