@@ -20,6 +20,23 @@ input,select{width:100%;min-width:0}button{cursor:pointer}button[aria-pressed=tr
 @media(max-width:420px){.search{grid-template-columns:minmax(0,1fr)}}
 #status:empty{display:none}
 </style>
+<style id="ranking-oscuro">
+:root{background:#e9f0f8}
+header{border:1px solid #335983;background:linear-gradient(120deg,#0c1932,#163352 60%,#172643);box-shadow:0 12px 28px #142b4955}
+header p{color:#d3e2f2}header h1{color:#ffe198}
+.return{border:1px solid #ffda7c88;border-radius:999px;background:#0c1932aa;color:#ffe198}
+.return:hover{background:#ffffff12}
+.search,.choices,.subject{border:1px solid #335983;border-radius:20px;background:linear-gradient(140deg,#0c1932,#163352 65%,#172643);box-shadow:0 12px 26px #142b4930;color:#fff}
+.search label{color:#ffe198}
+.search input,.search select{border:1px solid #8cc4e7;border-radius:12px;background:#f4f9ff;color:#0c1932}
+.choices button{border:1px solid #527695;border-radius:14px;background:linear-gradient(165deg,#2c547a,#19324f);color:#fff;font-weight:700}
+.choices button:hover{border-color:#ffda7c}
+.choices button[aria-pressed=true]{border-color:#ffda7c;background:radial-gradient(ellipse at 50% 30%,#4c9fbb,#27638a 55%,#143457);box-shadow:0 0 0 3px #ffda7ca6,0 0 18px #ffda7c55;color:#fff}
+.subject>h2{color:#ffe198}.subject>p,.subject>p *{color:#d3e2f2}.subject>p>a{color:#ffe198}
+.subject iframe{border-radius:14px;background:#0c1932}
+:focus-visible{outline-color:#ffda7c}
+#status{color:#17304c}
+</style>
 </head>
 <body><main>
 <header><img src="alma-mater-games-icono.png" alt=""><div><p>Alma Mater Games</p><h1>Ranking</h1></div><a class="return" id="return" href="./">← Volver a Alma Mater Games</a></header>

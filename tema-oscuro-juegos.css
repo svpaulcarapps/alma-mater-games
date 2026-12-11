@@ -95,3 +95,88 @@ html body section#menu details {
 }
 html body section#menu details > summary { color: #ffe198 !important; }
 html body section#menu details > summary * { color: inherit !important; }
+
+/* Cabecera con el mismo estilo que los menús */
+html body > header,
+html body > header.game-header {
+  border: 1px solid #335983 !important;
+  background: linear-gradient(120deg, #0c1932, #163352 60%, #172643) !important;
+  box-shadow: 0 12px 28px #142b4955 !important;
+  color: #fff !important;
+}
+html body > header .brand,
+html body > header .brand span { color: #d3e2f2 !important; }
+html body > header .brand b,
+html body > header .brand strong { color: #ffe198 !important; }
+html body > header nav button,
+html body > header nav a {
+  border: 1px solid transparent !important;
+  border-radius: 12px !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  color: #fff !important;
+  transition: background .15s, border-color .15s;
+}
+html body > header nav button:hover,
+html body > header nav a:hover {
+  border-color: #ffda7c88 !important;
+  background: #ffffff12 !important;
+}
+html body > header nav button:focus-visible,
+html body > header nav a:focus-visible { outline: 3px solid #ffda7c !important; outline-offset: 2px; }
+html body > header nav button[aria-pressed="false"] { opacity: .7; }
+html body > header nav .svp-portal-link {
+  border-color: #ffda7c88 !important;
+  border-radius: 999px !important;
+  background: #0c1932aa !important;
+  color: #ffe198 !important;
+}
+html body > header nav .level-tag {
+  border-color: #335983 !important;
+  color: #8fb0cf !important;
+}
+
+/* Ranking de cada juego */
+html body section#ranking-page {
+  padding: clamp(16px, 2.5vw, 26px) !important;
+  border: 1px solid #335983 !important;
+  border-radius: 24px !important;
+  background: linear-gradient(140deg, #0c1932, #163352 65%, #172643) !important;
+  box-shadow: 0 15px 34px #142b4940 !important;
+}
+html body section#ranking-page > h1 { color: #fff !important; }
+html body section#ranking-page > p { color: #d3e2f2 !important; }
+html body section#ranking-page .rank-filters label { color: #ffe198 !important; }
+html body section#ranking-page .rank-filters select {
+  border: 1px solid #8cc4e7 !important;
+  border-radius: 12px !important;
+  background: #f4f9ff !important;
+  color: #0c1932 !important;
+}
+html body section#ranking-page #rank-refresh {
+  border: 1px solid #527695 !important;
+  border-radius: 12px !important;
+  background: linear-gradient(165deg, #2c547a, #19324f) !important;
+  color: #fff !important;
+}
+html body section#ranking-page .empty-state {
+  border: 1px solid #527695 !important;
+  border-radius: 14px !important;
+  background: #0c193266 !important;
+  color: #d3e2f2 !important;
+}
+html body section#ranking-page .ranking-row {
+  border: 1px solid #527695 !important;
+  border-radius: 14px !important;
+  background: linear-gradient(165deg, #244666, #152944 74%) !important;
+  color: #fff !important;
+}
+html body section#ranking-page .ranking-row[data-own] {
+  border-color: #ffda7c !important;
+  box-shadow: 0 0 0 2px #ffda7c88 !important;
+}
+html body section#ranking-page .ranking-row strong { color: #ffe198 !important; }
+html body section#ranking-page .ranking-row small { color: #b9cde2 !important; }
+html body section#ranking-page .ranking-row > b,
+html body section#ranking-page .ranking-row > span:first-child { color: #ffe198 !important; }
+html.ranking-embed, html.ranking-embed body { background: transparent !important; }
